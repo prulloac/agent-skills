@@ -78,7 +78,7 @@ git status --porcelain
 
 ### Step 5: Commit Workflow
 - Display current changes: `git status`
-- Use git-commit-workflow skill to commit all staged changes (tracked + untracked)
+- Use the `vcs` skill to commit all staged changes (tracked + untracked)
 - User must explicitly approve each commit group
 - User can choose which untracked files to include per commit
 - Do NOT auto-commit without user interaction
@@ -156,7 +156,7 @@ $ git add new-feature.ts
 ✅ No deleted files detected
 
 [Step 6] Committing changes...
-(User reviews and approves commits via git-commit-workflow)
+(User reviews and approves commits via the `vcs` skill)
 ✅ Committed 2 changes (including new-feature.ts)
 
 [Step 7] Pushing to remote...

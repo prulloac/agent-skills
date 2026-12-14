@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-skills",
+  "version": "1.0.0",
+  "description": "Portable agent skills for software delivery: lifecycle ownership, planning, GitHub automation, validation and documentation.",
+  "author": {
+    "name": "Pablo Ulloa"
+  },
+  "homepage": "https://github.com/prulloac/agent-skills",
+  "repository": "https://github.com/prulloac/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "agent-plugins",
+    "sdd",
+    "tdd",
+    "code-review",
+    "mcp"
+  ],
+  "extensions": {
+    "com.github.copilot": {}
+  }
+}

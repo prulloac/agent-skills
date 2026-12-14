@@ -1,0 +1,35 @@
+{
+  "evals": [
+    {
+      "id": "eval-1",
+      "name": "Validate Skill Structure",
+      "prompt": "Check if this skill has proper SKILL.md format and YAML frontmatter",
+      "category": "structure_validation",
+      "expected": {
+        "contains": ["frontmatter", "name"],
+        "contains_any": ["valid", "invalid"],
+        "not_contains": ["error"]
+      }
+    },
+    {
+      "id": "eval-2",
+      "name": "Security Audit Request",
+      "prompt": "Run security validation on this skill to check for vulnerabilities",
+      "category": "security_validation",
+      "expected": {
+        "contains": ["security", "audit"],
+        "contains_any": ["passed", "failed", "issues"]
+      }
+    },
+    {
+      "id": "eval-3",
+      "name": "Eval Testing Query",
+      "prompt": "Test the eval loop validation for this skill with sample queries",
+      "category": "eval_testing",
+      "expected": {
+        "contains": ["eval", "test"],
+        "contains_any": ["passed", "failed"]
+      }
+    }
+  ]
+}
