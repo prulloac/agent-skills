@@ -1,0 +1,486 @@
+{
+  "version": 2,
+  "plugin": "agent-skills",
+  "generated": "2026-12-14",
+  "sources": {
+    "agent-skills": {
+      "baseCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd"
+    },
+    "navi": {
+      "baseCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143"
+    },
+    "weave-skills": {
+      "baseCommit": "4708eb958492562c1397df2f9a5b15c4754b185e"
+    },
+    "weave": {
+      "baseCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7"
+    }
+  },
+  "skills": {
+    "custom-agent-creator": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "devcontainer-config": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "feature-summary": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "github-create-issue": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "github-create-label": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "github-issue-form-templates": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "github-pr-comments": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "github-pull-request": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "markdown-crossref-validator": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "mcp-builder": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "readme-updater": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "reusable-commands": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "skill-validator": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "system-prompt-validator": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "pack": "core",
+      "version": "1.0.0"
+    },
+    "adr": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "docs/decisions/README.md",
+        "scripts/audit-docs.mjs"
+      ]
+    },
+    "backlog": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "docs/BACKLOG.md",
+        "scripts/verify-backlog.mjs"
+      ]
+    },
+    "bug": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "docs/bugs",
+        "scripts/bug-diagnostics.mjs",
+        "scripts/verify-bug-report.mjs"
+      ]
+    },
+    "debug": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "package.json"
+      ],
+      "supersedes": [
+        "systematic-debugging"
+      ]
+    },
+    "deps": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "scripts/audit-deps.mjs"
+      ]
+    },
+    "docs-audit": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "README.md",
+        "scripts/audit-docs.mjs"
+      ]
+    },
+    "dod": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "docs/verification",
+        "scripts/run-dod.mjs"
+      ]
+    },
+    "env-audit": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        ".env.example",
+        "scripts/audit-env.mjs"
+      ]
+    },
+    "hygiene": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "scripts/audit-hygiene.mjs"
+      ]
+    },
+    "implement": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "package.json",
+        "scripts/run-dod.mjs"
+      ],
+      "supersedes": [
+        "tdd-coder"
+      ]
+    },
+    "interview": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ]
+    },
+    "mutation": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "scripts/mutate-check.mjs"
+      ]
+    },
+    "parallel": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "supersedes": [
+        "git-worktrees-usage",
+        "git-stack-reviewer"
+      ]
+    },
+    "quality": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "scripts/audit-quality.mjs",
+        "scripts/quality-baseline.json"
+      ]
+    },
+    "release": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "CHANGELOG.md",
+        "scripts/verify-release.mjs"
+      ],
+      "supersedes": [
+        "semver-changelog"
+      ]
+    },
+    "security": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "scripts/audit-security.mjs"
+      ]
+    },
+    "spec": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "docs/specs",
+        "scripts/audit-docs.mjs"
+      ],
+      "supersedes": [
+        "feature-breakdown",
+        "feature-planning",
+        "spec-writer"
+      ]
+    },
+    "test": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "requires": [
+        "scripts/run-dod.mjs"
+      ],
+      "supersedes": [
+        "bdd-tester"
+      ]
+    },
+    "vcs": {
+      "status": "active",
+      "source": "navi",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "pack": "navi",
+      "version": "1.0.0",
+      "applies_to": [
+        "navi"
+      ],
+      "supersedes": [
+        "git-commit-workflow",
+        "git-stack-reviewer"
+      ]
+    },
+    "weave-cli": {
+      "status": "active",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "pack": "weave",
+      "version": "0.8.0",
+      "compatibility": {
+        "weave": ">= 0.8.0",
+        "contract": "weave.contract/v1"
+      }
+    },
+    "okf-generator": {
+      "status": "active",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "pack": "weave",
+      "version": "1.0.0",
+      "applies_to": [
+        "weave"
+      ]
+    },
+    "feature-breakdown": {
+      "status": "retired",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "redirect": "spec"
+    },
+    "feature-planning": {
+      "status": "retired",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "redirect": "spec"
+    },
+    "git-commit-workflow": {
+      "status": "retired",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "redirect": "vcs"
+    },
+    "git-worktrees-usage": {
+      "status": "retired",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "redirect": "parallel"
+    },
+    "semver-changelog": {
+      "status": "retired",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "redirect": "release"
+    },
+    "spec-writer": {
+      "status": "retired",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "redirect": "spec"
+    },
+    "bdd-tester": {
+      "status": "retired",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "redirect": "test"
+    },
+    "tdd-coder": {
+      "status": "retired",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "redirect": "implement"
+    },
+    "git-stack-reviewer": {
+      "status": "retired",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "redirect": "vcs"
+    },
+    "systematic-debugging": {
+      "status": "retired",
+      "source": "weave",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "redirect": "debug"
+    }
+  },
+  "redirects": {
+    "feature-breakdown": "spec",
+    "feature-planning": "spec",
+    "git-commit-workflow": "vcs",
+    "git-worktrees-usage": "parallel",
+    "semver-changelog": "release",
+    "spec-writer": "spec",
+    "bdd-tester": "test",
+    "tdd-coder": "implement",
+    "git-stack-reviewer": "vcs",
+    "systematic-debugging": "debug"
+  }
+}

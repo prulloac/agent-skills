@@ -1,0 +1,20 @@
+{
+  "name": "agent-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent Plugins 1.0.0 package of portable skills for software delivery.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-plugin.mjs && node scripts/validate-skills.mjs",
+    "validate:plugin": "node scripts/validate-plugin.mjs",
+    "validate:skills": "node scripts/validate-skills.mjs",
+    "readme:render": "node scripts/render-skills-table.mjs",
+    "readme:check": "node scripts/render-skills-table.mjs --check",
+    "sync": "node scripts/sync-skills.mjs",
+    "check": "npm run validate && npm run readme:check"
+  }
+}

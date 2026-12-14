@@ -1,0 +1,207 @@
+---
+name: backlog
+description: Capture, triage, prioritize, and promote Navi work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backlog, grooming or reprioritizing the queue, starting, blocking, reviewing, or closing work, promoting an item into a docs/specs spec, or adding, assigning, or closing a milestone.
+metadata:
+  source: navi
+  version: "1.0.0"
+  pack: navi
+  applies_to: navi
+  requires: "docs/BACKLOG.md, scripts/verify-backlog.mjs"
+---
+
+# Backlog
+
+`docs/BACKLOG.md` is the queue. `docs/specs/` is the detail layer. A backlog row
+is always one line; if an item needs acceptance criteria or design discussion,
+it is ready to become a spec. Milestones live in the same file and group items
+toward a capability or release.
+
+Run every command from the repository root.
+
+## Read first
+
+Read `docs/BACKLOG.md` before any mutation. Never edit a row from memory.
+Today's date comes from the environment, not from guesswork.
+
+## Schema
+
+`## Milestones` appears once, before `## Now`. A milestone groups work toward a
+capability or release; it is not a work item and does not consume the WIP limit.
+
+| Column | Meaning |
+| --- | --- |
+| ID | `MS-NNN`, permanent, never reused |
+| Milestone | short name |
+| Target | `YYYY-MM-DD`, or `—` when unscheduled |
+| Status | `Planned`, `Active`, `Done`, `Dropped` |
+| Items | comma-separated `NAV-NNN` IDs, or `—` |
+| Exit criteria | one testable line: what must be true to call it done |
+| Notes | blockers, sequencing, or why it was dropped; `—` when none |
+
+Every item belongs to at most one milestone. `Done` requires every listed item
+to be in `Done`. Do not invent a target date; use `—` until the user sets one.
+
+Work sections appear in this order, each with exactly one table:
+
+| Section | Columns | Meaning |
+| --- | --- | --- |
+| `Now` | ID, Item, Area, Pri, Size, Deps, Spec | WIP-limited (max 5), being worked |
+| `Next` | same | prioritized, ready to start |
+| `Later` | same | unscheduled queue |
+| `Blocked` | ID, Item, Area, Pri, Size, Deps, Blocked by, Spec | not actionable, with the concrete blocker |
+| `In review` | ID, Item, Area, Pri, Size, Deps, Spec | implemented, DoD unverified |
+| `Done` | ID, Item, Area, Spec, Done | shipped, kept for history |
+| `Dropped` | ID, Item, Reason, Dropped | intentionally abandoned |
+
+Allowed values:
+
+- **Area** — lowercase kebab-case, free-form. Reuse an existing area when it fits;
+  otherwise introduce a new one rather than forcing a poor match. Current areas
+  include `runtime`, `overlay`, `os-bridge`, `hitl`, `shared`, `tooling`, `docs`.
+- **Pri** — `P0` broken or blocking, `P1` next up, `P2` planned, `P3` someday
+- **Size** — `S` half a day or less, `M` about a day, `L` needs a spec
+- **Deps** — comma-separated `NAV-NNN` IDs, or `—` for none
+- **Spec** — a filename inside `docs/specs/`, or `—` for none
+- **Milestone target** — `YYYY-MM-DD`, or `—` for unscheduled
+- **Dates** — `YYYY-MM-DD`
+
+IDs are `NAV-NNN`, permanent, never reused or renumbered. Next ID is the highest
+existing ID plus one, zero-padded to three digits.
+
+## Operations
+
+### Capture
+
+1. Read the file and compute the next ID.
+2. Check for an existing row that already covers the idea. If one exists, report
+   its ID and stop; do not create a duplicate.
+3. Append to `Later` with `Pri` `P3` and `Size` `M` unless the user stated
+   otherwise. Keep the item imperative and one line, for example
+   `Add retry with backoff to local model health checks`.
+4. Set `Area` from the code it touches, reusing an existing area or adding a new
+   lowercase kebab-case one. Set `Spec` to `—`. If the item plainly fits an
+   existing milestone, propose assigning it; do not edit `Items` silently.
+5. Run `npm run test:backlog`.
+
+### Triage
+
+Set `Area`, `Pri`, and `Size`; add `Deps`; move the item to the section the user
+asked for. Ask instead of guessing a priority, a size, or a dependency.
+
+Insert rows within a section by priority (`P0` first), then by ID. Do not reorder
+unrelated rows.
+
+### Start
+
+Move an item to `Now` only when:
+
+- `Now` currently holds fewer than five items, and
+- every dependency is in `Done`.
+
+If either fails, say which rule blocks it and offer the concrete choice (swap an
+active item, or finish the dependency first). Never silently demote another item.
+
+### Block
+
+Move the item to `Blocked`, keep its `Deps`, and fill `Blocked by` with the
+specific blocker, for example `needs WebView2 test rig` or `waiting on vendor
+reply`. Clear `Blocked by` and move it back to `Next` or `Now` when the blocker
+lifts.
+
+### Review
+
+Move to `In review` when implementation is complete but the spec's Definition of
+Done has not been verified. A spec link is mandatory. Report which DoD checks
+still need to run.
+
+### Done
+
+Move to `Done` only after the user confirms the work is shipped. Set the spec
+link and today's date, then drop `Pri`, `Size`, and `Deps` to match the schema.
+Never delete the row. When the item has a spec, require a `docs/verification/`
+report from the `dod` skill; a failing or blocked check means the row is not
+`Done`. A verified spec moves to `Implemented` through the `spec` skill, so the
+row and the spec close together. Check the item's milestone and close it when
+its last open item is `Done`.
+
+### Drop
+
+Move to `Dropped` with a one-line reason and today's date. Keep the ID so it is
+never reused.
+
+### Groom
+
+Read-only unless the user asks for changes. Report:
+
+- what is in `Now`, and whether it respects the WIP limit
+- the top three `Next` items whose dependencies are satisfied
+- every `Blocked` item together with its `Blocked by` reason, so the user can
+  confirm the blocker is still real
+- probable duplicates or overlapping items, by ID
+- items whose spec link is missing or points at a file that no longer exists
+- each milestone's target, status, and item counts; call out targets earlier
+  than today that are not `Done` and milestones whose items are all `Done`
+
+### Milestone
+
+Read the file and validate before changing anything.
+
+- **Add** — compute the next `MS-NNN`, append to `## Milestones` with status
+  `Planned`, target `—`, items `—`, and the exit criteria the user gave. Ask for
+  a name and exit criteria; do not invent a target date.
+- **Assign** — add or remove `NAV-NNN` IDs in `Items`. Refuse an item that
+  already belongs to another milestone; report the existing `MS-NNN`. If the
+  item is in `Now`, `Next`, `Blocked`, or `In review`, ask whether the milestone
+  becomes `Active`.
+- **Status** — set `Planned`, `Active`, `Done`, or `Dropped`. `Done` only when
+  every listed item is in `Done`. `Dropped` requires a note explaining why.
+- **Keep in sync** — after any item move, check its milestone. A `Planned`
+  milestone with an active or blocked item becomes `Active`; a milestone whose
+  last open item reaches `Done` becomes `Done`. Ask before changing status.
+- **Groom** — use the `Groom` report above; it includes milestone targets,
+  status, and item counts.
+- Run `npm run test:backlog` after every change.
+
+### Promote
+
+1. Find the highest `NN` in `docs/specs/NN-slug.md`; the new spec is `NN + 1`,
+   zero-padded to two digits.
+2. Build a short kebab-case slug from the item, at most five words.
+3. Create `docs/specs/NN-slug.md` from the `spec` skill's
+   `references/template.md` — Status, Goal, Non-goals, Contract, Design,
+   Definition of Done, Open questions. Do not invent design decisions; leave
+   open questions for the user.
+4. Put the filename in the row's `Spec` and move the item to `Now` if it fits the
+   WIP limit and its dependencies are `Done`, otherwise `Next`.
+5. Run `npm run test:backlog`.
+
+## Guardrails
+
+- Mutate the backlog only on an explicit request (capture, triage, start, block,
+  review, close, drop, promote, groom-with-changes). Reading and proposing is
+  always fine. The one exception is a defect self-report from the `bug` skill:
+  append that one new `Later` / `P3` row with its report link, run
+  `npm run test:backlog`, and touch no other row.
+- Do not invent priorities, sizes, dependencies, dates, or spec links.
+- Do not invent milestone targets or exit criteria; ask for them.
+- Do not assign an item to two milestones; surface both IDs and ask.
+- Do not mark a milestone `Done` while any listed item is not `Done`.
+- Do not merge duplicates silently; surface both IDs and ask.
+- Do not mark anything `Done` without the user's confirmation in this session.
+- Do not reuse, renumber, or delete IDs. Do not delete `Done` or `Dropped` rows.
+- Do not put multi-line content in a table cell; promote the item to a spec.
+- After every mutation, run `npm run test:backlog` and report the result. Fix
+  failures before finishing.
+
+## Checking
+
+`node scripts/verify-backlog.mjs` (wrapped as `npm run test:backlog`) validates
+section order and columns, ID format and uniqueness, enum values, dependency
+targets and cycles, the WIP limit, Done/In review spec links, dates, and
+milestone IDs, statuses, targets, item membership, and status consistency.
+
+
+## Additional references
+
+- [references/sequencing.md](references/sequencing.md) — dependency, critical-path and batch planning aid.
+- [references/sizing.md](references/sizing.md) — S/M/L task sizing guidance.
