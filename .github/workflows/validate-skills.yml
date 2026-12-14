@@ -37,10 +37,12 @@ jobs:
           node-version: "22"
       - name: Fetch draft schemas and validate (advisory)
         run: |
-          curl -fsSL https://agent-plugins.org/schemas/1.1.0/plugin.schema.json -o /tmp/plugin-1.1.0.json
-          curl -fsSL https://agent-plugins.org/schemas/1.1.0/mcp.schema.json -o /tmp/mcp-1.1.0.json
-          npx --yes ajv-cli@5 validate -s /tmp/plugin-1.1.0.json -d plugin.json --spec=draft2020
-          npx --yes ajv-cli@5 validate -s /tmp/mcp-1.1.0.json -d mcp.json --spec=draft2020
+          curl -fsSL https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/main/schemas/1.1.0/plugin.schema.json -o /tmp/plugin.schema.json
+          curl -fsSL https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/main/schemas/1.1.0/mcp.schema.json -o /tmp/mcp.schema.json
+          node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("plugin.json","utf8")); p["$schema"]="https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"; fs.writeFileSync("/tmp/plugin.json", JSON.stringify(p,null,2));'
+          node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync("mcp.json","utf8")); m["$schema"]="https://agent-plugins.org/schemas/1.1.0/mcp.schema.json"; fs.writeFileSync("/tmp/mcp.json", JSON.stringify(m,null,2));'
+          npx --yes ajv-cli@5 validate -s /tmp/plugin.schema.json -d /tmp/plugin.json --spec=draft2020
+          npx --yes ajv-cli@5 validate -s /tmp/mcp.schema.json -d /tmp/mcp.json --spec=draft2020
         continue-on-error: true
 
   weave-conformance:
