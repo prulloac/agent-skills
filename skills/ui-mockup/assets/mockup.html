@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- Mockup template. Replace every REPLACE marker, keep the reduced-motion block. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE — screen name</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6e6e73;
+    --border: #d2d2d7;
+    --accent: #0a66ff;
+    --danger: #c62828;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --radius: 12px;
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 320ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --surface: #2c2c2e;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --border: #3a3a3c;
+      --accent: #4c9aff;
+      --danger: #ff6b6b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .mockup-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .tag {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .mockup-bar button {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .mockup-bar button[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  .device {
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  }
+  .device-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .screen {
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .screen header h1 { margin: 0; font-size: 22px; }
+  .screen p { margin: 0; color: var(--muted); }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    display: grid;
+    gap: var(--space-2);
+  }
+  label { display: grid; gap: var(--space-1); font-size: 13px; }
+  input {
+    font: inherit;
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .actions { display: flex; gap: var(--space-2); margin-top: auto; }
+  .primary, .secondary {
+    font: inherit;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 1px solid transparent;
+    min-height: 44px;
+  }
+  .primary { background: var(--accent); color: #fff; flex: 1; }
+  .secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .error { color: var(--danger); font-size: 13px; }
+  .state[hidden] { display: none; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    transition: opacity var(--duration-base) var(--ease-decelerate),
+                transform var(--duration-base) var(--ease-decelerate);
+    pointer-events: none;
+  }
+  .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+  .notes, .contract {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: var(--space-3);
+  }
+  .notes h2, .contract h2 { margin: 0 0 var(--space-2); font-size: 15px; }
+  .notes dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+  .notes dt { font-weight: 600; }
+  .notes dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .toast { transform: translate(-50%, 0); }
+  }
+</style>
+</head>
+<body>
+  <div class="mockup-bar">
+    <strong>MOCKUP</strong>
+    <span class="tag">REPLACE status: draft</span>
+    <span class="tag">REPLACE medium: web</span>
+    <span class="tag">Spec: REPLACE link or "none"</span>
+    <button type="button" data-show="default" aria-pressed="true">Default</button>
+    <button type="button" data-show="empty" aria-pressed="false">Empty</button>
+    <button type="button" data-show="loading" aria-pressed="false">Loading</button>
+    <button type="button" data-show="error" aria-pressed="false">Error</button>
+    <button type="button" data-show="disabled" aria-pressed="false">Disabled</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <p class="device-label">REPLACE device or viewport</p>
+      <div class="device">
+        <main class="screen" aria-label="REPLACE screen name">
+          <section class="state" data-state="default">
+            <header>
+              <h1>REPLACE title</h1>
+              <p>REPLACE one-line purpose</p>
+            </header>
+            <div class="card">
+              <label>REPLACE field label
+                <input type="text" value="REPLACE sample value">
+              </label>
+              <button type="button" class="primary">REPLACE primary action</button>
+            </div>
+          </section>
+
+          <section class="state" data-state="empty" hidden>
+            <header><h1>REPLACE empty title</h1></header>
+            <div class="card">
+              <p>REPLACE what the person sees when there is nothing yet.</p>
+              <button type="button" class="primary">REPLACE empty action</button>
+            </div>
+          </section>
+
+          <section class="state" data-state="loading" hidden>
+            <header><h1>REPLACE loading title</h1></header>
+            <div class="card">
+              <p>REPLACE what is visible while data loads.</p>
+            </div>
+          </section>
+
+          <section class="state" data-state="error" hidden>
+            <header><h1>REPLACE error title</h1></header>
+            <div class="card">
+              <p class="error" role="alert">REPLACE error message and recovery.</p>
+              <button type="button" class="secondary">REPLACE recovery action</button>
+            </div>
+          </section>
+
+          <section class="state" data-state="disabled" hidden>
+            <header><h1>REPLACE disabled title</h1></header>
+            <div class="card">
+              <p>REPLACE why the action is unavailable.</p>
+              <button type="button" class="primary" disabled>REPLACE disabled action</button>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="primary" id="demo-toast">REPLACE primary action</button>
+            <button type="button" class="secondary">REPLACE secondary</button>
+          </div>
+        </main>
+      </div>
+      <div class="toast" id="toast" role="status">REPLACE toast text</div>
+    </div>
+
+    <aside>
+      <section class="notes">
+        <h2>Annotations</h2>
+        <dl>
+          <dt>Focus order</dt><dd>REPLACE the tab order for this screen</dd>
+          <dt>Labels</dt><dd>REPLACE non-obvious labels or announcements</dd>
+          <dt>Targets</dt><dd>REPLACE minimum hit target used</dd>
+          <dt>Static</dt><dd>REPLACE what is static in this mockup</dd>
+          <dt>Open questions</dt><dd>REPLACE what this screen still does not decide</dd>
+        </dl>
+      </section>
+
+      <section class="contract" style="margin-top: 16px">
+        <h2>Motion contract</h2>
+        <table>
+          <thead>
+            <tr><th>Interaction</th><th>Trigger</th><th>Property</th><th>Duration</th><th>Easing</th><th>Reduced motion</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>toast enter</td><td>primary action</td><td>opacity, translateY</td>
+              <td>duration-base</td><td>ease-decelerate</td><td>fade only, no offset</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".mockup-bar [data-show]");
+    const states = document.querySelectorAll(".screen [data-state]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        for (const state of states) state.hidden = state.dataset.state !== button.dataset.show;
+      });
+    }
+    const toast = document.getElementById("toast");
+    document.getElementById("demo-toast").addEventListener("click", () => {
+      toast.classList.add("is-visible");
+      setTimeout(() => toast.classList.remove("is-visible"), 1800);
+    });
+  </script>
+</body>
+</html>

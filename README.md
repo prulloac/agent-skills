@@ -108,6 +108,8 @@ agent-skills/
 | [`spec`](skills/spec/SKILL.md) | Author and audit specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code and contracts, or… |
 | [`system-prompt-validator`](skills/system-prompt-validator/SKILL.md) | Validate agent system prompts (such as agents.md) for being objective-driven, clear, readable, free of duplicated intentions, without missing or brok… |
 | [`test`](skills/test/SKILL.md) | Add or extend the repository's verification harness and wire new suites into its runner; use when a spec's Definition of Done needs a command, a capa… |
+| [`ui-mockup`](skills/ui-mockup/SKILL.md) | Turn a spec, backlog item or UI request into a reviewable mockup at the cheapest useful fidelity — flow, screen or motion — using the repository's ow… |
+| [`ui-verify`](skills/ui-verify/SKILL.md) | Derive and run UI verification for a mockup or implemented screen — states, breakpoints, accessibility, motion and visual regressions — across web, i… |
 | [`vcs`](skills/vcs/SKILL.md) | Initialize and use git safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewrit… |
 
 <!-- END SKILLS -->

@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `ui-mockup` and `ui-verify` skills: reviewable UI flows, screen mockups and
+  motion contracts in the repository's own medium (web HTML, iOS SwiftUI
+  preview, Android Compose preview, Windows XAML), plus the UI check matrix and
+  accessibility/motion verification that extends the existing test harness.
 - `validation/` isolated validation harness: a Docker image that installs the
   skills into a mock consumer repository, a static conformance audit that
   checks instructions against that layout and against each other, and

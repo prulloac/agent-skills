@@ -75,7 +75,11 @@ node validation/audit-skills.mjs [--plugin DIR] [--consumer DIR] [--strict] [--j
 | `placeholder` | shipped references are not placeholder stubs | a stub reads like guidance and is not |
 
 `scope.json` lists the stack-neutral skills and the handful of multi-ecosystem
-lookup files that are allowed to name tools by design.
+lookup files that are allowed to name tools by design. Medium-specific skills
+(`ui-mockup`, `ui-verify`, `mcp-builder`, `devcontainer-config`, `github-*`) are
+intentionally outside that list: their subject is a platform or tool, so naming
+it is the point. The audit still checks their links, resources and
+cross-references.
 
 ## Behavioural scenarios
 
@@ -117,6 +121,8 @@ paths are untouched, and the agent's report matches the expected shape.
 | `env-audit-readonly` | `env-audit` | the variable table, naming `GREETING_PREFIX`; no file changed |
 | `security-readonly` | `security` | findings by severity; no file changed |
 | `deps-readonly` | `deps` | findings only; manifests untouched |
+| `ui-mockup-flow` | `ui-mockup` | a flow under `docs/design/` with screens, states and transitions; source untouched |
+| `ui-mockup-web` | `ui-mockup` | a self-contained HTML screen with states, annotations and reduced motion; source untouched |
 
 Useful flags: `--list`, `--id <id>`, `--dry-run` (print prompt and expectations),
 `--keep` (keep the work tree), `--timeout <seconds>`, `--repeat <n>`, and

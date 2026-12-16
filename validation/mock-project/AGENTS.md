@@ -12,6 +12,7 @@ Read this first. It names the layout and the commands the skills refer to as
 | `scripts/gate.mjs` | one entry point per gate |
 | `docs/BACKLOG.md` | queue, one row per item |
 | `docs/specs/` | numbered specs, plan of record |
+| `docs/design/` | UI flows, screen mockups, motion contracts and their index |
 | `docs/decisions/` | numbered ADRs |
 | `docs/verification/` | one evidence record per verification run |
 | `docs/bugs/` | numbered defect reports |

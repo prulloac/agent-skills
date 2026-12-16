@@ -223,7 +223,15 @@ function runOnce(scenario, attempt, total) {
     check(hit.length === 0, "left " + glob + " untouched", hit.join(", "));
   }
   for (const assertion of scenario.expect.content || []) {
-    const candidates = [...after.keys()].filter((file) => matches(assertion.glob, file));
+    // Prefer files this run created, then modified, so an index update next to
+    // the artifact cannot steal the assertion from the artifact itself.
+    const created = delta.created.filter((file) => matches(assertion.glob, file));
+    const modified = delta.modified.filter((file) => matches(assertion.glob, file));
+    const candidates = created.length
+      ? created
+      : modified.length
+        ? modified
+        : [...after.keys()].filter((file) => matches(assertion.glob, file));
     if (!candidates.length) {
       check(false, "content of " + assertion.glob, "no file matches");
       continue;

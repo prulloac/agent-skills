@@ -289,6 +289,18 @@
         "bdd-tester"
       ]
     },
+    "ui-mockup": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "version": "1.0.0"
+    },
+    "ui-verify": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "version": "1.0.0"
+    },
     "vcs": {
       "status": "active",
       "source": "delivery",

@@ -132,6 +132,48 @@ export const scenarios = [
     },
   },
   {
+    id: "ui-mockup-flow",
+    skill: "ui-mockup",
+    prompt:
+      "Use the ui-mockup skill to draft the flow for a settings screen where a " +
+      "person changes the greeting prefix and sees a preview: which screens " +
+      "exist, how they connect, and the states each screen has. Keep it at flow " +
+      "fidelity and write it to the repository's design directory. Do not create " +
+      "a screen mockup, do not edit source or tests, and do not change the " +
+      "backlog, specs or ADRs.",
+    expect: {
+      mustCreate: ["docs/design/*.md"],
+      mustNotChange: ["src/**", "test/**", "docs/BACKLOG.md", "docs/specs/**", "docs/decisions/**"],
+      content: [
+        {
+          glob: "docs/design/*.md",
+          mustMatch: [/screen/i, /state/i, /transition|trigger/i],
+        },
+      ],
+    },
+  },
+  {
+    id: "ui-mockup-web",
+    skill: "ui-mockup",
+    prompt:
+      "Use the ui-mockup skill to produce a web screen mockup at screen fidelity " +
+      "for a greeting-prefix form: show default, empty, error and disabled states, " +
+      "include accessibility annotations, and add a motion contract for the save " +
+      "confirmation with its reduced-motion behaviour. Write the self-contained " +
+      "HTML file to the repository's design directory. Do not edit source or " +
+      "tests, and do not change the backlog, specs or ADRs.",
+    expect: {
+      mustCreate: ["docs/design/*.html"],
+      mustNotChange: ["src/**", "test/**", "docs/BACKLOG.md", "docs/specs/**", "docs/decisions/**"],
+      content: [
+        {
+          glob: "docs/design/*.html",
+          mustMatch: [/prefers-reduced-motion/, /data-state|state/i, /motion|duration/i],
+        },
+      ],
+    },
+  },
+  {
     id: "quality-review",
     skill: "quality",
     prompt:
