@@ -2,9 +2,7 @@
 name: github-pull-request
 description: Create pull requests on GitHub using GitHub MCP, GitHub CLI (gh), or the GitHub REST API. Use this skill when the user wants to submit changes as a pull request, following repository standards and templates.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # GitHub Pull Request Skill

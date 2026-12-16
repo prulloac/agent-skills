@@ -1,7 +1,5 @@
 # Task sizing quick reference
 
-Harvested from the retired `feature-breakdown`/`feature-planning` skills.
-
 | Size | Budget | Use when |
 | --- | --- | --- |
 | **S** | half a day or less | one concern, one or two files, clear check |

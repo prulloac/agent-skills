@@ -11,13 +11,13 @@ fix; do not edit unless asked.
    Done, and Open questions are present.
 4. **Paths** — every referenced path exists, or is labeled planned and linked to
    a backlog ID.
-5. **Ports** — `43210` sidecar, `43211` Rust bridge, `1420` Vite
-   OpenCode, `11434` Ollama. Any other value states why.
-6. **Env** — every variable is in `.env.example` or is internal (Tauri
-   toolchain, `NAVI_SIDECAR_BIN`, `VERIFY_*`).
-7. **SSE** — names match `packages/shared/src/index.ts`; order is `reasoning` →
-   `token` → (`tool_request` / `tool_result`) → `done`; `error` may appear.
-8. **Auth** — `/health` is open; every `/api/*` route requires a bearer token.
+5. **Ports** — every port matches the value the repo documents; any other value
+   states why.
+6. **Env** — every variable is in `.env.example` or is internal to the toolchain
+   or a test script.
+7. **Events** — names match the shared contract module, and the order is
+   documented.
+8. **Auth** — the health route is open; every data route requires a credential.
 9. **DoD** — each line is a command or an observable result. Reject "works
    correctly", "robust", "as expected", and other unfalsifiable wording.
 10. **Decisions** — no contradiction with an accepted record in
@@ -33,11 +33,10 @@ fix; do not edit unless asked.
 - **gap** — missing non-goal, DoD item, or open question.
 - **style** — numbering, headings, or links.
 
-## Common drift in this repo
+## Common drift
 
-- `sidecar/` paths where the code lives in `runtime/`.
-- Older SSE names or a different event order.
-- Ports other than `43210` / `43211`.
-- Env aliases (`OLLAMA_BASE_URL`, `LOCAL_SUPPORTS_VISION`) presented as the
-  canonical names.
+- Paths that no longer match the layout `AGENTS.md` documents.
+- Older event names or a different event order.
+- Ports other than the documented values.
+- Env aliases presented as the canonical names.
 - DoD items that predate the verification scripts and cannot be run.

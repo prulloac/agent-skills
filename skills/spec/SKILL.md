@@ -1,12 +1,9 @@
 ---
 name: spec
-description: Author and audit Navi specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code, ports, or SSE contracts, or updating a spec's status.
+description: Author and audit specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code and contracts, or updating a spec's status.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "docs/specs, scripts/audit-docs.mjs"
+  requires: "docs/specs"
 ---
 
 # Spec
@@ -19,21 +16,23 @@ Read `references/template.md` before writing a spec and
 `references/audit.md` before auditing one. Run commands from the repository
 root.
 
-## Repo contract
+## Contract facts
 
-These values are the ones specs most often get wrong:
+Specs drift most often on the facts that cross a process boundary. The repo's
+`AGENTS.md` holds the current values; a spec must restate only the ones the
+change touches:
 
-| Surface | Value |
+| Surface | What the spec states |
 | --- | --- |
-| Sidecar port | `43210` (`SIDECAR_PORT`, `DEFAULT_SIDECAR_PORT`) |
-| Rust bridge port | `43211` (`RUST_BRIDGE_PORT`) |
-| Vite dev port | `1420` |
-| Ollama / LM Studio | `11434` |
-| Node workspace | `runtime/` — not `sidecar/` |
-| Shared types | `packages/shared/src/index.ts` |
-| Auth | `GET /health` open; every `/api/*` requires `Bearer <AGENT_AUTH_TOKEN>` |
-| SSE order | `reasoning` → `token` → (`tool_request` / `tool_result`) → `done`; `error` may appear |
-| Checks | `npm run typecheck`, `test:sidecar`, `test:router`, `test:backlog`; the full suite registry is `node scripts/run-dod.mjs --list` |
+| Ports | the documented service, bridge and dev ports |
+| Env | the canonical variable names and their defaults |
+| Auth | which routes are open and which require a credential |
+| Events / stream | the event names and their order |
+| Shared types | the symbols in the shared contract module |
+| Checks | the commands the Definition of Done will run |
+
+Do not invent a value the repository does not declare. If two sources disagree,
+report the drift instead of choosing one.
 
 ## Status
 
@@ -65,7 +64,7 @@ result. The `backlog` row moves to `Done` only after the report exists, so
 3. Write the goal in user or system terms, then the non-goals. A spec without
    non-goals invites scope creep.
 4. Fill the contract table with only cross-process facts: paths, ports, env
-   vars, HTTP shapes, SSE names, shared types.
+   vars, request/response shapes, event names, shared types.
 5. Make every DoD line a command or an observable result. "Works correctly" is
    not a check.
 6. List open questions instead of guessing. Do not invent design decisions.
@@ -99,4 +98,4 @@ the patch first.
 ## Additional references
 
 - [references/authoring-examples.md](references/authoring-examples.md) — decomposition, acceptance-criteria and traceability examples.
-- [references/weave-profile.md](references/weave-profile.md) — Weave OKF frontmatter and cross-repo registration profile.
+- [references/okf-profile.md](references/okf-profile.md) — OKF frontmatter and cross-repo registration profile.

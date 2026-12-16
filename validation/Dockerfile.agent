@@ -1,0 +1,29 @@
+# syntax=docker/dockerfile:1.7
+#
+# Behavioural validation image: the base validation image plus an agent CLI.
+# Model credentials are mounted at run time; nothing secret is baked in.
+#
+#   docker build -f validation/Dockerfile.agent -t agent-skills-validation-agent .
+#   docker run --rm \
+#     -v "$HOME/.local/share/opencode:/root/.local/share/opencode" \
+#     -v "$HOME/.config/opencode:/root/.config/opencode:ro" \
+#     agent-skills-validation-agent \
+#     node /opt/agent-skills/validation/run-scenario.mjs \
+#       --consumer /workspace/mock-project --all
+#
+# The client must run non-interactively; --auto lets it write the files the
+# scenarios ask for inside the throwaway copy. The default model is a free
+# hosted one, so no credential is needed for a first pass. Override the model
+# with AGENT_MODEL (or AGENT_CMD for a different client), for example:
+#   -e AGENT_MODEL=anthropic/claude-sonnet-4-5
+
+ARG BASE_IMAGE=agent-skills-validation
+FROM ${BASE_IMAGE}
+
+ARG OPENCODE_VERSION=1.19.6
+RUN npm install -g opencode-ai@${OPENCODE_VERSION}
+
+ENV AGENT_CMD="opencode run --auto"
+# Free hosted model; check `opencode models | grep free` when it disappears.
+ENV AGENT_MODEL="opencode/deepseek-v4.1-flash-free"
+WORKDIR /workspace/mock-project

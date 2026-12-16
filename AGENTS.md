@@ -8,25 +8,25 @@
 ## Repository purpose
 
 This repository is an **Agent Plugins 1.0.0** package: `plugin.json` + `skills/` +
-`mcp.json`. The skill catalogue is the consolidated home of three sources:
+`mcp.json`. It is a single, product-agnostic skill catalogue covering the software
+delivery lifecycle (backlog → spec/ADR → implement → quality → test/DoD → release)
+plus general planning, GitHub, documentation, validation and authoring tools.
 
-| Source | Pack | Role |
-| --- | --- | --- |
-| navi | `navi` | SDLC operating system: backlog → spec/ADR → implement → quality → test/DoD → release, plus audits, bugs, VCS and parallel work |
-| weave | `weave` | Weave CLI operation and OKF knowledge generation |
-| agent-skills | `core` | general-purpose planning, GitHub, documentation, validation and authoring tools |
-
-**Precedence on overlap: navi > weave > agent-skills.** Navi skills own their
-artifacts and gates; do not add a competing owner. Retired skills live in
+**One owner per artifact.** Each skill owns distinct artifacts and gates; improve
+an existing owner instead of adding a competing skill. Retired skills live in
 `archive/` with a redirect in `skills-manifest.json` and must never be referenced
 by an active skill, command or document.
+
+**No product references.** Skill content must not name the upstream products a
+skill was harvested from, and must not describe a product-specific repository
+layout as if it were generic. The validator enforces the naming rule.
 
 ## Skill discovery
 
 Skills are in `skills/<skill-id>/SKILL.md`. There is no `.agents/skills/` copy.
 Clients that support Agent Plugins discover immediate `skills/*/SKILL.md`
 automatically; clients that need a local directory can use
-`node scripts/sync-skills.mjs --pack <pack> --target <dir>`.
+`node scripts/sync-skills.mjs --target <dir>`.
 
 Do not create nested skills, and do not place a `SKILL.md` under `archive/` in a
 location that a client could discover. `archive/` is outside `skills/` and is
@@ -35,8 +35,8 @@ excluded from validation and README generation.
 ## Plugin rules
 
 - `plugin.json` is a closed Agent Plugins 1.0.0 manifest. Client data goes in
-  `extensions`; packs and provenance go in `skills-manifest.json`, never as custom
-  top-level fields.
+  `extensions`; provenance goes in `skills-manifest.json`, never as a custom
+  top-level field.
 - `skills/` is the fixed portable location. `mcp.json` is optional and must keep
   `$schema` + `mcpServers` only.
 - Client-specific components live under a reverse-domain namespace
@@ -51,9 +51,8 @@ excluded from validation and README generation.
 - Validate everything: `npm run validate`
 - Regenerate the README skill table: `npm run readme:render`
 - Full local check: `npm run check`
-- Sync a pack to a consumer: `node scripts/sync-skills.mjs --pack core --target .opencode/skills`
-- Weave checks: `./scripts/weave/check.sh`
-- Weave conformance: `WEAVE_BIN=/path/to/weave ./scripts/weave/conformance.sh`
+- Isolated conformance audit: `npm run validation:audit` (see `validation/README.md`)
+- Sync the catalogue to a consumer: `node scripts/sync-skills.mjs --target .opencode/skills`
 - Markdown lint (repository docs): `npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "AGENTS.md" "MIGRATION.md" "CHANGELOG.md" "com.github.copilot/**/*.md"`
 
 Run `npm run validate` after touching `plugin.json`, `mcp.json`, `skills/`,
@@ -67,8 +66,9 @@ When creating or editing a skill:
 - Keep `SKILL.md` scannable; put detail in `references/`.
 - Add only references/assets/scripts the skill actually uses.
 - Use `metadata.requires` for host-repo dependencies instead of assuming paths.
+- Do not name external products or attribute the skill to an upstream project.
 - Add local links only to files that exist; no example path may masquerade as a real link.
-- Prefer improving an existing skill, or harvesting into the winning skill, over
+- Prefer improving an existing skill, or harvesting into the closest skill, over
   creating a duplicate.
 - Run `npm run validate` and regenerate the README table.
 
@@ -81,8 +81,8 @@ When reviewing code changes:
 - Check for potential bugs, security issues, and performance implications.
 - Confirm tests are included or updated for new functionality.
 - Provide constructive feedback with specific suggestions for improvements.
-- For skill changes, check precedence, provenance, retired-skill references and
-  the generated README table.
+- For skill changes, check provenance, retired-skill references, product-name
+  references and the generated README table.
 
 ## Code generation
 

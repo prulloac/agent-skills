@@ -1,7 +1,6 @@
 # Sequencing, dependencies and batching
 
-Harvested from the retired `feature-planning` skill. Navi's `backlog` owns the
-queue and dependency truth; `parallel` owns dispatch. This is a lightweight
+`backlog` owns the queue and dependency truth; `parallel` owns dispatch. This is a lightweight
 planning aid, not a second backlog.
 
 ## Dependency model

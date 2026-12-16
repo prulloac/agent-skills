@@ -2,17 +2,15 @@
 name: markdown-crossref-validator
 description: Use this skill when validating markdown links, anchors and file references so they point to existing sections, headings or files. It is a link checker, not a repository docs-consistency owner; run the host repo's docs audit for that.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # Markdown Cross-Reference Validator
 
 ## When to use this skill
-Use this skill when the user asks to validate or check cross-references in markdown files. This includes verifying that internal links (e.g., [text](#heading)) point to existing headings, and that file references (e.g., [text](file.md)) point to existing files.
+Use this skill when the user asks to validate or check cross-references in markdown files. This includes verifying that internal links (e.g., `[text](#heading)`) point to existing headings, and that file references (e.g., `[text](file.md)`) point to existing files.
 
-> **Boundary:** repository-wide docs consistency and skill/README tables are owned by the host repo's docs audit (for example navi's `docs-audit`). This skill validates links and anchors only.
+> **Boundary:** repository-wide docs consistency and skill/README tables are owned by the host repo's docs audit (for example, a `docs-audit` skill). This skill validates links and anchors only.
 
 ## Algorithm & Workflow
 

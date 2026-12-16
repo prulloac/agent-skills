@@ -1,12 +1,9 @@
 ---
 name: backlog
-description: Capture, triage, prioritize, and promote Navi work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backlog, grooming or reprioritizing the queue, starting, blocking, reviewing, or closing work, promoting an item into a docs/specs spec, or adding, assigning, or closing a milestone.
+description: Capture, triage, prioritize, and promote work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backlog, grooming or reprioritizing the queue, starting, blocking, reviewing, or closing work, promoting an item into a docs/specs spec, or adding, assigning, or closing a milestone.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "docs/BACKLOG.md, scripts/verify-backlog.mjs"
+  requires: "docs/BACKLOG.md"
 ---
 
 # Backlog
@@ -34,7 +31,7 @@ capability or release; it is not a work item and does not consume the WIP limit.
 | Milestone | short name |
 | Target | `YYYY-MM-DD`, or `—` when unscheduled |
 | Status | `Planned`, `Active`, `Done`, `Dropped` |
-| Items | comma-separated `NAV-NNN` IDs, or `—` |
+| Items | comma-separated `ITEM-NNN` IDs, or `—` |
 | Exit criteria | one testable line: what must be true to call it done |
 | Notes | blockers, sequencing, or why it was dropped; `—` when none |
 
@@ -56,16 +53,16 @@ Work sections appear in this order, each with exactly one table:
 Allowed values:
 
 - **Area** — lowercase kebab-case, free-form. Reuse an existing area when it fits;
-  otherwise introduce a new one rather than forcing a poor match. Current areas
-  include `runtime`, `overlay`, `os-bridge`, `hitl`, `shared`, `tooling`, `docs`.
+  otherwise introduce a new one rather than forcing a poor match. Reuse the
+  areas the repo already documents in `AGENTS.md`.
 - **Pri** — `P0` broken or blocking, `P1` next up, `P2` planned, `P3` someday
 - **Size** — `S` half a day or less, `M` about a day, `L` needs a spec
-- **Deps** — comma-separated `NAV-NNN` IDs, or `—` for none
+- **Deps** — comma-separated `ITEM-NNN` IDs, or `—` for none
 - **Spec** — a filename inside `docs/specs/`, or `—` for none
 - **Milestone target** — `YYYY-MM-DD`, or `—` for unscheduled
 - **Dates** — `YYYY-MM-DD`
 
-IDs are `NAV-NNN`, permanent, never reused or renumbered. Next ID is the highest
+IDs are `ITEM-NNN`, permanent, never reused or renumbered. Next ID is the highest
 existing ID plus one, zero-padded to three digits.
 
 ## Operations
@@ -81,7 +78,7 @@ existing ID plus one, zero-padded to three digits.
 4. Set `Area` from the code it touches, reusing an existing area or adding a new
    lowercase kebab-case one. Set `Spec` to `—`. If the item plainly fits an
    existing milestone, propose assigning it; do not edit `Items` silently.
-5. Run `npm run test:backlog`.
+5. Run the backlog validator.
 
 ### Triage
 
@@ -149,7 +146,7 @@ Read the file and validate before changing anything.
 - **Add** — compute the next `MS-NNN`, append to `## Milestones` with status
   `Planned`, target `—`, items `—`, and the exit criteria the user gave. Ask for
   a name and exit criteria; do not invent a target date.
-- **Assign** — add or remove `NAV-NNN` IDs in `Items`. Refuse an item that
+- **Assign** — add or remove `ITEM-NNN` IDs in `Items`. Refuse an item that
   already belongs to another milestone; report the existing `MS-NNN`. If the
   item is in `Now`, `Next`, `Blocked`, or `In review`, ask whether the milestone
   becomes `Active`.
@@ -160,20 +157,19 @@ Read the file and validate before changing anything.
   last open item reaches `Done` becomes `Done`. Ask before changing status.
 - **Groom** — use the `Groom` report above; it includes milestone targets,
   status, and item counts.
-- Run `npm run test:backlog` after every change.
+- Run the backlog validator after every change.
 
 ### Promote
 
 1. Find the highest `NN` in `docs/specs/NN-slug.md`; the new spec is `NN + 1`,
    zero-padded to two digits.
 2. Build a short kebab-case slug from the item, at most five words.
-3. Create `docs/specs/NN-slug.md` from the `spec` skill's
-   `references/template.md` — Status, Goal, Non-goals, Contract, Design,
-   Definition of Done, Open questions. Do not invent design decisions; leave
+3. Create `docs/specs/NN-slug.md` from the `spec` skill's template — Status,
+   Goal, Non-goals, Contract, Design, Definition of Done, Open questions. Do not invent design decisions; leave
    open questions for the user.
 4. Put the filename in the row's `Spec` and move the item to `Now` if it fits the
    WIP limit and its dependencies are `Done`, otherwise `Next`.
-5. Run `npm run test:backlog`.
+5. Run the backlog validator.
 
 ## Guardrails
 
@@ -181,7 +177,7 @@ Read the file and validate before changing anything.
   review, close, drop, promote, groom-with-changes). Reading and proposing is
   always fine. The one exception is a defect self-report from the `bug` skill:
   append that one new `Later` / `P3` row with its report link, run
-  `npm run test:backlog`, and touch no other row.
+  the backlog validator, and touch no other row.
 - Do not invent priorities, sizes, dependencies, dates, or spec links.
 - Do not invent milestone targets or exit criteria; ask for them.
 - Do not assign an item to two milestones; surface both IDs and ask.
@@ -190,12 +186,12 @@ Read the file and validate before changing anything.
 - Do not mark anything `Done` without the user's confirmation in this session.
 - Do not reuse, renumber, or delete IDs. Do not delete `Done` or `Dropped` rows.
 - Do not put multi-line content in a table cell; promote the item to a spec.
-- After every mutation, run `npm run test:backlog` and report the result. Fix
+- After every mutation, run the backlog validator and report the result. Fix
   failures before finishing.
 
 ## Checking
 
-`node scripts/verify-backlog.mjs` (wrapped as `npm run test:backlog`) validates
+The backlog validator declared in `metadata.requires` validates
 section order and columns, ID format and uniqueness, enum values, dependency
 targets and cycles, the WIP limit, Done/In review spec links, dates, and
 milestone IDs, statuses, targets, item membership, and status consistency.

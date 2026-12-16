@@ -1,30 +1,31 @@
 ---
 name: deps
-description: Manage Navi's npm and Cargo dependencies by adding or removing packages, finding unused or duplicate versions, aligning lockfiles, and re-running the suites; use when upgrading, pruning, adding a package, or before a release.
+description: Manage dependencies across every manifest and lockfile in the repository by adding or removing packages, finding unused or duplicate versions, aligning lockfiles, and re-running the suites; use when upgrading, pruning, adding a package, or before a release.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "scripts/audit-deps.mjs"
 ---
 
 # Dependencies
 
-Navi spans four dependency surfaces: the root workspace, `runtime`,
-`packages/shared`, and `src-tauri`. Version drift or an unused crate is easy to
-miss because nothing imports it.
+A repository can span several dependency surfaces — a root workspace manifest,
+one manifest per service or package, and a native layer with its own package
+manager. Version drift or an unused package is easy to miss because nothing
+imports it.
 
-Run `npm run audit:deps` from the repository root.
+Run the repository's dependency audit, documented in `AGENTS.md`, from the
+repository root.
 
-## Surfaces
+## Map the surfaces
 
-| Surface | File |
+List every manifest and lockfile the repository declares before touching one;
+the project's `AGENTS.md` names them. A typical layout:
+
+| Surface | Files |
 | --- | --- |
-| Root workspace | `package.json`, `package-lock.json` |
-| Sidecar | `runtime/package.json` |
-| Shared contracts | `packages/shared/package.json` |
-| Rust shell | `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` |
+| Root workspace | the workspace manifest and its lockfile |
+| Each service | that service's manifest and lockfile |
+| Each shared package | that package's manifest |
+| Native layer | the native manifest and lockfile, if the repo has one |
 
 ## Workflow
 
@@ -32,36 +33,32 @@ Run `npm run audit:deps` from the repository root.
    and duplicate.
 2. **Add** a dependency only when the standard library or an existing package
    cannot do the job. Prefer the smaller package; check that it supports the
-   Node or Rust version in `engines` / `rust-version`.
+   runtime version the repo declares.
 3. **Remove** a dependency only after confirming no import remains. Use the
-   package manager, not a hand edit:
-   - `npm uninstall <pkg> -w <workspace>`
-   - `cargo remove <crate>` in `src-tauri/` when available
-4. **Upgrade** one ecosystem at a time. Do not combine an npm bump and a Cargo
-   bump in one change. Major bumps need explicit approval.
-5. Let npm and cargo write the lockfiles. Never hand-edit a lockfile.
-6. Re-run `npm run typecheck`, the affected suites, and `npm run build` when the
-   dependency reaches the webview or the Rust shell.
+   package manager, not a hand edit.
+4. **Upgrade** one ecosystem at a time. Do not combine two package managers'
+   bumps in one change. Major bumps need explicit approval.
+5. Let each package manager write its lockfile. Never hand-edit a lockfile.
+6. Re-run the repo's typecheck gate, the affected suites, and its build when the
+   dependency reaches the UI or the native layer.
 7. Record a user-visible change in `CHANGELOG.md` through the `release` skill.
 
 ## Known exceptions
 
-- `xcap`, `enigo`, `image`, and `base64` are staged for Spec 03 and may look
-  unused until the OS bridge lands. Do not remove them.
-- `@tauri-apps/plugin-global-shortcut` may be used from Rust rather than `src/`;
-  confirm before removing a Tauri plugin package.
-- `serde_json` and `tokio` can be pulled in indirectly by Tauri macros. Treat
-  "not referenced in src-tauri/src" as a question, not a verdict.
-- `@navi/shared` is a workspace package; its version is `*` by design.
+- A dependency staged for a planned feature may look unused until that work
+  lands. Check the spec or backlog row before removing it.
+- A package can be reachable indirectly (macros, plugins, generated code). Treat
+  "not referenced in source" as a question, not a verdict.
+- A shared workspace package may pin a wildcard version by design.
 
 ## Guardrails
 
-- Do not use `--force`, `--legacy-peer-deps`, or `cargo update --precise`
-  without explaining why and getting approval.
-- Do not run `npm audit fix --force` or an unattended upgrade loop.
+- Do not use force, legacy-peer-deps, or precise-version overrides without
+  explaining why and getting approval.
+- Do not run an unattended upgrade loop or an automatic audit fix.
 - Do not add a package that duplicates an existing one for a small convenience.
-- Do not change `engines.node` or `rust-version` without checking the CI and
+- Do not change an engine or runtime version requirement without checking CI and
   developer machines.
-- Do not treat an empty `npm ls` as a clean bill of health; it does not cover
-  Rust or runtime behavior.
+- Do not treat an empty listing as a clean bill of health; it does not cover the
+  native layer or runtime behavior.
 - A dependency change that alters a contract belongs in an ADR first.

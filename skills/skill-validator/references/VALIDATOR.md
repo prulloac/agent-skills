@@ -583,8 +583,8 @@ To extend the validator:
 
 ## References
 
-- [Security Audit Guide](references/SECURITY_AUDIT_GUIDE.md)
-- [Brainstorming Partner Skill](../brainstorming-partner/SKILL.md) *(example skill - may not exist in current repository)*
+- [Security Audit Guide](SECURITY_AUDIT_GUIDE.md)
+- `../brainstorming-partner/SKILL.md` *(example skill - may not exist in current repository)*
 - [OpenCode CLI Documentation](https://opencode.ai/docs)
   """
 

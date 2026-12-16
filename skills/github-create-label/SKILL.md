@@ -2,9 +2,7 @@
 name: github-create-label
 description: Create GitHub issue labels using intelligent tool selection. Automatically leverages tools in order of precedence (GitHub MCP Server → GitHub CLI → REST API). Use when you need to create new labels in a repository with optional customization (name, description, color). Includes support for detecting available authentication methods and graceful fallback between tools.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # GitHub Create Label Skill

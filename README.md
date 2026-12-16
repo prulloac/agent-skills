@@ -1,8 +1,8 @@
 # Agent Skills
 
 Portable skills for AI coding agents, packaged as an **Agent Plugins 1.0.0** plugin.
-The package combines the general-purpose `agent-skills` catalogue with the canonical
-Navi delivery skills and the Weave product/knowledge skills.
+The catalogue is product-agnostic: it covers the software delivery lifecycle,
+general planning, GitHub automation, validation and documentation.
 
 Agent Plugins is the open, vendor-neutral standard for packaging reusable agent
 components ([agent-plugins.org](https://agent-plugins.org), [spec](https://github.com/agentplugins/agent-plugins-spec)).
@@ -17,8 +17,8 @@ Version 1.0.0 is published; the package pins its canonical `$schema` URLs and tr
 | Agent Skills | `skills/<id>/SKILL.md` + `references/` | yes |
 | MCP servers | `mcp.json` | yes — `$schema` + `mcpServers` |
 | GitHub Copilot components | `com.github.copilot/` | client extension namespace |
-| Internal provenance/packs | `skills-manifest.json` | no — repository tooling only |
-| Retired skills | `archive/<source>/<id>/` | no — never discovered |
+| Internal provenance | `skills-manifest.json` | no — repository tooling only |
+| Retired skills | `archive/<upstream>/<id>/` | no — never discovered |
 | Distribution/validation | `scripts/` | no — repository tooling |
 
 `plugin.json`, `skills/` and `mcp.json` are the portable surface. Extra repository
@@ -41,27 +41,10 @@ Tested/known clients and caveats:
 
 ### Copy fallback
 
-For clients that only discover a local skills directory, copy a pack from the
-manifest:
+For clients that only discover a local skills directory, copy the catalogue:
 
 ```sh
-node scripts/sync-skills.mjs --pack core --target .opencode/skills
-node scripts/sync-skills.mjs --pack navi --target .opencode/skills
-node scripts/sync-skills.mjs --pack weave --target .opencode/skills
-```
-
-`core` = general skills, `navi` = Navi lifecycle skills (they expect a Navi-like
-repository), `weave` = Weave product and OKF skills. `--pack all` copies everything.
-Packs are an internal selection mechanism, not an Agent Plugins concept: plugin
-clients discover all 35 skills.
-
-Weave CLI can also be installed directly for OpenCode:
-
-```sh
-./scripts/weave/install.sh            # global
-./scripts/weave/install.sh --project  # current repo
-# Windows:
-.\scripts\weave\install.ps1
+node scripts/sync-skills.mjs --target .opencode/skills
 ```
 
 ## Layout
@@ -77,8 +60,7 @@ agent-skills/
 │   ├── validate-plugin.mjs
 │   ├── validate-skills.mjs
 │   ├── render-skills-table.mjs
-│   ├── sync-skills.mjs
-│   └── weave/                  # Weave CLI installers, check and conformance
+│   └── sync-skills.mjs
 ├── skills-manifest.json
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -91,68 +73,68 @@ agent-skills/
 
 <!-- BEGIN SKILLS -->
 
-| Skill | Pack | Source | Purpose |
-| --- | --- | --- | --- |
-| [`custom-agent-creator`](skills/custom-agent-creator/SKILL.md) | core | agent-skills | Skill to create custom agents for VS Code Copilot or OpenCode, helping users configure and generate agent files with proper formatting and configurat… |
-| [`devcontainer-config`](skills/devcontainer-config/SKILL.md) | core | agent-skills | Comprehensive guide for creating, editing, and validating devcontainer.json configuration files. |
-| [`feature-summary`](skills/feature-summary/SKILL.md) | core | agent-skills | Create comprehensive user-facing feature documentation that describes current and future capabilities, business value, technical implementation and r… |
-| [`github-create-issue`](skills/github-create-issue/SKILL.md) | core | agent-skills | Create GitHub issues with intelligent template matching and tool selection. |
-| [`github-create-label`](skills/github-create-label/SKILL.md) | core | agent-skills | Create GitHub issue labels using intelligent tool selection. |
-| [`github-issue-form-templates`](skills/github-issue-form-templates/SKILL.md) | core | agent-skills | Create and manage GitHub issue form templates using YAML syntax. |
-| [`github-pr-comments`](skills/github-pr-comments/SKILL.md) | core | agent-skills | Analyze and manage GitHub pull request comments with automated categorization, severity assessment, and intelligent response handling. |
-| [`github-pull-request`](skills/github-pull-request/SKILL.md) | core | agent-skills | Create pull requests on GitHub using GitHub MCP, GitHub CLI (gh), or the GitHub REST API. |
-| [`markdown-crossref-validator`](skills/markdown-crossref-validator/SKILL.md) | core | agent-skills | Use this skill when validating markdown links, anchors and file references so they point to existing sections, headings or files. |
-| [`mcp-builder`](skills/mcp-builder/SKILL.md) | core | agent-skills | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. |
-| [`readme-updater`](skills/readme-updater/SKILL.md) | core | agent-skills | Use this skill when you need to keep a repository's README.md file updated with project metadata, installation instructions, usage examples, and more. |
-| [`reusable-commands`](skills/reusable-commands/SKILL.md) | core | agent-skills | Create reusable commands for OpenCode or GitHub Copilot. |
-| [`skill-validator`](skills/skill-validator/SKILL.md) | core | agent-skills | Use this skill when validating an agent skill for correctness, readability, workflow clarity, security and declared dependencies, and when checking t… |
-| [`system-prompt-validator`](skills/system-prompt-validator/SKILL.md) | core | agent-skills | Validate agent system prompts (such as agents.md) for being objective-driven, clear, readable, free of duplicated intentions, without missing or brok… |
-| [`adr`](skills/adr/SKILL.md) | navi | navi | Record and maintain architecture decisions in docs/decisions; use when choosing a durable cross-process contract, technology, or trade-off, or when a… |
-| [`backlog`](skills/backlog/SKILL.md) | navi | navi | Capture, triage, prioritize, and promote Navi work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backl… |
-| [`bug`](skills/bug/SKILL.md) | navi | navi | Capture a Navi defect as a numbered report in docs/bugs with redacted diagnostics and a linked backlog item, then track it through reproduce, fix and… |
-| [`debug`](skills/debug/SKILL.md) | navi | navi | Reproduce, isolate, and fix a Navi failure across the Tauri UI, Hono sidecar, Rust bridge, or shared contracts, then add a regression check; use when… |
-| [`deps`](skills/deps/SKILL.md) | navi | navi | Manage Navi's npm and Cargo dependencies by adding or removing packages, finding unused or duplicate versions, aligning lockfiles, and re-running the… |
-| [`docs-audit`](skills/docs-audit/SKILL.md) | navi | navi | Use when auditing Navi's docs and skills for drift across README tables, CHANGELOG, spec shape and status, ADR index, backlog links and skill command… |
-| [`dod`](skills/dod/SKILL.md) | navi | navi | Run a spec's Definition of Done with the Dod runner, capture evidence in docs/verification, and report pass/fail/blocked per item; use when closing a… |
-| [`env-audit`](skills/env-audit/SKILL.md) | navi | navi | Audit Navi environment variables and secrets across .env.example, the Node sidecar, Rust shell, and Vite frontend; use when config drifts, before a r… |
-| [`hygiene`](skills/hygiene/SKILL.md) | navi | navi | Use when auditing the Navi working tree for stray files, backups, logs, session exports, large artifacts and ignored build output; run before a hando… |
-| [`implement`](skills/implement/SKILL.md) | navi | navi | Implement a Navi change from an accepted spec or backlog item by reading the contract, making the smallest edit, running focused checks, and self-rev… |
-| [`interview`](skills/interview/SKILL.md) | navi | navi | Ask the user for decisions and missing facts as a structured interview instead of guessing; use whenever a task is blocked on a preference, scope cal… |
-| [`mutation`](skills/mutation/SKILL.md) | navi | navi | Measure whether the suites would notice a wrong implementation by mutating a module and re-running the suite that should catch it, on demand rather t… |
-| [`parallel`](skills/parallel/SKILL.md) | navi | navi | Run independent file-changing tasks in parallel by giving each subagent its own git worktree and branch, with a controller that owns plans, questions… |
-| [`quality`](skills/quality/SKILL.md) | navi | navi | Use when keeping a Navi change minimal, clean and extendable — the smallest complete diff, one seam per feature, private-by-default exports and capab… |
-| [`release`](skills/release/SKILL.md) | navi | navi | Cut a Navi release by choosing a semver bump, syncing versions across package.json, Cargo.toml and tauri.conf.json, updating CHANGELOG.md, and runnin… |
-| [`security`](skills/security/SKILL.md) | navi | navi | Use when reviewing Navi's security surface before release or when adding an endpoint, permission, env var or OS action; covers bearer auth, CORS, CSP… |
-| [`spec`](skills/spec/SKILL.md) | navi | navi | Author and audit Navi specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code, ports, or SS… |
-| [`test`](skills/test/SKILL.md) | navi | navi | Add or extend Navi's verification harness in scripts/verify-*.mjs and wire new suites into scripts/run-dod.mjs; use when a spec's Definition of Done… |
-| [`vcs`](skills/vcs/SKILL.md) | navi | navi | Initialize and use git for Navi safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering witho… |
-| [`okf-generator`](skills/okf-generator/SKILL.md) | weave | weave | Use when generating or validating Open Knowledge Format (OKF v0.2) markdown documents with YAML frontmatter, following the Google Cloud knowledge-cat… |
-| [`weave-cli`](skills/weave-cli/SKILL.md) | weave | weave | Use when operating a Weave knowledge workspace — create workspaces, add and remove bundles, ingest, sync, export and maintain embeddings — and route… |
+| Skill | Purpose |
+| --- | --- |
+| [`adr`](skills/adr/SKILL.md) | Record and maintain architecture decisions in docs/decisions; use when choosing a durable cross-process contract, technology, or trade-off, or when a… |
+| [`backlog`](skills/backlog/SKILL.md) | Capture, triage, prioritize, and promote work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backlog, g… |
+| [`bug`](skills/bug/SKILL.md) | Capture a product defect as a numbered report in docs/bugs with redacted diagnostics and a linked backlog item, then track it through reproduce, fix… |
+| [`custom-agent-creator`](skills/custom-agent-creator/SKILL.md) | Skill to create custom agents for VS Code Copilot or OpenCode, helping users configure and generate agent files with proper formatting and configurat… |
+| [`debug`](skills/debug/SKILL.md) | Reproduce, isolate, and fix a failure across process boundaries, then add a regression check; use when a test fails, a bug is reported, a suite is fl… |
+| [`deps`](skills/deps/SKILL.md) | Manage dependencies across every manifest and lockfile in the repository by adding or removing packages, finding unused or duplicate versions, aligni… |
+| [`devcontainer-config`](skills/devcontainer-config/SKILL.md) | Comprehensive guide for creating, editing, and validating devcontainer.json configuration files. |
+| [`docs-audit`](skills/docs-audit/SKILL.md) | Use when auditing a repository's docs and skills for drift across README tables, CHANGELOG, spec shape and status, ADR index, backlog links and skill… |
+| [`dod`](skills/dod/SKILL.md) | Run a spec's Definition of Done with the repository's verification runner, capture evidence in docs/verification, and report pass/fail/blocked per it… |
+| [`env-audit`](skills/env-audit/SKILL.md) | Audit environment variables and secrets across the example env file, every process that reads them, and the UI bundle; use when config drifts, before… |
+| [`feature-summary`](skills/feature-summary/SKILL.md) | Create comprehensive user-facing feature documentation that describes current and future capabilities, business value, technical implementation and r… |
+| [`github-create-issue`](skills/github-create-issue/SKILL.md) | Create GitHub issues with intelligent template matching and tool selection. |
+| [`github-create-label`](skills/github-create-label/SKILL.md) | Create GitHub issue labels using intelligent tool selection. |
+| [`github-issue-form-templates`](skills/github-issue-form-templates/SKILL.md) | Create and manage GitHub issue form templates using YAML syntax. |
+| [`github-pr-comments`](skills/github-pr-comments/SKILL.md) | Analyze and manage GitHub pull request comments with automated categorization, severity assessment, and intelligent response handling. |
+| [`github-pull-request`](skills/github-pull-request/SKILL.md) | Create pull requests on GitHub using GitHub MCP, GitHub CLI (gh), or the GitHub REST API. |
+| [`hygiene`](skills/hygiene/SKILL.md) | Use when auditing the working tree for stray files, backups, logs, session exports, large artifacts and ignored build output; run before a handoff or… |
+| [`implement`](skills/implement/SKILL.md) | Implement a change from an accepted spec or backlog item by reading the contract, making the smallest edit, running focused checks, and self-reviewin… |
+| [`interview`](skills/interview/SKILL.md) | Ask the user for decisions and missing facts as a structured interview instead of guessing; use whenever a task is blocked on a preference, scope cal… |
+| [`markdown-crossref-validator`](skills/markdown-crossref-validator/SKILL.md) | Use this skill when validating markdown links, anchors and file references so they point to existing sections, headings or files. |
+| [`mcp-builder`](skills/mcp-builder/SKILL.md) | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. |
+| [`mutation`](skills/mutation/SKILL.md) | Measure whether the suites would notice a wrong implementation by mutating a module and re-running the suite that should catch it, on demand rather t… |
+| [`okf-generator`](skills/okf-generator/SKILL.md) | Use when generating or validating Open Knowledge Format (OKF v0.2) markdown documents with YAML frontmatter, following the Google Cloud knowledge-cat… |
+| [`parallel`](skills/parallel/SKILL.md) | Run independent file-changing tasks in parallel by giving each subagent its own git worktree and branch, with a controller that owns plans, questions… |
+| [`quality`](skills/quality/SKILL.md) | Use when keeping a change minimal, clean and extendable — the smallest complete diff, one seam per feature, private-by-default exports and capability… |
+| [`readme-updater`](skills/readme-updater/SKILL.md) | Use this skill when you need to keep a repository's README.md file updated with project metadata, installation instructions, usage examples, and more. |
+| [`release`](skills/release/SKILL.md) | Cut a release by choosing a semver bump, syncing versions across every manifest and lockfile, updating CHANGELOG.md, and running preflight checks; us… |
+| [`reusable-commands`](skills/reusable-commands/SKILL.md) | Create reusable commands for OpenCode or GitHub Copilot. |
+| [`security`](skills/security/SKILL.md) | Use when reviewing a product's security surface before release or when adding an endpoint, permission, env var or OS action; covers authentication, C… |
+| [`skill-validator`](skills/skill-validator/SKILL.md) | Use this skill when validating an agent skill for correctness, readability, workflow clarity, security and declared dependencies, and when checking t… |
+| [`spec`](skills/spec/SKILL.md) | Author and audit specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code and contracts, or… |
+| [`system-prompt-validator`](skills/system-prompt-validator/SKILL.md) | Validate agent system prompts (such as agents.md) for being objective-driven, clear, readable, free of duplicated intentions, without missing or brok… |
+| [`test`](skills/test/SKILL.md) | Add or extend the repository's verification harness and wire new suites into its runner; use when a spec's Definition of Done needs a command, a capa… |
+| [`vcs`](skills/vcs/SKILL.md) | Initialize and use git safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewrit… |
 
 <!-- END SKILLS -->
 
-## Which skill wins?
+## How the catalogue fits together
 
-This catalogue resolves overlapping skills deliberately:
-
-1. **Navi** skills own the SDLC/artifact lifecycle and take precedence in any overlap.
-2. **Weave** skills cover Weave-specific product and knowledge work.
-3. **agent-skills** provides the remaining general-purpose toolbox.
+Each skill owns one artifact or gate, and supporting skills hand work back to that
+owner. The delivery lifecycle is `backlog` → `spec`/`adr` → `implement` →
+`quality` → `test`/`dod` → `release`; `bug`, `debug`, `vcs` and `parallel` support
+it, and `interview` resolves blocking decisions. The remaining skills cover general
+planning, GitHub automation, documentation, validation and authoring.
 
 Retired skills stay in `archive/` with a redirect and are never discovered:
 
-| Retired | Redirect | Source |
-| --- | --- | --- |
-| `feature-breakdown` | `spec` | agent-skills |
-| `feature-planning` | `spec` (`backlog` for sequencing) | agent-skills |
-| `git-commit-workflow` | `vcs` | agent-skills |
-| `git-worktrees-usage` | `parallel` | agent-skills |
-| `semver-changelog` | `release` | agent-skills |
-| `spec-writer` | `spec` | weave |
-| `bdd-tester` | `test` | weave |
-| `tdd-coder` | `implement` | weave |
-| `git-stack-reviewer` | `vcs` / `parallel` | weave |
-| `systematic-debugging` | `debug` | weave |
+| Retired | Redirect |
+| --- | --- |
+| `feature-breakdown` | `spec` |
+| `feature-planning` | `spec` (`backlog` for sequencing) |
+| `git-commit-workflow` | `vcs` |
+| `git-worktrees-usage` | `parallel` |
+| `semver-changelog` | `release` |
+| `spec-writer` | `spec` |
+| `bdd-tester` | `test` |
+| `tdd-coder` | `implement` |
+| `git-stack-reviewer` | `vcs` / `parallel` |
+| `systematic-debugging` | `debug` |
+| `knowledge-cli` | `okf-generator` |
 
 ## Validation
 
@@ -165,17 +147,11 @@ npm run check             # validate + readme check
 
 The validator enforces the Agent Plugins 1.0.0 manifest shape, `mcp.json` shape,
 name constraints, fixed `skills/` discovery, Agent Skills frontmatter, local
-reference links, path containment, and manifest/redirect consistency. Weave
-conformance:
+reference links, path containment, manifest/redirect consistency and the ban on
+naming external products in skill files.
 
-```sh
-WEAVE_BIN=/path/to/weave ./scripts/weave/conformance.sh
-# or build from a checkout:
-WEAVE_REPO=/path/to/weave ./scripts/weave/conformance.sh
-```
-
-CI runs validation, Markdown lint, an advisory Agent Plugins 1.1.0 readiness check,
-and Weave conformance.
+CI runs validation, Markdown lint and an advisory Agent Plugins 1.1.0 readiness
+check.
 
 ## MCP
 

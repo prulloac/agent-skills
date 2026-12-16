@@ -1,7 +1,6 @@
 # Pre-dispatch safety checks
 
-Harvested from the retired `git-worktrees-usage`. `parallel` owns the worktree
-and controller protocol; these checks run before dispatch.
+`parallel` owns the worktree and controller protocol; these checks run before dispatch.
 
 ## Project-local worktree directory
 
@@ -18,12 +17,8 @@ before creating a worktree. Never create tracked worktree contents.
 
 Detect and run the host project's setup before the worker edits:
 
-```sh
-[ -f package.json ] && npm install
-[ -f Cargo.toml ] && cargo build
-[ -f go.mod ] && go mod download
-[ -f requirements.txt ] && pip install -r requirements.txt
-```
+Use the host project's documented setup command (dependency install plus any
+build the tests need), then run the narrow baseline test.
 
 Then run the narrow baseline test. If it fails, report the failures and ask
 whether to investigate before dispatch; do not let a worker start on a broken

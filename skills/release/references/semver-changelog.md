@@ -1,12 +1,11 @@
 # SemVer and Keep a Changelog quick reference
 
-Harvested from the retired `semver-changelog`. The `release` skill owns version
-sync, approval and preflight; this reference covers classification only.
+The `release` skill owns version sync, approval and preflight; this reference covers classification only.
 
 ## Semantic Versioning
 
-- **MAJOR** — incompatible contract or behavior change (ports, SSE names/order,
-  auth, shared types, a removed skill/artifact).
+- **MAJOR** — incompatible contract or behavior change (ports, event
+  names/order, auth, shared types, a removed skill/artifact).
 - **MINOR** — backward-compatible capability or completed spec.
 - **PATCH** — fixes and tooling only.
 

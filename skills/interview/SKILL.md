@@ -2,10 +2,7 @@
 name: interview
 description: Ask the user for decisions and missing facts as a structured interview instead of guessing; use whenever a task is blocked on a preference, scope call, approval, or value only the user can supply, or when a backlog, spec, ADR, design or implementation choice has more than one defensible answer.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
 ---
 
 # Interview

@@ -1,0 +1,10 @@
+# Build context for the validation image. Not part of the plugin; Docker only.
+.git
+.github
+.devcontainer
+.opencode
+com.github.copilot
+node_modules
+**/node_modules
+*.log
+.DS_Store

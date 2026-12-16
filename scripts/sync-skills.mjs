@@ -5,15 +5,13 @@ import { readJson } from "./lib/skills.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-let pack = "all";
 let target = "";
 let dryRun = false;
 for (let i = 0; i < args.length; i += 1) {
-  if (args[i] === "--pack") pack = args[++i];
-  else if (args[i] === "--target") target = args[++i];
+  if (args[i] === "--target") target = args[++i];
   else if (args[i] === "--dry-run") dryRun = true;
   else if (args[i] === "--help" || args[i] === "-h") {
-    console.log("Usage: node scripts/sync-skills.mjs --target <skills-dir> [--pack core|navi|weave|all] [--dry-run]");
+    console.log("Usage: node scripts/sync-skills.mjs --target <skills-dir> [--dry-run]");
     process.exit(0);
   }
 }
@@ -22,11 +20,9 @@ if (!target) {
   process.exit(1);
 }
 const manifest = readJson(path.join(root, "skills-manifest.json"));
-const selected = Object.entries(manifest.skills).filter(([, entry]) =>
-  entry.status === "active" && (pack === "all" || entry.pack === pack)
-);
+const selected = Object.entries(manifest.skills).filter(([, entry]) => entry.status === "active");
 if (!selected.length) {
-  console.error("no active skills matched pack " + pack);
+  console.error("no active skills found in the manifest");
   process.exit(1);
 }
 for (const [id] of selected) {
@@ -40,4 +36,4 @@ for (const [id] of selected) {
   fs.cpSync(from, to, { recursive: true });
   console.log("copied " + id);
 }
-console.log((dryRun ? "dry-run: " : "") + selected.length + " skill(s), pack " + pack);
+console.log((dryRun ? "dry-run: " : "") + selected.length + " skill(s)");

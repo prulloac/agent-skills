@@ -2,11 +2,8 @@
 name: adr
 description: Record and maintain architecture decisions in docs/decisions; use when choosing a durable cross-process contract, technology, or trade-off, or when an existing decision needs superseding.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "docs/decisions/README.md, scripts/audit-docs.mjs"
+  requires: "docs/decisions/README.md"
 ---
 
 # ADR
@@ -42,8 +39,8 @@ a new ADR that supersedes it and update the old record's status line.
 Write an ADR for a choice that is:
 
 - cross-process or cross-workspace (ports, auth, shared types, storage),
-- expensive to reverse (Tauri vs Electron, local models vs remote, coordinate
-  contracts),
+- expensive to reverse (a framework or runtime swap, a hosted vs local
+  dependency, a cross-process contract),
 - likely to be re-litigated by a future session, or
 - a deliberate deviation from a spec.
 
@@ -72,5 +69,5 @@ decisions.
 - Do not put implementation detail or full code listings in an ADR.
 - Do not create an ADR for every change; the index should stay short enough to
   read in one sitting.
-- Cite the concrete constraint (a Windows API limitation, a Tauri ACL rule),
-  not a preference.
+- Cite the concrete constraint (an OS API limitation, a permission rule), not a
+  preference.

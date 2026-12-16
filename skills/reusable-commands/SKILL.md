@@ -2,9 +2,7 @@
 name: reusable-commands
 description: Create reusable commands for OpenCode or GitHub Copilot. Use this skill when a user wants to automate a repetitive prompt or task by creating a custom slash command.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # Reusable Commands Skill
@@ -15,7 +13,8 @@ This skill helps you create custom, reusable commands and prompts for either Ope
 
 - [OpenCode Commands Documentation](references/opencode-commands.md)
 - [GitHub Copilot Prompt Files Documentation](references/copilot-prompt-files.md)
-- [Templates](assets/) - Example templates for creating commands
+- [OpenCode command template](assets/opencode-command-template.md) - Starter file for a new command
+- [Copilot prompt template](assets/copilot-prompt-template.prompt.md) - Starter file for a prompt file
 
 ## Security Considerations
 

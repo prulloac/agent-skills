@@ -3,7 +3,6 @@ import path from "node:path";
 
 export const PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 export const MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
-export const PACK_ORDER = ["core", "navi", "weave"];
 
 export function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -91,18 +90,15 @@ export function renderSkillsTable(root) {
   const skillsDir = path.join(root, "skills");
   const rows = Object.entries(manifest.skills)
     .filter(([, entry]) => entry.status === "active")
-    .sort(([a, ae], [b, be]) => {
-      const pack = PACK_ORDER.indexOf(ae.pack) - PACK_ORDER.indexOf(be.pack);
-      return pack !== 0 ? pack : a.localeCompare(b);
-    })
-    .map(([id, entry]) => {
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([id]) => {
       const text = fs.readFileSync(path.join(skillsDir, id, "SKILL.md"), "utf8");
       const parsed = parseFrontmatter(text);
       const description = parsed.frontmatter?.description || "";
       const purpose = firstSentence(description).replace(/\|/g, "\\|");
-      return "| [`" + id + "`](skills/" + id + "/SKILL.md) | " + entry.pack + " | " + entry.source + " | " + purpose + " |";
+      return "| [`" + id + "`](skills/" + id + "/SKILL.md) | " + purpose + " |";
     });
-  return ["| Skill | Pack | Source | Purpose |", "| --- | --- | --- | --- |", ...rows].join("\n");
+  return ["| Skill | Purpose |", "| --- | --- |", ...rows].join("\n");
 }
 
 export function walkFiles(dir) {
@@ -124,7 +120,7 @@ export function localMarkdownTargets(text) {
   for (const match of cleaned.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
     const target = match[1].trim();
     if (!target || target.startsWith("#")) continue;
-    if (/^(https?:|mailto:|weave:|data:)/i.test(target)) continue;
+    if (/^(https?:|mailto:|data:)/i.test(target)) continue;
     if (target.startsWith("/") || target.includes("<") || target.includes(">")) continue;
     targets.push(target);
   }

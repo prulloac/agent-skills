@@ -1,7 +1,7 @@
 # Archive
 
-Retired skills live here by source repository (`archive/agent-skills/`,
-`archive/weave/`). Each folder keeps its original files and a `RETIRED.md`
+Retired skills live here by upstream source (`archive/agent-skills/`,
+`archive/knowledge/`). Each folder keeps its original files and a `RETIRED.md`
 redirect.
 
 This directory is **outside `skills/`**, so Agent Plugins clients never discover

@@ -26,6 +26,22 @@ jobs:
       - name: Markdown lint (repository docs)
         run: npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "AGENTS.md" "MIGRATION.md" "CHANGELOG.md" "com.github.copilot/**/*.md"
 
+  validation-image:
+    # Isolated validation harness: package check, install, mock gates and the
+    # static conformance audit. Advisory while the image cost and the audit
+    # rules are being tuned; drop continue-on-error once it is stable.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build validation image
+        run: docker build -f validation/Dockerfile -t agent-skills-validation .
+      - name: Static conformance audit
+        run: |
+          docker run --rm agent-skills-validation \
+            node /opt/agent-skills/validation/audit-skills.mjs \
+              --consumer /workspace/mock-project --strict
+
   readiness-1-1:
     # Non-blocking: validate against the Agent Plugins 1.1.0 working draft.
     continue-on-error: true
@@ -44,20 +60,3 @@ jobs:
           npx --yes ajv-cli@5 validate -s /tmp/plugin.schema.json -d /tmp/plugin.json --spec=draft2020
           npx --yes ajv-cli@5 validate -s /tmp/mcp.schema.json -d /tmp/mcp.json --spec=draft2020
         continue-on-error: true
-
-  weave-conformance:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.27"
-          cache: false
-      - name: Install Weave from main
-        run: go install github.com/prulloac/weave/cmd/weave@main
-      - name: Add Go bin to PATH
-        run: echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-      - name: Check skills and plugin
-        run: ./scripts/weave/check.sh
-      - name: Conformance
-        run: WEAVE_BIN="$(go env GOPATH)/bin/weave" ./scripts/weave/conformance.sh

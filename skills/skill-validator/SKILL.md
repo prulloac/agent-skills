@@ -2,9 +2,7 @@
 name: skill-validator
 description: Use this skill when validating an agent skill for correctness, readability, workflow clarity, security and declared dependencies, and when checking that it loads independently without undeclared cross-skill assumptions.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # Skill Validator

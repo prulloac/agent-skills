@@ -1,16 +1,13 @@
 ---
 name: vcs
-description: Initialize and use git for Navi safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewriting history; use when the checkout has no git repository, before a large refactor or handoff, or when preparing a commit.
+description: Initialize and use git safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewriting history; use when the checkout has no git repository, before a large refactor or handoff, or when preparing a commit.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
 ---
 
 # Version control
 
-Several Navi skills assume history and diffs, but this checkout may not be a git
+Several skills assume history and diffs, but this checkout may not be a git
 repository. This skill establishes version control safely and keeps commits
 small enough to review.
 
@@ -31,8 +28,8 @@ a previous commit exists.
 
 Only with the user's approval:
 
-1. Confirm `.gitignore` covers `.env`, `node_modules/`, `dist/`, `target/`,
-   `.vite/`, and `*.log`.
+1. Confirm `.gitignore` covers local env files, dependency directories, build
+   output, and `*.log`.
 2. Run `git init`.
 3. Run `git status --short` and review every path before staging.
 4. Make one initial commit that excludes local secrets and build output.
@@ -51,11 +48,10 @@ If a remote is expected, ask for its URL before adding it. Do not push.
    ```
 
    Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `perf`.
-   Scopes from the backlog areas: `runtime`, `overlay`, `os-bridge`, `hitl`,
-   `shared`, `tooling`, `docs`.
-4. Run the narrow check before committing; run
-   `node scripts/run-dod.mjs quick` before a handoff.
-5. For parallel work, use a branch (`git switch -c <name>`) or an OpenCode
+   Scopes come from the repo's documented areas.
+4. Run the narrow check before committing; run the repo's quick check before a
+   handoff.
+5. For parallel work, use a branch (`git switch -c <name>`) or an isolated
    worktree; keep one concern per branch. `parallel` owns the multi-worktree
    dispatch, rebase and conflict workflow.
 
@@ -70,11 +66,13 @@ If a remote is expected, ask for its URL before adding it. Do not push.
 
 ## Guardrails
 
-- Never commit `.env`, `.env.local`, tokens, `node_modules/`, `dist/`,
-  `src-tauri/target/`, logs, or verification output containing secrets.
+- Never commit `.env`, `.env.local`, tokens, dependency directories, build
+  output, logs, or verification output containing secrets.
 - Never rewrite history on a branch someone else may have pulled.
 - Do not initialize, commit, tag, or push without the user's approval.
-- The AGENTS.md `GO-YOLO` loop is a standing in-session authorization for commits and quick checks inside the named milestone. It does not override the ask-before-network/UI/build/install gates or the release/tag prohibitions.
+- An in-session commit authorization recorded in the repo's `AGENTS.md` does not
+  override the ask-before-network/UI/build/install gates or the release/tag
+  prohibitions.
 - Do not use git to bypass the artifact skills: backlog, spec, ADR, and
   verification changes still go through their owners.
 - If a commit contains a secret, say so immediately and rotate it; deleting the

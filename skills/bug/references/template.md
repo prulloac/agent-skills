@@ -3,7 +3,7 @@
 - Status: Open — YYYY-MM-DD
 - Severity: S2
 - Area: <lowercase-kebab-case, same vocabulary as the backlog>
-- Backlog: <NAV-NNN, or — until the item is captured>
+- Backlog: <ITEM-NNN, or — until the item is captured>
 
 ## Summary
 
@@ -11,7 +11,7 @@
 
 ## Steps to reproduce
 
-1. <Starting state: app running, which overlay, which model.>
+1. <Starting state: app running, which screen or mode, which provider.>
 2. <Exact action: keystroke, click, message, or command.>
 3. <Observed result.>
 
@@ -23,23 +23,23 @@ Repro rate: <N/M attempts, or "not reproduced yet">.
 
 ## Actual
 
-<What happens instead. Exact error text, SSE event order, coordinates, or exit
+<What happens instead. Exact error text, event order, coordinates, or exit
 code. Do not paraphrase a message you have not seen.>
 
 ## Environment
 
-<The diagnostics bundle from `npm run bug:diagnostics`, pasted verbatim. If a
-long log tail was stored separately, name that file here.>
+<The diagnostics bundle from the repo's diagnostics command, pasted verbatim. If
+a long log tail was stored separately, name that file here.>
 
 ## Evidence
 
-<Log lines, screenshots, SSE traces, SQLite rows, console output. Link files
+<Log lines, screenshots, event traces, database rows, console output. Link files
 stored next to this report. Quote only redacted content.>
 
 ## Blast radius
 
-<Which surfaces are affected: overlay UI, sidecar, Rust bridge, shared contract,
-OS actions. What still works. Any workaround the user has.>
+<Which surfaces are affected: UI, service, native layer, shared contract, OS
+actions. What still works. Any workaround the user has.>
 
 ## Suspected cause
 

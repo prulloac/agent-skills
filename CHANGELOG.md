@@ -6,22 +6,54 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `validation/` isolated validation harness: a Docker image that installs the
+  skills into a mock consumer repository, a static conformance audit that
+  checks instructions against that layout and against each other, and
+  behavioural scenarios with observable pass/fail assertions. The default
+  agent model is free and needs no credential. Repository tooling only; it is
+  not part of the plugin package.
+
+### Changed
+
+- Skills no longer name the upstream products they were harvested from; the
+  validator now fails on any direct reference inside `skills/`.
+- Frontmatter no longer carries `source`, `pack` or `applies_to`, and the manifest
+  no longer partitions the catalogue into packs. `sync-skills.mjs` copies the whole
+  catalogue (`--pack` removed); the README table lists skill and purpose only.
+- The delivery and support skills are now stack-neutral: descriptions, gates,
+  ports, event names, workspace layout and command examples no longer assume a
+  particular framework, language or package manager. Stack-specific profiles
+  (`go-profile.md` in debug and implement) were folded into generic guidance and
+  removed; `okf-profile.md` keeps only the knowledge-repo convention.
+- `feature-summary` drops the product-specific sample summaries; the template and
+  references define the shape instead. `readme-updater` keeps a single generic
+  worked example and relies on its multi-ecosystem discovery reference.
+
+### Removed
+
+- `knowledge-cli` retired to `archive/knowledge/knowledge-cli/` with an
+  `okf-generator` redirect.
+- Product-specific installers and checks under `scripts/`, and the related CI
+  conformance job.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
 
 - Agent Plugins 1.0.0 packaging: root `plugin.json`, `skills/` fixed discovery,
   conformant `mcp.json`, and `com.github.copilot/` extension namespace.
-- Canonical Navi SDLC skills: backlog, spec, ADR, implement, quality, mutation,
+- Canonical SDLC delivery skills: backlog, spec, ADR, implement, quality, mutation,
   debug, bug, test, dod, release, env-audit, hygiene, docs-audit, security, deps,
   vcs, parallel and interview.
-- Weave product and knowledge skills: `weave-cli` with references and distribution
+- Product and knowledge skills: `knowledge-cli` with references and distribution
   tooling, plus `okf-generator`.
-- Harvested reference material for the navi winners (spec, backlog, implement, test,
-  vcs, parallel, release, debug).
+- Harvested reference material for the delivery winners (spec, backlog, implement,
+  test, vcs, parallel, release, debug).
 - Deterministic validation: `scripts/validate-plugin.mjs`,
-  `scripts/validate-skills.mjs`, generated README table checks, pack sync script,
-  Agent Plugins 1.1.0 advisory readiness job and Weave conformance CI.
+  `scripts/validate-skills.mjs`, generated README table checks, catalogue sync
+  script, Agent Plugins 1.1.0 advisory readiness job and conformance CI.
 - MIT LICENSE and `MIGRATION.md` provenance record.
 
 ### Changed

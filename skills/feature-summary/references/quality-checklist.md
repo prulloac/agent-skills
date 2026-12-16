@@ -141,7 +141,7 @@ Use this checklist to validate feature documentation before publishing.
 
 ## Version and Status
 
-- [ ] Version matches package.json
+- [ ] Version matches the project manifest
 - [ ] Status matches actual implementation
 - [ ] Release date is accurate
 - [ ] "Since" version is correct

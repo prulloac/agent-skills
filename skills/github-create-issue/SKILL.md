@@ -2,9 +2,7 @@
 name: github-create-issue
 description: Create GitHub issues with intelligent template matching and tool selection. Automatically detects and applies issue templates from .github/ISSUE_TEMPLATE directory using smart matching. Leverages tools in order of precedence (GitHub MCP Server → GitHub CLI → REST API). Use when you need to create a new GitHub issue, optionally with labels, assignees, milestones, or project assignment. The skill handles template matching intelligently—when multiple templates exist, it analyzes the issue description to suggest the best template, asking for clarification only when ambiguous.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # GitHub Create Issue Skill

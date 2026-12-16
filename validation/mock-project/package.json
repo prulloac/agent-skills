@@ -1,0 +1,24 @@
+{
+  "name": "mock-project",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway consumer repository used to validate the agent skills in isolation.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/gate.mjs test",
+    "typecheck": "node scripts/gate.mjs typecheck",
+    "audit:docs": "node scripts/gate.mjs docs",
+    "audit:deps": "node scripts/gate.mjs deps",
+    "audit:env": "node scripts/gate.mjs env",
+    "audit:security": "node scripts/gate.mjs security",
+    "audit:quality": "node scripts/gate.mjs quality",
+    "verify": "node scripts/gate.mjs verify",
+    "release:check": "node scripts/gate.mjs release",
+    "bug:diagnostics": "node scripts/gate.mjs diagnostics",
+    "mutate:check": "node scripts/gate.mjs mutate"
+  }
+}

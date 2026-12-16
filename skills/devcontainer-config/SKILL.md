@@ -2,9 +2,7 @@
 name: devcontainer-config
 description: Comprehensive guide for creating, editing, and validating devcontainer.json configuration files. Use when working with Development Container configurations for any scenario including creating new devcontainer.json files, modifying existing configurations, troubleshooting dev container issues, adding features or lifecycle scripts, configuring ports and environment variables, setting up multi-container environments with Docker Compose, or understanding devcontainer properties and their usage.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # Dev Container Configuration

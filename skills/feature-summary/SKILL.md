@@ -1,10 +1,8 @@
 ---
 name: feature-summary
-description: Create comprehensive user-facing feature documentation that describes current and future capabilities, business value, technical implementation and roadmap. Use when preparing feature summaries or a feature catalogue; it complements the navi-derived `spec` (plan of record) and `dod` (verification evidence) skills and does not replace the contract. Writes `docs/features/<feature-name>/summary.md`.
+description: Create comprehensive user-facing feature documentation that describes current and future capabilities, business value, technical implementation and roadmap. Use when preparing feature summaries or a feature catalogue; it complements the `spec` (plan of record) and `dod` (verification evidence) skills and does not replace the contract. Writes `docs/features/<feature-name>/summary.md`.
 metadata:
-  source: agent-skills
   version: "1.0.0"
-  pack: core
 ---
 
 # Feature Summary Skill
@@ -26,7 +24,7 @@ Use this skill when you have a **completed feature** (or a detailed feature brea
 
 **Key indicator**: You're asking "How do we document and communicate this feature?" or "What should users know about this capability?"
 
-**Works best with**: `spec` (the plan of record and contract) and `dod` (verification evidence). Feature work in a navi-style repo is owned by `backlog`, `spec`, `implement` and `dod`; this skill handles the user-facing documentation layer.
+**Works best with**: `spec` (the plan of record and contract) and `dod` (verification evidence). Feature work in a spec-driven repo is owned by `backlog`, `spec`, `implement` and `dod`; this skill handles the user-facing documentation layer.
 
 ## When NOT to Use
 
@@ -67,7 +65,7 @@ docs/features/[feature-name]/
 ├── configuration.md          (optional — created by this skill)
 └── reference.md              (optional — created by this skill)
 
-Navi-style repos keep the contract in `docs/specs/NN-*.md` and evidence in
+Spec-driven repos keep the contract in `docs/specs/NN-*.md` and evidence in
 `docs/verification/NN-*.md`; do not duplicate those artifacts here.
 ```
 
@@ -82,7 +80,7 @@ When this skill completes, it creates:
    - 150-250 lines covering all major aspects
    - Serves multiple audiences (users, developers, stakeholders)
    - Includes feature type classification
-   - **Example**: `docs/features/git-blame-overlay/summary.md`
+   - **Example**: `docs/features/<feature-name>/summary.md`
 
 2. **Optional: Configuration Reference** (`docs/features/[feature-name]/configuration.md`)
    - Detailed configuration options and examples
@@ -93,8 +91,8 @@ When this skill completes, it creates:
    - Architecture decisions and patterns
    
 4. **Supporting Structure**:
-   - the host repo's plan of record (`docs/specs/NN-*.md` in navi-style repos) — owned by `spec`
-   - `docs/verification/NN-*.md` in navi-style repos — DoD evidence owned by `dod`
+   - the host repo's plan of record (`docs/specs/NN-*.md` in spec-driven repos) — owned by `spec`
+   - `docs/verification/NN-*.md` in spec-driven repos — DoD evidence owned by `dod`
 
 ## Workflow Overview
 
@@ -155,7 +153,7 @@ Assign the feature to one or more categories:
 
 | Category | Description | Examples |
 |----------|-------------|----------|
-| **Core Functionality** | Essential feature defining the product's primary purpose | Git blame overlay, authentication system |
+| **Core Functionality** | Essential feature defining the product's primary purpose | the primary workflow, authentication system |
 | **Customization** | Allows users to personalize behavior and appearance | Output patterns, color customization |
 | **User Experience** | Improves usability, visual integration, and workflow | Theme adaptation, command palette |
 | **Accessibility** | Supports users with different abilities and needs | Color options, keyboard shortcuts, ARIA labels |
@@ -177,11 +175,9 @@ Feature summaries include these key sections (in order):
 8. **Status and Roadmap** - Current status, limitations, future enhancements
 9. **Related Features** - Cross-references to related features
 
-**For a complete template with examples and detailed guidelines**, see:
-- [`assets/documentation-template.md`](assets/documentation-template.md) - Blank template for creating new features
-- [`examples/example-feature-summary-core.md`](examples/example-feature-summary-core.md) - Core functionality example
-- [`examples/example-feature-summary-customization.md`](examples/example-feature-summary-customization.md) - Customization example
-- [`examples/example-feature-summary-performance.md`](examples/example-feature-summary-performance.md) - Performance example
+**For the complete template and detailed guidelines**, see
+[`assets/documentation-template.md`](assets/documentation-template.md). Feature
+types, quality checks and the workflow are described in `references/`.
 
 ## Feature Type Classification
 
@@ -194,7 +190,7 @@ Every feature should be classified with a primary type and optional secondary ty
 
 | Type | Icon | Purpose | Example |
 |------|------|---------|---------|
-| **Core Functionality** | ⭐ | Essential, defines product purpose | Git blame overlay |
+| **Core Functionality** | ⭐ | Essential, defines product purpose | the primary workflow |
 | **Customization** | 🎨 | Personalization & preferences | Output patterns |
 | **User Experience** | 👥 | Usability & visual integration | Theme-aware styling |
 | **Accessibility** | ♿ | Support for diverse users | Color options |
@@ -266,6 +262,7 @@ The feature-summary skill works as part of a larger feature documentation ecosys
 - **Overview of the skill ecosystem**: [`references/ecosystem-diagram.md`](references/ecosystem-diagram.md)
 - **Practical integration workflows**: [`references/workflow-integration-guide.md`](references/workflow-integration-guide.md)
 - **Quick navigation**: [`references/integration-guide.md`](references/integration-guide.md)
+- **Quality checklist**: [`references/quality-checklist.md`](references/quality-checklist.md)
 
 ### Recommended Skill Sequence
 
@@ -306,11 +303,9 @@ Before finalizing feature documentation:
 
 ## Example Output
 
-For a real example of how feature documentation should look, see the example feature summaries:
-
-- Reference: `examples/example-feature-summary-core.md` (Core functionality example)
-- Reference: `examples/example-feature-summary-customization.md` (Customization example)
-- Reference: `examples/example-feature-summary-performance.md` (Performance feature example)
+Start from `assets/documentation-template.md`; it shows every section in order
+with placeholder text. Fill it from the feature's spec and verification record,
+not from a different product's summary.
 
 ## See Also
 

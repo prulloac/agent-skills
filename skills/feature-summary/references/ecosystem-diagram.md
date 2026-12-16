@@ -36,5 +36,5 @@ docs/features/<feature-name>/
 └── reference.md       (optional)
 ```
 
-In navi-style repos the contract lives in `docs/specs/` and evidence in
+In spec-driven repos the contract lives in `docs/specs/` and evidence in
 `docs/verification/`; never duplicate those artifacts here.

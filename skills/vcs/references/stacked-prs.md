@@ -1,6 +1,6 @@
 # Stacked PRs with `gh stack`
 
-Harvested from the retired Weave `git-stack-reviewer`. `vcs` owns commits and
+Harvested from a retired stacked-PR workflow. `vcs` owns commits and
 `parallel` owns worktrees; this file records only the stacked-PR layer workflow.
 
 ## Prerequisite

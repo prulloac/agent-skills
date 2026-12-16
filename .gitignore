@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .worktrees/
+
+# Validation harness artifacts
+/validation/mock-project/node_modules/
+/validation/mock-project/docs/verification/*.md
+!/validation/mock-project/docs/verification/README.md
+/validation/reports/

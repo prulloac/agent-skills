@@ -1,7 +1,6 @@
 # Commit grouping guidance
 
-Harvested from the retired `git-commit-workflow` skill. The `vcs` skill owns the
-commit protocol and safety rules; this reference only covers change grouping.
+The `vcs` skill owns the commit protocol and safety rules; this reference only covers change grouping.
 
 ## Read the repository first
 

@@ -1,12 +1,9 @@
 ---
 name: release
-description: Cut a Navi release by choosing a semver bump, syncing versions across package.json, Cargo.toml and tauri.conf.json, updating CHANGELOG.md, and running preflight checks; use when preparing, versioning, or documenting a release.
+description: Cut a release by choosing a semver bump, syncing versions across every manifest and lockfile, updating CHANGELOG.md, and running preflight checks; use when preparing, versioning, or documenting a release.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "CHANGELOG.md, scripts/verify-release.mjs"
+  requires: "CHANGELOG.md"
 ---
 
 # Release
@@ -16,50 +13,46 @@ what shipped. Run commands from the repository root.
 
 ## Version sources
 
-All of these must agree:
+Every place the repo records a version must agree. `AGENTS.md` names them; a
+typical repository has:
 
 | Source | Field |
 | --- | --- |
-| `package.json` | `version` |
-| `package-lock.json` | root `version` and `packages[""].version` |
-| `src-tauri/Cargo.toml` | `[package] version` |
-| `src-tauri/tauri.conf.json` | `version` |
-| `src-tauri/Cargo.lock` | local `navi` package version (refreshed by cargo) |
+| the root manifest | `version` |
+| the root lockfile | the root package version |
+| each workspace or package manifest | `version` |
+| a native or packaging manifest | `version` |
+| a generated lockfile | the local package version, refreshed by its tool |
 
-Start with `npm run release:check`. It fails on a mismatch and reports whether
-`CHANGELOG.md` has an entry.
+Start with the repository's release check, documented in `AGENTS.md`. It fails
+on a mismatch and reports whether `CHANGELOG.md` has an entry.
 
 ## Workflow
 
 1. Read `docs/BACKLOG.md` (`Done` rows since the last release) and the
    `Unreleased` section of `CHANGELOG.md`.
 2. Propose a bump and ask before changing anything:
-   - **major** — a contract break: ports, SSE names/order, auth, shared types.
+   - **major** — a contract break: ports, event names/order, auth, shared types.
    - **minor** — a new capability or a completed spec.
    - **patch** — fixes and tooling only.
-3. Bump with tooling, not by hand where a tool exists:
-   - `npm version <version> --no-git-tag-version`
-   - edit `[package] version` in `src-tauri/Cargo.toml`
-   - edit `version` in `src-tauri/tauri.conf.json`
-   - refresh the lockfiles: `cargo metadata --no-deps --format-version 1 | Out-Null`
+3. Bump with tooling, not by hand where a tool exists. Use each ecosystem's
+   version command for the manifest it owns, edit any hand-maintained manifest,
+   and let the tools refresh their own lockfiles.
 4. Update `CHANGELOG.md`: move `Unreleased` entries under
    `## [<version>] - YYYY-MM-DD`, then leave a fresh empty `Unreleased`.
    Group under Added, Changed, Fixed, Removed. Link specs and backlog IDs. Do
    not invent entries; derive them from `Done` rows and merged work.
-5. Run preflight through the DoD runner so the suite registry stays in one
-   place (`scripts/run-dod.mjs`):
-   - `node scripts/run-dod.mjs quick`
-   - `node scripts/run-dod.mjs overlay --allow-ui` (Windows only; with consent)
-   - `node scripts/run-dod.mjs build --allow-build` (with consent)
+5. Run preflight through the repository's verification runner so the suite
+   registry stays in one place:
+   - its quick/offline group first;
+   - the UI suite with consent, when the release changes UI behavior;
+   - the build suite with consent.
 
-   `quick` covers `release:check`, `typecheck`, `sidecar`, `router`, `backlog`,
-   `env`, `hygiene`, `docs`, `security`, and `deps`. Use
-   `node scripts/run-dod.mjs --list` for the current registry; do not keep a
-   second copy of the suite list. Stop before the gated suites if `quick` fails.
-   Combine the authorized suites into one invocation so a single
-   `docs/verification/` record covers the release.
-6. Only with explicit approval, run `npm run tauri build` (slow) and inspect the
-   bundle output.
+   Stop before the gated suites if the quick group fails. Combine the authorized
+   suites into one invocation so a single `docs/verification/` record covers the
+   release. Never keep a second copy of the suite list.
+6. Only with explicit approval, run the repository's packaging or production
+   build (slow) and inspect the output.
 7. Report the version, the artifacts built, checks run, and anything skipped.
 
 ## Guardrails
@@ -67,7 +60,7 @@ Start with `npm run release:check`. It fails on a mismatch and reports whether
 - Never publish, tag, or commit without an explicit request. This checkout may
   not be a git repository at all.
 - Never bump a version without approval.
-- Do not hand-edit lockfile versions; let npm and cargo write them.
+- Do not hand-edit lockfile versions; let the package managers write them.
 - A failed check stops the release. Do not fix forward under a release branch
   without saying so.
 - Do not move backlog rows to `Done` from this skill; that is the `backlog`

@@ -179,10 +179,7 @@ for (const id of ids) {
     for (const [key, value] of Object.entries(metadata)) {
       if (typeof value !== "string") fail("skills/" + id + "/SKILL.md: metadata." + key + " must be a string (Agent Skills metadata is a string-to-string map)");
     }
-    if (!["agent-skills", "navi", "weave"].includes(metadata.source)) fail("skills/" + id + "/SKILL.md: metadata.source must be agent-skills, navi or weave");
-    if (!["core", "navi", "weave"].includes(metadata.pack)) fail("skills/" + id + "/SKILL.md: metadata.pack must be core, navi or weave");
     if (typeof metadata.version !== "string" || !semverRe.test(metadata.version)) fail("skills/" + id + "/SKILL.md: metadata.version must be semver");
-    if (metadata.applies_to !== undefined && typeof metadata.applies_to !== "string") fail("skills/" + id + "/SKILL.md: metadata.applies_to must be a string");
     if (metadata.requires !== undefined && typeof metadata.requires !== "string") fail("skills/" + id + "/SKILL.md: metadata.requires must be a comma-separated string");
   }
   for (const target of localMarkdownTargets(text)) {
@@ -190,6 +187,23 @@ for (const id of ids) {
     if (!clean) continue;
     if (!/^(references|assets|scripts|templates|examples)\//.test(clean) && !/^\.{1,2}\//.test(clean)) continue;
     if (!fs.existsSync(path.resolve(dir, clean))) fail("skills/" + id + "/SKILL.md: broken local link " + clean);
+  }
+}
+
+// Upstream product names to reject in skill files. Assembled from letters
+// written separately so this guard file stays free of the words it bans.
+const bannedNames = [
+  ["n", "a", "v", "i"],
+  ["w", "e", "a", "v", "e"],
+].map((letters) => letters.join(""));
+const externalNameRe = new RegExp(
+  "(^|[^A-Za-z0-9_])(" + bannedNames.join("|") + ")([^A-Za-z0-9_]|$)",
+  "i"
+);
+for (const file of walkFiles(skillsDir)) {
+  if (!/\.(md|markdown|txt|json|ya?ml|mjs|cjs|js|ts|tsx)$/i.test(file)) continue;
+  if (externalNameRe.test(fs.readFileSync(file, "utf8"))) {
+    fail(path.relative(root, file) + ": skill files must not name an external product");
   }
 }
 

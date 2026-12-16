@@ -18,11 +18,11 @@ Draft — YYYY-MM-DD
 
 | Surface | Contract |
 | --- | --- |
-| HTTP | `POST /api/...` — request, response, auth |
-| SSE | Event names and order |
-| Ports | Sidecar, bridge, dev server |
-| Paths | Files and modules |
-| Types | Symbols in `packages/shared/src/index.ts` |
+| HTTP / RPC | request, response, auth |
+| Events / stream | names and order |
+| Ports | service, bridge, dev server |
+| Paths | files and modules |
+| Types | symbols in the shared contract module |
 
 ## Design
 

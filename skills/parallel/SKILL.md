@@ -2,10 +2,7 @@
 name: parallel
 description: Run independent file-changing tasks in parallel by giving each subagent its own git worktree and branch, with a controller that owns plans, questions to the user, rebasing onto main and conflict resolution; use when two or more tasks edit separate areas at once, when work spans independent specs or backlog items, or when integrating finished subagent branches.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
 ---
 
 # Parallel work
@@ -19,15 +16,14 @@ hears, and documented, agreed behaviour decides every merge conflict.
 
 Parallelise when:
 
-- the tasks touch disjoint files or areas (for example runtime vs overlay);
+- the tasks touch disjoint files or areas;
 - each task can be verified on its own;
 - the controller can name the spec, backlog row, and ADRs that define "done".
 
 Do not parallelise when:
 
-- two tasks edit the same file, the shared contract in
-  `packages/shared/src/index.ts`, `package.json`, a lockfile, or a generated
-  artifact;
+- two tasks edit the same file, the shared contract, a task manifest, a
+  lockfile, or a generated artifact;
 - a task depends on another task's unmerged output;
 - the work is too small to repay a worktree and a merge.
 
@@ -58,7 +54,7 @@ the user anything.
    example `worktree_create`). Fallback:
 
    ```text
-   git worktree add -b navi/<slug> <absolute-worktree-path> main
+   git worktree add -b task/<slug> <absolute-worktree-path> main
    git -C <absolute-worktree-path> rev-parse --show-toplevel
    ```
 
@@ -70,7 +66,7 @@ the user anything.
 Every worker gets the same fields, in absolute paths:
 
 ```text
-Branch:      navi/<slug> (base <sha> of main)
+Branch:      task/<slug> (base <sha> of main)
 Worktree:    <absolute-path>
 Goal:        one imperative sentence
 Read first:  <spec>, <ADR>, <backlog row> and the files it must not change
@@ -125,9 +121,9 @@ git -C <worktree> status --short          # must be clean; commit in the worktre
 git -C <worktree> fetch . main            # or fetch the remote only when approved
 git -C <worktree> rebase main
 git switch main
-git merge --ff-only navi/<slug>
+git merge --ff-only task/<slug>
 git worktree remove <worktree>
-git branch -d navi/<slug>
+git branch -d task/<slug>
 ```
 
 When the rebase conflicts, the documented and agreed behaviour is the rule:
@@ -139,7 +135,7 @@ Resolution order of authority:
 
 1. an ADR that settled the contract;
 2. the accepted spec's behaviour and Definition of Done;
-3. an `AGENTS.md` invariant (ports, auth, SSE order, secret handling);
+3. an `AGENTS.md` invariant (contract shapes, auth, event order, secret handling);
 4. the backlog item's acceptance line and the user's recorded answers;
 5. existing tests that encode that behaviour.
 
@@ -151,7 +147,8 @@ After each conflict resolution:
 
 1. Re-read the merged hunk against the cited document; keep both sides' intent
    where they do not contradict it.
-2. Re-run the union of both branches' narrow checks, then `npm run typecheck`.
+2. Re-run the union of both branches' narrow checks, then the repo's
+   typecheck gate.
 3. Land the branch only when those pass. Record a resolution that clarifies
    behaviour in the commit message and, when it changes documented behaviour,
    update the spec first through `spec`.
@@ -160,9 +157,8 @@ After each conflict resolution:
 
 ## Close out
 
-1. Run the DoD suites the combined change names with
-   `node scripts/run-dod.mjs <suite...>`, then `npm run audit:docs` and the
-   other audits the change touches.
+1. Run the verification suites the combined change names, then the docs audit
+   and the other audits the change touches.
 2. Confirm `git status --short` is clean apart from the user's own work,
    `git worktree list` shows only the main checkout, and every branch is merged
    or explicitly abandoned.

@@ -1,12 +1,11 @@
 # Specification authoring examples
 
-Harvested from the retired `feature-breakdown` and `spec-writer` skills. The
-`spec` skill owns the contract; this file supplies examples and a Weave profile.
+The `spec` skill owns the contract; this file supplies examples and an OKF profile.
 
 ## Task and acceptance criteria example
 
-Use this shape only when a spec needs an implementation task list; the navi
-`spec` body stays focused on goal, non-goals, contract, design and DoD.
+Use this shape only when a spec needs an implementation task list; the `spec`
+body stays focused on goal, non-goals, contract, design and DoD.
 
 ```markdown
 ## Task [N]: [Task title]

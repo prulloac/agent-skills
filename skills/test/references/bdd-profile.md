@@ -1,8 +1,8 @@
 # BDD profile for behavior tests
 
-Harvested from the retired Weave `bdd-tester`. Navi's `test` and `implement`
-skills own red-first check creation; this profile records the Weave SDD → BDD
-artifact conventions.
+Harvested from a retired BDD workflow. The `test` and `implement` skills own
+red-first check creation; this profile records the spec-driven → BDD artifact
+conventions.
 
 ## Scenario document
 
@@ -12,7 +12,7 @@ Write Given/When/Then scenarios in `docs/bdd/<feature-id>.md` for:
 - empty and missing data;
 - invalid input and exit codes;
 - deterministic ordering;
-- calibration or ranking expectations where relevant.
+- scored or ranked expectations where relevant.
 
 ```markdown
 ## Feature: <name>
@@ -23,17 +23,17 @@ Write Given/When/Then scenarios in `docs/bdd/<feature-id>.md` for:
 - **Then** ...
 ```
 
-## Failing Go tests
+## Failing tests
 
-Map scenarios to the owning package before implementation:
+Map scenarios to the owning layer before implementation:
 
-| Layer | Test file |
+| Layer | Where the test lives |
 | --- | --- |
-| contract | `contract/v1/types_test.go` |
-| engine/conformance | `engine/conformance_test.go` |
-| search/calibration | `engine/search/*_test.go` |
-| CLI | `cmd/weave/main_test.go` |
-| parser/cache | `engine/okf/*_test.go` |
+| shared contract | beside the contract module |
+| service / integration | the suite that boots the service |
+| domain logic | beside the module under test |
+| CLI / entry point | the entry point's test |
+| parser / cache | beside the parser |
 
 Run the narrow test, confirm the failure is behavioral (not a compile/import
 error), keep the command and first failing line for the handoff, then implement.

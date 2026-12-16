@@ -6,13 +6,12 @@ repository-development files.
 
 ## Before you add a skill
 
-1. Check for an existing skill that already owns the capability. Precedence is
-   **navi > weave > agent-skills**; do not add a second owner for an artifact or
-   gate that a navi skill already owns.
-2. Decide whether the skill is general (`core`), Navi-bound (`navi`) or Weave-bound
-   (`weave`). Navi-bound skills must not be presented as generic: name the required
-   files/commands in `metadata.requires` and word the description so it only triggers
-   in a matching repository.
+1. Check for an existing skill that already owns the capability. There is one
+   owner per artifact or gate; do not add a second owner for something an existing
+   skill already covers.
+2. Keep the skill product-agnostic. Do not name the upstream product a skill was
+   harvested from, and state the required files/commands in `metadata.requires`
+   when the skill only fits a matching repository.
 3. If you are replacing a skill, retire the old one (see below) rather than leaving
    two overlapping skills active.
 
@@ -38,10 +37,7 @@ name: my-skill                 # == directory, lowercase kebab-case
 description: Use when ...      # one line, <= 1024 chars, trigger-oriented
 compatibility: Requires ...    # optional, 1-500 chars (Agent Skills field)
 metadata:
-  source: agent-skills         # agent-skills | weave | navi
   version: "1.0.0"             # per-skill semver
-  pack: core                   # core | navi | weave
-  applies_to: navi             # optional for repo-bound skills
   requires: "scripts/run-dod.mjs, docs/BACKLOG.md"   # optional, comma-separated
 ---
 ```
@@ -56,6 +52,8 @@ Rules enforced by `node scripts/validate-plugin.mjs`:
   `plugin.json` fields.
 - Every `skills/*/SKILL.md` has `name`, `description` and `metadata`.
 - `name` equals the directory and is lowercase kebab-case.
+- `metadata.version` is semver and `metadata` stays a flat string map.
+- Skill files do not name the external products they were harvested from.
 - Local links to `references/`, `assets/`, `scripts/`, `templates/` and `examples/`
   resolve.
 - No package path escapes the plugin root.
@@ -66,7 +64,7 @@ opening a PR. `npm run readme:render` regenerates the README skills table.
 
 ## Retiring a skill
 
-1. Move the skill folder to `archive/<source>/<skill-id>/`.
+1. Move the skill folder to `archive/<upstream>/<skill-id>/`.
 2. Add `RETIRED.md` naming the successor and the harvested reference (if any).
 3. Add/update the entry in `skills-manifest.json` with `status: "retired"` and a
    `redirect` to an active skill.
@@ -101,4 +99,4 @@ README table.
 - [ ] README table regenerated and current.
 - [ ] New references/assets are linked and exist.
 - [ ] Retired skills have archive + redirect entries and no dangling references.
-- [ ] `metadata` accurately records source, pack and required host artifacts.
+- [ ] `metadata` accurately records the version and any required host artifacts.

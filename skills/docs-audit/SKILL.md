@@ -1,12 +1,9 @@
 ---
 name: docs-audit
-description: Use when auditing Navi's docs and skills for drift across README tables, CHANGELOG, spec shape and status, ADR index, backlog links and skill commands; run before a release or handoff, or when the docs feel stale.
+description: Use when auditing a repository's docs and skills for drift across README tables, CHANGELOG, spec shape and status, ADR index, backlog links and skill commands; run before a release or handoff, or when the docs feel stale.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "README.md, scripts/audit-docs.mjs"
+  requires: "README.md, CHANGELOG.md"
 ---
 
 # Docs audit
@@ -15,21 +12,22 @@ Docs drift silently: a script is renamed, a skill is added, a spec keeps a
 status the code no longer supports. This skill finds the drift and proposes
 patches. It is read-only unless the user asks for fixes.
 
-Run `npm run audit:docs` from the repository root. Add `--strict` to treat spec
-drift as a failure.
+Run the repository's docs-audit command, documented in `AGENTS.md`, from the
+repository root. Pass its strict flag, when it has one, to treat spec drift as a
+failure.
 
 ## What the audit checks
 
-- **Skills** — every `.opencode/skills/*/SKILL.md` has `name` and `description`
+- **Skills** — every `skills/*/SKILL.md` has `name` and `description`
   frontmatter, and appears in the README skill table.
-- **Commands** — every `npm run <script>` and `node scripts/<file>` referenced by
-  a skill exists in `package.json` or on disk.
+- **Commands** — every command a skill names exists in the repo's task manifest
+  or on disk.
 - **Specs** — `NN-slug.md` has a matching H1, a `## Status` in the allowed set,
   Goal, Non-goals, Definition of Done, and Open questions. An `Implemented`
   spec links to a `docs/verification/` record.
 - **ADRs** — every `NNNN-*.md` has a row in `docs/decisions/README.md`, and every
   index row points at a real file.
-- **Backlog links** — delegated to `npm run test:backlog`; run both.
+- **Backlog links** — delegated to the backlog validator; run both.
 - **Release docs** — `CHANGELOG.md` exists and has an `Unreleased` section.
 - **Repo map** — `AGENTS.md` exists and names the current commands.
 
@@ -40,12 +38,12 @@ drift as a failure.
 - **warn** — a spec that predates the current template, an `Implemented` status
   without evidence, or a README list that omits a skill.
 
-`--strict` promotes spec-shape warnings to failures. Use it before a release
+The strict flag promotes spec-shape warnings to failures. Use it before a release
 once the existing specs have been aligned.
 
 ## Workflow
 
-1. Run `npm run audit:docs` and `npm run test:backlog`.
+1. Run the docs audit and the backlog validator.
 2. Group findings by artifact and severity. Cite the file and the missing or
    stale text.
 3. Propose a patch per artifact; do not rewrite accepted decisions or the body

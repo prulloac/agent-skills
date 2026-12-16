@@ -13,7 +13,7 @@ This guide explains the 7 feature type categories used in feature documentation.
 
 **Documentation focus**: What problem does it solve? Why is it important?
 
-**Example**: Git blame overlay in git-blame-vsc
+**Example**: the product's primary workflow
 
 ---
 
@@ -26,7 +26,7 @@ This guide explains the 7 feature type categories used in feature documentation.
 
 **Documentation focus**: What can users customize? Provide configuration examples.
 
-**Example**: Output pattern formatting in git-blame-vsc
+**Example**: output formatting templates
 
 ---
 
@@ -39,7 +39,7 @@ This guide explains the 7 feature type categories used in feature documentation.
 
 **Documentation focus**: How does it improve the experience? What workflows become easier?
 
-**Example**: Theme-aware styling in git-blame-vsc
+**Example**: theme-aware styling
 
 ---
 
@@ -67,7 +67,7 @@ This guide explains the 7 feature type categories used in feature documentation.
 
 **Documentation focus**: What is optimized? Include performance metrics if available.
 
-**Example**: 30-second caching system in git-blame-vsc
+**Example**: a 30-second caching layer
 
 ---
 
@@ -184,10 +184,9 @@ In each feature README, include:
 **Category**: User Experience 👥  
 **Type**: Theme integration that improves visual consistency
 
-This feature ensures the overlay integrates naturally with 
-the user's current VS Code theme, providing better visual 
-consistency and reducing eye strain through automatic 
-adaptation to light/dark themes.
+This feature ensures the UI adapts to the host application's theme,
+providing visual consistency and reducing eye strain through automatic
+adaptation to light and dark modes.
 ```
 
 ---
@@ -204,15 +203,15 @@ adaptation to light/dark themes.
 
 ## Real-World Classifications
 
-### git-blame-vsc Extension
+### A representative product
 
 | Feature | Type |
 |---------|------|
-| Git Blame Overlay | ⭐ Core Functionality |
-| Customizable Formatting | 🎨 Customization |
-| Theme-Aware Styling | 👥 UX + ♿ Accessibility |
-| Overlay Management | 👥 UX + ⭐ Core |
-| Performance Optimization | 🚀 Performance |
+| Primary inline workflow | ⭐ Core Functionality |
+| Customizable formatting | 🎨 Customization |
+| Theme-aware styling | 👥 UX + ♿ Accessibility |
+| View lifecycle management | 👥 UX + ⭐ Core |
+| Performance optimization | 🚀 Performance |
 
 ---
 

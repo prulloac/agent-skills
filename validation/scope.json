@@ -1,0 +1,28 @@
+{
+  "description": "Conformance scope for the validation audit. `stackNeutral` skills must not name a framework, language or package manager; `stackAllow` lists reference files whose job is to span ecosystems.",
+  "stackNeutral": [
+    "adr",
+    "backlog",
+    "bug",
+    "debug",
+    "deps",
+    "docs-audit",
+    "dod",
+    "env-audit",
+    "feature-summary",
+    "hygiene",
+    "implement",
+    "mutation",
+    "parallel",
+    "quality",
+    "readme-updater",
+    "release",
+    "security",
+    "spec",
+    "test",
+    "vcs"
+  ],
+  "stackAllow": [
+    "readme-updater/references/discovery_patterns.md"
+  ]
+}

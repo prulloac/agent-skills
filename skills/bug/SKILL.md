@@ -1,12 +1,9 @@
 ---
 name: bug
-description: Capture a Navi defect as a numbered report in docs/bugs with redacted diagnostics and a linked backlog item, then track it through reproduce, fix and close; use when a bug shows up while using Navi, a user describes broken behavior, the agent discovers a defect it did not cause, or an existing report needs updating. For bugs in another agent product, use that product's issue-reporting workflow when available; this repo keeps local reports as the source of truth.
+description: Capture a product defect as a numbered report in docs/bugs with redacted diagnostics and a linked backlog item, then track it through reproduce, fix and close; use when a bug shows up while using the product, a user describes broken behavior, the agent discovers a defect it did not cause, or an existing report needs updating. For bugs in another agent product, use that product's issue-reporting workflow when available; this repo keeps local reports as the source of truth.
 metadata:
-  source: navi
   version: "1.0.0"
-  pack: navi
-  applies_to: navi
-  requires: "docs/bugs, scripts/bug-diagnostics.mjs, scripts/verify-bug-report.mjs"
+  requires: "docs/bugs"
 ---
 
 # Bug
@@ -24,7 +21,7 @@ repository root. Never put a secret in a report.
 | Stage | Owner | Result |
 | --- | --- | --- |
 | Intake | `bug` | symptom, repro rate, environment |
-| Capture | `bug` + `backlog` | `docs/bugs/NNN-slug.md` and one `NAV-NNN` row |
+| Capture | `bug` + `backlog` | `docs/bugs/NNN-slug.md` and one `ITEM-NNN` row |
 | Diagnose | `debug` | cause and a failing check |
 | Fix | `implement` | code change, regression check |
 | Verify | `test` / `dod` | evidence the defect is gone |
@@ -53,7 +50,7 @@ feature that is not a contradiction of a contract (hand it to `backlog`).
 
 1. Record what you saw now: exact command, expected, actual, `N/M` attempts and
    the time window. Depth-first diagnosis is `debug`'s job, not this one.
-2. Run `npm run bug:diagnostics` when it is read-only. If it needs a consent flag
+2. Run the repo's bug-diagnostics command when it is read-only. If it needs a consent flag
    or a live surface, skip it and say why in the report instead of fabricating
    an environment.
 3. Write the report from `references/template.md` with the next number. Set
@@ -62,7 +59,7 @@ feature that is not a contradiction of a contract (hand it to `backlog`).
 4. Capture the backlog row with the `backlog` skill's Capture operation: append
    to `Later` with `P3`, keep the report link in the `Item` cell, and leave
    `Spec` as `—`.
-5. Run `npm run test:backlog` and `npm run audit:docs`; fix a failure before
+5. Run the backlog validator and the docs audit; fix a failure before
    returning to the original task.
 6. Continue the task unless the defect blocks it. If it does, use `debug` or say
    plainly what is blocked.
@@ -82,7 +79,7 @@ reproduce` only after the environment is captured.
 
 ## Diagnostics
 
-Run `npm run bug:diagnostics`. It collects versions, OS, git state, env **key
+Run the repo's bug-diagnostics command. It collects versions, OS, git state, env **key
 names**, port states and `GET /health`, and passes everything through a
 redactor. Add `--log <path>` for a file the user already has; never ask for
 `.env`, clipboard contents, session text or a bearer token.
@@ -90,15 +87,15 @@ redactor. Add `--log <path>` for a file the user already has; never ask for
 - The bundle never reads `.env` values and never calls `/api/*`.
 - Any new secret shape (a new token env var, a new credential prefix) belongs in
   the redactor's `REDACTIONS` list **and** its self-test case list.
-- After touching the redactor, run `node scripts/bug-diagnostics.mjs --self-test`
+- After touching the redactor, run the diagnostics self-test
   and keep it green. A failing self-test blocks the report.
 - If the redactor is broken and cannot be fixed now, write the report without a
   diagnostics block and say why. Do not paste an unredacted bundle.
 
 ## Reproduce
 
-Reproduce with the narrowest read-only step first: launch the app, summon the
-overlay, rerun the failing command. Ask before a run that needs network, a UI
+Reproduce with the narrowest read-only step first: launch the app, open the
+affected screen, rerun the failing command. Ask before a run that needs network, a UI
 session, a build or an installer, and keep to the repo's consent flags.
 
 - Record the repro rate as attempts (`2/2`, `0/5`). One observed failure is not a
@@ -123,9 +120,9 @@ session, a build or an installer, and keep to the repo's consent flags.
 6. Add the `History` row with today's date.
 7. Capture the backlog item with the `backlog` skill's Capture operation, then
    triage it. Put the report link in the `Item` cell:
-   `Fix overlay flicker on summon ([bug 001](../bugs/001-overlay-flicker.md))`.
+   `Fix <symptom> ([bug 001](../bugs/001-<slug>.md))`.
    Never edit `docs/BACKLOG.md` from this skill; the `backlog` skill validates it.
-8. Run `npm run test:backlog` and `npm run audit:docs`.
+8. Run the backlog validator and the docs audit.
 
 ## Severity
 
@@ -134,7 +131,7 @@ not write `Pri` yourself.
 
 | Severity | Meaning | Suggested `Pri` |
 | --- | --- | --- |
-| `S1` | Data loss, a stuck process, a token or secret exposed, or Navi unusable | `P0` |
+| `S1` | Data loss, a stuck process, a token or secret exposed, or the product unusable | `P0` |
 | `S2` | A core flow fails with no reasonable workaround | `P1` |
 | `S3` | A feature is degraded or wrong but has a workaround | `P2` |
 | `S4` | Cosmetic, or a wording and layout defect | `P3` |
