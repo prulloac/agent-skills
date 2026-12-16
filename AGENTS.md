@@ -52,7 +52,7 @@ anything outside `skills/` is excluded from validation and README generation.
 - Full local check: `npm run check`
 - Isolated conformance audit: `npm run validation:audit` (see `validation/README.md`)
 - Sync the catalogue to a consumer: `node scripts/sync-skills.mjs --target .opencode/skills`
-- Markdown lint (repository docs): `npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "AGENTS.md" "MIGRATION.md" "CHANGELOG.md" "com.github.copilot/**/*.md"`
+- Markdown lint (repository docs): `npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "AGENTS.md" "SDLC.md" "CHANGELOG.md" "com.github.copilot/**/*.md"`
 
 Run `npm run validate` after touching `plugin.json`, `mcp.json`, `skills/`,
 `skills-manifest.json` or the README table. A failing validator blocks the change.

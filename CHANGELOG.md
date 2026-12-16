@@ -16,6 +16,11 @@ All notable changes to this project are documented here. The format follows
   motion contracts in the repository's own medium (web HTML, iOS SwiftUI
   preview, Android Compose preview, Windows XAML), plus the UI check matrix and
   accessibility/motion verification that extends the existing test harness.
+- `SDLC.md`: maps how the skills collaborate across the agentic SDLC, including
+  artifact ownership, handoffs, cross-cutting gates and task recipes.
+- `ui-reverse-mockup` skill: reconstructs an as-is mockup from an already built
+  UI, records observed versus inferred states, discrepancies and candidate
+  changes under the design directory, and hands chosen updates to `ui-mockup`.
 - `validation/` isolated validation harness: a Docker image that installs the
   skills into a mock consumer repository, a static conformance audit that
   checks instructions against that layout and against each other, and
@@ -25,6 +30,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Removed the historical `MIGRATION.md` record; change history lives in this
+  changelog and source commits live in `skills-manifest.json`.
 - `adr` records the boring option and a kill criterion; `parallel` carries a
   resume block in every dispatch brief; `implement` reports the assumptions it
   proceeded under and the observation that would falsify each.

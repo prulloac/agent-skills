@@ -63,7 +63,7 @@ agent-skills/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── AGENTS.md
-├── MIGRATION.md
+├── SDLC.md
 └── LICENSE
 ```
 
@@ -108,6 +108,7 @@ agent-skills/
 | [`system-prompt-validator`](skills/system-prompt-validator/SKILL.md) | Validate agent system prompts (such as agents.md) for being objective-driven, clear, readable, free of duplicated intentions, without missing or brok… |
 | [`test`](skills/test/SKILL.md) | Add or extend the repository's verification harness and wire new suites into its runner; use when a spec's Definition of Done needs a command, a capa… |
 | [`ui-mockup`](skills/ui-mockup/SKILL.md) | Turn a spec, backlog item or UI request into a reviewable mockup at the cheapest useful fidelity — flow, screen or motion — using the repository's ow… |
+| [`ui-reverse-mockup`](skills/ui-reverse-mockup/SKILL.md) | Reconstruct a reviewable as-is mockup from an already built UI so a screen, flow or state set can be analyzed and changes considered before implement… |
 | [`ui-verify`](skills/ui-verify/SKILL.md) | Derive and run UI verification for a mockup or implemented screen — states, breakpoints, accessibility, motion and visual regressions — across web, i… |
 | [`vcs`](skills/vcs/SKILL.md) | Initialize and use git safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewrit… |
 
@@ -120,7 +121,8 @@ owner. The delivery lifecycle is `backlog` → `spec`/`adr` → `implement` →
 `quality` → `test`/`dod` → `release`; `bug`, `debug`, `vcs`, `parallel` and
 `reversibility` support it, and `interview` resolves blocking decisions. The
 remaining skills cover general planning, GitHub automation, documentation,
-validation and authoring.
+validation and authoring. See [SDLC.md](SDLC.md) for the full collaboration map,
+ownership handoffs and composition recipes.
 
 Retired skill IDs are removed from the package; [`CHANGELOG.md`](CHANGELOG.md)
 records the removal.
@@ -165,8 +167,8 @@ object instead.
 ## Contributing and provenance
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the skill format, metadata schema,
-precedence rules and validation. See [MIGRATION.md](MIGRATION.md) for the
-consolidation record and source commits.
+precedence rules and validation. See [CHANGELOG.md](CHANGELOG.md) for the change
+history and `skills-manifest.json` for source commits.
 
 ## License
 

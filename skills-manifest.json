@@ -304,6 +304,12 @@
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
     },
+    "ui-reverse-mockup": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "8aa29d219e001a5926738e0b3a845990fd2ef4bf",
+      "version": "1.0.0"
+    },
     "ui-verify": {
       "status": "active",
       "source": "agent-skills",

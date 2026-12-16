@@ -24,7 +24,7 @@ jobs:
       - name: Validate plugin, skills, manifest and README table
         run: npm run validate && npm run readme:check
       - name: Markdown lint (repository docs)
-        run: npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "AGENTS.md" "MIGRATION.md" "CHANGELOG.md" "com.github.copilot/**/*.md"
+        run: npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "AGENTS.md" "SDLC.md" "CHANGELOG.md" "com.github.copilot/**/*.md"
 
   validation-image:
     # Isolated validation harness: package check, install, mock gates and the
