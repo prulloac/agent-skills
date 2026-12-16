@@ -21,7 +21,6 @@ WORKDIR /opt/agent-skills
 COPY package.json plugin.json mcp.json skills-manifest.json README.md ./
 COPY scripts ./scripts
 COPY skills ./skills
-COPY archive ./archive
 COPY validation ./validation
 
 # No dependencies are installed: the validators and the audit use Node

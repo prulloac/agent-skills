@@ -76,9 +76,14 @@ Forbidden:   docs/BACKLOG.md, docs/specs/**, docs/decisions/**, main checkout,
 Checks:      the narrowest DoD suites or targeted commands for this slice
 Report:      branch and commits, files changed, checks with results, open
              questions, risks to integration
+Resume:      what a successor needs to continue without re-discovery —
+             decisions and why, dead ends, commands that worked, next action
 Ask first:   anything the documents do not settle — stop and raise it, do not
              guess and do not ask the user directly
 ```
+
+The resume block is not a status report. It is the state that survives a session
+end, so a successor can restart from it instead of re-discovering it.
 
 If the harness cannot pin a child session to the worktree, require the absolute
 path in the brief and that every command uses it as `workdir` and every edit
@@ -180,7 +185,6 @@ After each conflict resolution:
   exception when it reaches a remote.
 - Do not weaken checks to land a merge. If it cannot pass, leave the branch
   unmerged and report `blocked` with the failing evidence.
-
 
 ## Additional references
 

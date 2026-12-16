@@ -67,7 +67,6 @@ node validation/audit-skills.mjs [--plugin DIR] [--consumer DIR] [--strict] [--j
 | `requires` | every `metadata.requires` path exists in the consumer repo | a declared dependency the skill cannot find is a dead instruction |
 | `link` | local links resolve in every skill markdown file | reference docs rot faster than `SKILL.md` |
 | `resource` | `references/…`, `assets/…`, `scripts/…` mentions exist inside the skill | a missing file is a broken promise |
-| `crossref` | no active skill names a retired skill id | retired workflows must not be reachable |
 | `ownership` | one owner per artifact; an owner does not also forbid editing it | catches contradictory instructions |
 | `stack` | the 20 generic skills stay stack-agnostic (`validation/scope.json`) | a generic instruction that names one framework is not portable |
 | `path` | `docs/…` and `src/…` promises exist in a consumer layout | catches stale paths after a refactor |

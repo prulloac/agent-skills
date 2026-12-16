@@ -23,7 +23,7 @@ is recorded in `skills-manifest.json` under `sources` and `sourceCommit`.
    documents its namespace.
 7. **Product-name neutrality:** skills do not name the upstream products they were
    harvested from; the validator enforces this and the former product-specific CLI
-   skill is retired to `archive/`.
+   skill was retired and its folder removed.
 8. **Complementary skills:** keep `feature-summary`, `readme-updater` and
    `markdown-crossref-validator`, narrowed with docs-audit boundaries.
 9. **create-skill flow:** rewritten to use `skill-validator` +
@@ -31,26 +31,10 @@ is recorded in `skills-manifest.json` under `sources` and `sourceCommit`.
 10. **Release:** tag `1.0.0` after verification; `plugin.json` version, CHANGELOG and
     per-skill `metadata.version`.
 
-## Imported and retired
+## Harvested references
 
-Every active skill is canonical. Eleven overlapping skills were retired with a
-redirect:
-
-| Retired | Redirect |
-| --- | --- |
-| `feature-breakdown` | `spec` |
-| `feature-planning` | `spec` / `backlog` |
-| `git-commit-workflow` | `vcs` |
-| `git-worktrees-usage` | `parallel` |
-| `semver-changelog` | `release` |
-| `spec-writer` | `spec` |
-| `bdd-tester` | `test` |
-| `tdd-coder` | `implement` |
-| `git-stack-reviewer` | `vcs` / `parallel` |
-| `systematic-debugging` | `debug` |
-| `knowledge-cli` | `okf-generator` |
-
-Unique value was harvested into winner references:
+The retired skills were folded into their successors. Unique value was harvested
+into winner references:
 
 - `spec`: `authoring-examples.md`, `okf-profile.md`
 - `backlog`: `sequencing.md`, `sizing.md`
@@ -66,8 +50,8 @@ Unique value was harvested into winner references:
 - `node scripts/validate-plugin.mjs` — passed: plugin, MCP, skills layout,
   Agent Skills frontmatter (`metadata` is a flat string map), local links, path
   containment and product-name neutrality.
-- `node scripts/validate-skills.mjs` — passed: active/retired counts, manifest,
-  redirects, archive and generated README table.
+- `node scripts/validate-skills.mjs` — passed: active count, manifest and
+  generated README table.
 - `node scripts/render-skills-table.mjs --check` — passed.
 - Official Agent Plugins 1.0.0 JSON Schemas — `plugin.json` and `mcp.json` validated
   with `ajv-cli` against the published schemas.

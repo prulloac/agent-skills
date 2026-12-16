@@ -64,17 +64,16 @@ opening a PR. `npm run readme:render` regenerates the README skills table.
 
 ## Retiring a skill
 
-1. Move the skill folder to `archive/<upstream>/<skill-id>/`.
-2. Add `RETIRED.md` naming the successor and the harvested reference (if any).
-3. Add/update the entry in `skills-manifest.json` with `status: "retired"` and a
-   `redirect` to an active skill.
+1. Harvest any unique value into the winner's `references/` first; do not leave a
+   competing `SKILL.md`.
+2. Delete the skill folder and its `skills-manifest.json` entry. There is no
+   archive: git history is the record.
+3. Record the removal and its successor in `CHANGELOG.md`.
 4. Update every command, prompt, README mention and cross-reference; no active file
-   may point at the retired ID.
-5. If the skill has unique value, harvest it into the winner's `references/` — do not
-   leave it as a competing `SKILL.md`.
+   may point at the removed ID.
 
-Run `node scripts/validate-skills.mjs` to check redirects, archive presence and the
-README table.
+Run `node scripts/validate-skills.mjs` to check the active count, the manifest and
+the README table.
 
 ## Client-specific components
 
@@ -88,7 +87,7 @@ README table.
 
 - Use conventional commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
 - Stage named files; do not mix unrelated changes.
-- Update `CHANGELOG.md` for user-visible changes (new/retired skills, packaging,
+- Update `CHANGELOG.md` for user-visible changes (new/removed skills, packaging,
   compatibility).
 - Never commit secrets, `.env` values, tokens, caches or build output.
 
@@ -98,5 +97,5 @@ README table.
 - [ ] `node scripts/validate-plugin.mjs` passes without new warnings.
 - [ ] README table regenerated and current.
 - [ ] New references/assets are linked and exist.
-- [ ] Retired skills have archive + redirect entries and no dangling references.
+- [ ] No active file references a removed skill ID.
 - [ ] `metadata` accurately records the version and any required host artifacts.

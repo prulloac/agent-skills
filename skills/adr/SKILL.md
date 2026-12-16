@@ -58,6 +58,8 @@ decisions.
 5. List positive and negative consequences. An ADR with no downside is
    unfinished.
 6. Record the alternatives that were actually considered and why they lost.
+   Include the boring option — the smallest change that works — and a kill
+   criterion: the observation that would reopen this decision.
 7. Link related specs, backlog IDs, and other ADRs in the header.
 8. Add a row to `docs/decisions/README.md`.
 9. If a spec depends on it, add a link from the spec's Design section.

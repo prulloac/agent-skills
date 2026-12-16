@@ -7,7 +7,6 @@
     "MD041": false
   },
   "ignores": [
-    "archive/**",
     "**/node_modules/**",
     "dist/**"
   ]

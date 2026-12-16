@@ -62,7 +62,8 @@ If a remote is expected, ask for its URL before adding it. Do not push.
 - Shelve work: `git stash push -m "<reason>"`.
 - Undo a published commit: `git revert <sha>`.
 - Do not use `git reset --hard`, `git clean -fd`, or force-push without an
-  explicit confirmation naming the affected paths or branch.
+  explicit confirmation naming the affected paths or branch. Classify the
+  action with the `reversibility` skill first.
 
 ## Guardrails
 
@@ -78,7 +79,6 @@ If a remote is expected, ask for its URL before adding it. Do not push.
 - If a commit contains a secret, say so immediately and rotate it; deleting the
   line is not enough once it is in history.
 - `release` owns version bumps and tags. This skill only records the result.
-
 
 ## Additional references
 

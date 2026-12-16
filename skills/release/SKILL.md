@@ -58,7 +58,8 @@ on a mismatch and reports whether `CHANGELOG.md` has an entry.
 ## Guardrails
 
 - Never publish, tag, or commit without an explicit request. This checkout may
-  not be a git repository at all.
+  not be a git repository at all. Publishing and deploys are `external` class:
+  gate them with the `reversibility` skill.
 - Never bump a version without approval.
 - Do not hand-edit lockfile versions; let the package managers write them.
 - A failed check stops the release. Do not fix forward under a release branch
@@ -69,7 +70,6 @@ on a mismatch and reports whether `CHANGELOG.md` has an entry.
   version fields.
 - If `CHANGELOG.md` is missing, create it from the Keep a Changelog shape rather
   than inventing a format.
-
 
 ## Additional references
 

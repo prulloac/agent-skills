@@ -56,7 +56,9 @@ directories.
   the paths.
 - Never delete `.env`, source, docs, or anything under a dependency directory
   while a dev server or build is running.
-- Do not run recursive deletes or wildcard removals; name each path.
+- Do not run recursive deletes or wildcard removals; name each path. When the
+  paths are not recoverable from git, classify the delete with the
+  `reversibility` skill first.
 - Do not "clean" an unfamiliar file because it looks generated. Ask first.
 - Ignored build output is reported, not removed during normal use.
 - This skill is not a substitute for version control. If the user has no git

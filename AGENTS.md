@@ -13,9 +13,9 @@ delivery lifecycle (backlog → spec/ADR → implement → quality → test/DoD 
 plus general planning, GitHub, documentation, validation and authoring tools.
 
 **One owner per artifact.** Each skill owns distinct artifacts and gates; improve
-an existing owner instead of adding a competing skill. Retired skills live in
-`archive/` with a redirect in `skills-manifest.json` and must never be referenced
-by an active skill, command or document.
+an existing owner instead of adding a competing skill. A retired skill is removed
+from `skills/` and the manifest, and no active skill, command or document may
+reference it.
 
 **No product references.** Skill content must not name the upstream products a
 skill was harvested from, and must not describe a product-specific repository
@@ -28,9 +28,8 @@ Clients that support Agent Plugins discover immediate `skills/*/SKILL.md`
 automatically; clients that need a local directory can use
 `node scripts/sync-skills.mjs --target <dir>`.
 
-Do not create nested skills, and do not place a `SKILL.md` under `archive/` in a
-location that a client could discover. `archive/` is outside `skills/` and is
-excluded from validation and README generation.
+Do not create nested skills: only `skills/<id>/SKILL.md` is discoverable, and
+anything outside `skills/` is excluded from validation and README generation.
 
 ## Plugin rules
 
@@ -81,7 +80,7 @@ When reviewing code changes:
 - Check for potential bugs, security issues, and performance implications.
 - Confirm tests are included or updated for new functionality.
 - Provide constructive feedback with specific suggestions for improvements.
-- For skill changes, check provenance, retired-skill references, product-name
+- For skill changes, check provenance, removed-skill references, product-name
   references and the generated README table.
 
 ## Code generation
@@ -101,5 +100,5 @@ When generating code:
 - Never commit secrets, `.env` values, tokens, credentials or captured screen content.
 - Do not weaken a validation rule or delete a check to make a change pass; fix the
   cause or report the change as blocked.
-- Do not run destructive cleanup on `archive/` or generated artifacts without an
-  explicit request naming the paths.
+- Do not run destructive cleanup on skill directories or generated artifacts
+  without an explicit request naming the paths.

@@ -216,7 +216,7 @@ for (const file of [pluginFile, ...(fs.existsSync(mcpFile) ? [mcpFile] : []), ..
   if (real !== realRoot && !real.startsWith(realRoot + path.sep)) fail(path.relative(root, file) + ": path resolves outside the plugin root");
 }
 
-for (const id of ["archive", ".agents"]) {
+for (const id of [".agents"]) {
   if (fs.existsSync(path.join(root, id, "skills"))) warn(id + "/skills exists; only root skills/ is discovered");
 }
 

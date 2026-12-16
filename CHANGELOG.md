@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `reversibility` skill: classifies an action by its undo cost, requires a
+  checkpoint and a written rollback, and rehearses the rollback for stateful and
+  external changes. It owns `docs/rollbacks/` and is consulted by `vcs`,
+  `hygiene` and `release`.
 - `ui-mockup` and `ui-verify` skills: reviewable UI flows, screen mockups and
   motion contracts in the repository's own medium (web HTML, iOS SwiftUI
   preview, Android Compose preview, Windows XAML), plus the UI check matrix and
@@ -21,6 +25,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `adr` records the boring option and a kill criterion; `parallel` carries a
+  resume block in every dispatch brief; `implement` reports the assumptions it
+  proceeded under and the observation that would falsify each.
 - Skills no longer name the upstream products they were harvested from; the
   validator now fails on any direct reference inside `skills/`.
 - Frontmatter no longer carries `source`, `pack` or `applies_to`, and the manifest
@@ -37,8 +44,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Removed
 
-- `knowledge-cli` retired to `archive/knowledge/knowledge-cli/` with an
-  `okf-generator` redirect.
+- Retired skill folders and `archive/` were purged. The manifest no longer
+  carries `retired` entries or `redirects`, and the retired-ID mapping table was
+  removed from `MIGRATION.md`.
 - Product-specific installers and checks under `scripts/`, and the related CI
   conformance job.
 

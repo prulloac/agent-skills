@@ -98,9 +98,6 @@ const stackPatterns = [
 const manifest = JSON.parse(fs.readFileSync(path.join(pluginRoot, "skills-manifest.json"), "utf8"));
 const scope = JSON.parse(fs.readFileSync(scopeFile, "utf8"));
 const active = Object.entries(manifest.skills).filter(([, entry]) => entry.status === "active").map(([id]) => id).sort();
-const retired = Object.fromEntries(
-  Object.entries(manifest.skills).filter(([, entry]) => entry.status === "retired").map(([id, entry]) => [id, entry.redirect]),
-);
 const neutral = new Set(scope.stackNeutral || []);
 const allow = new Set(scope.stackAllow || []);
 
@@ -147,21 +144,7 @@ for (const id of active) {
     if (!mentioned) add("warn", "orphan", id, relative, "file is never referenced by the skill");
   }
 
-  // 4. Skill-to-skill references must not point at a retired id.
-  for (const file of files) {
-    const relative = path.relative(dir, file).split(path.sep).join("/");
-    const seen = new Set();
-    fs.readFileSync(file, "utf8").split(/\r?\n/).forEach((line, index) => {
-      for (const match of line.matchAll(/`([a-z][a-z0-9-]+)`/g)) {
-        const token = match[1];
-        if (!retired[token] || seen.has(token)) continue;
-        seen.add(token);
-        add("error", "crossref", id, relative + ":" + (index + 1), "references retired skill `" + token + "` (redirect: " + retired[token] + ")");
-      }
-    });
-  }
-
-  // 5. Ownership: one owner per artifact, and no skill that owns a path also
+  // 4. Ownership: one owner per artifact, and no skill that owns a path also
   //    forbids editing it.
   if (inScope) {
     for (const sentence of text.split(/(?<=[.!?])\s+/)) {
@@ -182,7 +165,7 @@ for (const id of active) {
     }
   }
 
-  // 6. Generic skills must not name one stack.
+  // 5. Generic skills must not name one stack.
   if (inScope) {
     for (const file of files) {
       const relative = path.relative(dir, file).split(path.sep).join("/");
@@ -196,7 +179,7 @@ for (const id of active) {
     }
   }
 
-  // 7. Document paths a skill promises must exist in a consumer repo, unless
+  // 6. Document paths a skill promises must exist in a consumer repo, unless
   //    the path is a created artifact (placeholder) or a declared dependency.
   //    Multi-ecosystem lookup files are exempt: their paths are illustrative.
   if (inScope) {
@@ -213,7 +196,7 @@ for (const id of active) {
     }
   }
 
-  // 8. A shipped reference that is still a placeholder is a broken promise,
+  // 7. A shipped reference that is still a placeholder is a broken promise,
   //    not a document. Templates are exempt: their placeholders are the point.
   for (const file of files) {
     if (isTemplate(file)) continue;
@@ -222,7 +205,7 @@ for (const id of active) {
     }
   }
 
-  // 10. Skill-local resource references must resolve inside the skill.
+  // 8. Skill-local resource references must resolve inside the skill.
   const localDirs = ["references", "assets", "examples"];
   if (fs.existsSync(path.join(dir, "scripts"))) localDirs.push("scripts");
   for (const token of new Set([...text.matchAll(/`((?:references|assets|examples|scripts)\/[^`\s]+)`/g)].map((match) => match[1]))) {

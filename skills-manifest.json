@@ -1,7 +1,7 @@
 {
   "version": 2,
   "plugin": "agent-skills",
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "sources": {
     "agent-skills": {
       "baseCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd"
@@ -100,6 +100,15 @@
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
+    },
+    "reversibility": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "f84c5dcf8eec3d1edc0038a20bd7b9cadc70699e",
+      "version": "1.0.0",
+      "requires": [
+        "docs/rollbacks"
+      ]
     },
     "adr": {
       "status": "active",
@@ -311,91 +320,11 @@
         "git-stack-reviewer"
       ]
     },
-    "knowledge-cli": {
-      "status": "retired",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "version": "0.8.0",
-      "redirect": "okf-generator"
-    },
     "okf-generator": {
       "status": "active",
       "source": "knowledge",
       "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
       "version": "1.0.0"
-    },
-    "feature-breakdown": {
-      "status": "retired",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "redirect": "spec"
-    },
-    "feature-planning": {
-      "status": "retired",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "redirect": "spec"
-    },
-    "git-commit-workflow": {
-      "status": "retired",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "redirect": "vcs"
-    },
-    "git-worktrees-usage": {
-      "status": "retired",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "redirect": "parallel"
-    },
-    "semver-changelog": {
-      "status": "retired",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "redirect": "release"
-    },
-    "spec-writer": {
-      "status": "retired",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "redirect": "spec"
-    },
-    "bdd-tester": {
-      "status": "retired",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "redirect": "test"
-    },
-    "tdd-coder": {
-      "status": "retired",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "redirect": "implement"
-    },
-    "git-stack-reviewer": {
-      "status": "retired",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "redirect": "vcs"
-    },
-    "systematic-debugging": {
-      "status": "retired",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "redirect": "debug"
     }
-  },
-  "redirects": {
-    "feature-breakdown": "spec",
-    "feature-planning": "spec",
-    "git-commit-workflow": "vcs",
-    "git-worktrees-usage": "parallel",
-    "semver-changelog": "release",
-    "spec-writer": "spec",
-    "bdd-tester": "test",
-    "tdd-coder": "implement",
-    "git-stack-reviewer": "vcs",
-    "systematic-debugging": "debug",
-    "knowledge-cli": "okf-generator"
   }
 }

@@ -59,7 +59,8 @@ drift. Do not silently implement one interpretation.
    Remove debug logs and stray files.
 8. **Report and hand off.** List the files changed, each check with its result,
    the red evidence for every new DoD line (command plus the failure it produced
-   before the change), residual risk, and which spec/backlog updates are still
+   before the change), residual risk, the assumptions you proceeded under and the
+   observation that would falsify each, and which spec/backlog updates are still
    owed. Hand evidence to `dod`; `backlog` and `spec` make the status changes.
 
 ## Surface checklist

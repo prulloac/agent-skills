@@ -7,7 +7,7 @@
 //   node validation/verify-install.mjs --skills .opencode/skills --manifest skills-manifest.json
 //
 // Checks only what an install can break: every active skill is present with a
-// valid `SKILL.md`, nothing retired was copied, and no stray directory exists.
+// valid `SKILL.md`, and no stray directory exists.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -39,7 +39,6 @@ if (!fs.existsSync(skillsDir) || !fs.statSync(skillsDir).isDirectory()) {
 const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
 const entries = Object.entries(manifest.skills);
 const active = entries.filter(([, entry]) => entry.status === "active").map(([id]) => id);
-const retired = entries.filter(([, entry]) => entry.status === "retired").map(([id]) => id);
 
 const installed = fs.readdirSync(skillsDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -51,7 +50,7 @@ for (const id of active) {
 }
 for (const id of installed) {
   if (!active.includes(id)) {
-    fail(retired.includes(id) ? "retired skill was installed: " + id : "unexpected directory: " + id);
+    fail("unexpected directory: " + id);
   }
 }
 

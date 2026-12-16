@@ -18,7 +18,6 @@ Version 1.0.0 is published; the package pins its canonical `$schema` URLs and tr
 | MCP servers | `mcp.json` | yes — `$schema` + `mcpServers` |
 | GitHub Copilot components | `com.github.copilot/` | client extension namespace |
 | Internal provenance | `skills-manifest.json` | no — repository tooling only |
-| Retired skills | `archive/<upstream>/<id>/` | no — never discovered |
 | Distribution/validation | `scripts/` | no — repository tooling |
 
 `plugin.json`, `skills/` and `mcp.json` are the portable surface. Extra repository
@@ -55,7 +54,6 @@ agent-skills/
 ├── skills/                     # fixed discovery location, immediate children only
 ├── mcp.json                    # $schema + mcpServers
 ├── com.github.copilot/        # Copilot extension namespace
-├── archive/                    # retired skills + RETIRED.md redirects
 ├── scripts/
 │   ├── validate-plugin.mjs
 │   ├── validate-skills.mjs
@@ -103,6 +101,7 @@ agent-skills/
 | [`readme-updater`](skills/readme-updater/SKILL.md) | Use this skill when you need to keep a repository's README.md file updated with project metadata, installation instructions, usage examples, and more. |
 | [`release`](skills/release/SKILL.md) | Cut a release by choosing a semver bump, syncing versions across every manifest and lockfile, updating CHANGELOG.md, and running preflight checks; us… |
 | [`reusable-commands`](skills/reusable-commands/SKILL.md) | Create reusable commands for OpenCode or GitHub Copilot. |
+| [`reversibility`](skills/reversibility/SKILL.md) | Classify an action by what it costs to undo, take a checkpoint, write the rollback, and rehearse it before running; use when a command deletes, overw… |
 | [`security`](skills/security/SKILL.md) | Use when reviewing a product's security surface before release or when adding an endpoint, permission, env var or OS action; covers authentication, C… |
 | [`skill-validator`](skills/skill-validator/SKILL.md) | Use this skill when validating an agent skill for correctness, readability, workflow clarity, security and declared dependencies, and when checking t… |
 | [`spec`](skills/spec/SKILL.md) | Author and audit specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code and contracts, or… |
@@ -118,25 +117,13 @@ agent-skills/
 
 Each skill owns one artifact or gate, and supporting skills hand work back to that
 owner. The delivery lifecycle is `backlog` → `spec`/`adr` → `implement` →
-`quality` → `test`/`dod` → `release`; `bug`, `debug`, `vcs` and `parallel` support
-it, and `interview` resolves blocking decisions. The remaining skills cover general
-planning, GitHub automation, documentation, validation and authoring.
+`quality` → `test`/`dod` → `release`; `bug`, `debug`, `vcs`, `parallel` and
+`reversibility` support it, and `interview` resolves blocking decisions. The
+remaining skills cover general planning, GitHub automation, documentation,
+validation and authoring.
 
-Retired skills stay in `archive/` with a redirect and are never discovered:
-
-| Retired | Redirect |
-| --- | --- |
-| `feature-breakdown` | `spec` |
-| `feature-planning` | `spec` (`backlog` for sequencing) |
-| `git-commit-workflow` | `vcs` |
-| `git-worktrees-usage` | `parallel` |
-| `semver-changelog` | `release` |
-| `spec-writer` | `spec` |
-| `bdd-tester` | `test` |
-| `tdd-coder` | `implement` |
-| `git-stack-reviewer` | `vcs` / `parallel` |
-| `systematic-debugging` | `debug` |
-| `knowledge-cli` | `okf-generator` |
+Retired skill IDs are removed from the package; [`CHANGELOG.md`](CHANGELOG.md)
+records the removal.
 
 ## Validation
 
@@ -149,8 +136,8 @@ npm run check             # validate + readme check
 
 The validator enforces the Agent Plugins 1.0.0 manifest shape, `mcp.json` shape,
 name constraints, fixed `skills/` discovery, Agent Skills frontmatter, local
-reference links, path containment, manifest/redirect consistency and the ban on
-naming external products in skill files.
+reference links, path containment, manifest consistency and the ban on naming
+external products in skill files.
 
 CI runs validation, Markdown lint and an advisory Agent Plugins 1.1.0 readiness
 check.
