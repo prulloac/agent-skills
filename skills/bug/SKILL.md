@@ -1,6 +1,6 @@
 ---
 name: bug
-description: Capture a product defect as a numbered report in docs/bugs with redacted diagnostics and a linked backlog item, then track it through reproduce, fix and close; use when a bug shows up while using the product, a user describes broken behavior, the agent discovers a defect it did not cause, or an existing report needs updating. For bugs in another agent product, use that product's issue-reporting workflow when available; this repo keeps local reports as the source of truth.
+description: Use when capturing a product defect in docs/bugs with redacted diagnostics and a linked backlog item, or updating a report through review and close — a bug shows up while using the product, a user describes broken behavior, the agent discovers a defect it did not cause, or an existing report needs updating. Keeps local reports as the source of truth unless the project explicitly routes defects to another issue tracker.
 metadata:
   version: "1.0.0"
   requires: "docs/bugs"
@@ -10,8 +10,9 @@ metadata:
 
 A bug report records what was observed, not what someone guessed the cause is.
 This skill owns `docs/bugs/` — numbering, shape, status and redaction — and
-hands everything else to its owner skill. Fixing is `debug`/`implement`; the
-queue is `backlog`; evidence is `dod`/`test`.
+hands everything else to its owner skill. Diagnosis is `debug`; the red
+regression check is `test`; fixing is `implement`; verification evidence is
+`dod`; the queue is `backlog`.
 
 Read `references/template.md` before writing a report. Run commands from the
 repository root. Never put a secret in a report.
@@ -22,10 +23,12 @@ repository root. Never put a secret in a report.
 | --- | --- | --- |
 | Intake | `bug` | symptom, repro rate, environment |
 | Capture | `bug` + `backlog` | `docs/bugs/NNN-slug.md` and one `ITEM-NNN` row |
-| Diagnose | `debug` | cause and a failing check |
-| Fix | `implement` | code change, regression check |
-| Verify | `test` / `dod` | evidence the defect is gone |
-| Close | `bug` | `Fixed`, history row, backlog row to `Done` |
+| Diagnose | `debug` | cause, hypothesis, and reproduction; no source change |
+| Regression check | `test` | red check wired into the runner before the fix |
+| Fix | `implement` | code change that makes the red check pass |
+| Review | `review` | correctness/contract verdict for non-trivial fixes; `implement` notifies `bug` when the fix is ready for review |
+| Verify | `test` / `dod` | verification evidence the defect is gone |
+| Close | `bug` | `Fixed`, history row, asks `backlog` to move the row |
 
 ## Self-report
 
@@ -56,9 +59,9 @@ feature that is not a contradiction of a contract (hand it to `backlog`).
 3. Write the report from `references/template.md` with the next number. Set
    `Reproduced` when the attempts reproduced it, otherwise `Open`. Fill `History`
    with `Report created` and `agent`.
-4. Capture the backlog row with the `backlog` skill's Capture operation: append
-   to `Later` with `P3`, keep the report link in the `Item` cell, and leave
-   `Spec` as `—`.
+4. Ask the `backlog` skill to capture one row in `Later` / `P3` with the report
+   link in the `Item` cell and `Spec` as `—`; do not edit `docs/BACKLOG.md`
+   yourself. Record the returned `ITEM-NNN` in the report's Backlog field.
 5. Run the backlog validator and the docs audit; fix a failure before
    returning to the original task.
 6. Continue the task unless the defect blocks it. If it does, use `debug` or say
@@ -66,8 +69,10 @@ feature that is not a contradiction of a contract (hand it to `backlog`).
 
 ## Intake
 
-Ask only for what is missing; do not interrogate the user for fields the
-diagnostics already answer.
+If the defect is causing active customer impact or an outage, start an
+`incident` record first and capture the bug report alongside it; active
+mitigation is `incident`'s job, not this report's. Ask only for what is missing;
+do not interrogate the user for fields the diagnostics already answer.
 
 1. What the user was doing, in their words.
 2. What they expected and what happened instead, including exact text.
@@ -118,10 +123,11 @@ session, a build or an installer, and keep to the repo's consent flags.
 5. Leave `Suspected cause` out unless an observation supports it. One
    hypothesis, the observation that would falsify it, and its status.
 6. Add the `History` row with today's date.
-7. Capture the backlog item with the `backlog` skill's Capture operation, then
-   triage it. Put the report link in the `Item` cell:
-   `Fix <symptom> ([bug 001](../bugs/001-<slug>.md))`.
-   Never edit `docs/BACKLOG.md` from this skill; the `backlog` skill validates it.
+7. Ask the `backlog` skill to capture one row with the report link in the
+   `Item` cell: `Fix <symptom> ([bug 001](../bugs/001-<slug>.md))`. When
+   `backlog` returns the `ITEM-NNN` ID, record it in the report's Backlog field
+   and add a History row. Hand `backlog` the severity-to-`Pri` suggestion; never
+   write `Pri` or edit `docs/BACKLOG.md` from this skill.
 8. Run the backlog validator and the docs audit.
 
 ## Severity
@@ -142,16 +148,18 @@ Exactly one:
 
 - `Open` — recorded, not reproduced.
 - `Reproduced` — reproduces on demand; `debug` has a target.
-- `Fix in review` — code changed, verification not recorded.
-- `Fixed` — evidence exists; requires the commit and the check or verification
-  record that shows the symptom gone.
+- `Fix in review` — `implement` changed code; review/quality/verification not
+  recorded. `implement` notifies `bug` when the fix is ready for `review`.
+- `Fixed` — evidence exists: a passing regression check recorded in the report
+  or a `docs/verification/` record. For a manual-only defect, record the user's
+  observation and date. `dod` notifies `bug` with the evidence path.
 - `Cannot reproduce` — environment captured, symptom did not recur.
 - `Duplicate of NNN` — same defect as an earlier report; keep the body.
 
-Never set `Fixed` from "the code looks right". Use a passing regression check, a
-`docs/verification/` record, or the user confirming in this session. When a
-report closes, add a `History` row, move the backlog item with the `backlog`
-skill, and keep the file. Reports are append-only; do not delete or renumber.
+Never set `Fixed` from "the code looks right" or from the presence of a commit
+alone. When a report closes, add a `History` row with the evidence path, ask
+`backlog` to move the linked row, and keep the file. Reports are append-only; do
+not delete or renumber.
 
 ## Guardrails
 
@@ -160,8 +168,9 @@ skill, and keep the file. Reports are append-only; do not delete or renumber.
   clipboard and session content. Redact before writing, not after.
 - Do not invent repro steps, error text, versions, or an environment you did not
   observe.
-- Do not file a GitHub issue: this repo has no remote. Ask before any network
-  run, and keep the local report the source of truth.
+- Do not file a GitHub issue unless the user explicitly asks for that workflow;
+  the local report remains the source of truth unless the project routes
+  defects elsewhere. Ask before any network run.
 - Do not weaken a check, disable a suite, or lower a timeout to close a report.
 - Do not promote a report to a spec; hand that to `backlog`/`spec` when the fix
   needs a contract.

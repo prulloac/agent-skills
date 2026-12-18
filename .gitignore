@@ -8,4 +8,7 @@ Thumbs.db
 /validation/mock-project/node_modules/
 /validation/mock-project/docs/verification/*.md
 !/validation/mock-project/docs/verification/README.md
+/validation/mock-project/docs/verification/red/*.md
+!/validation/mock-project/docs/verification/red/README.md
 /validation/reports/
+/reports/

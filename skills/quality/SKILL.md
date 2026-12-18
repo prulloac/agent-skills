@@ -3,6 +3,7 @@ name: quality
 description: Use when keeping a change minimal, clean and extendable — the smallest complete diff, one seam per feature, private-by-default exports and capability-level tests — and when auditing the result with the repository's quality gate before the Definition of Done; also use when a module feels bloated or over-exported, a suite tests internals instead of behaviour, or the user asks for simpler, leaner code.
 metadata:
   version: "1.0.0"
+  requires: "AGENTS.md"
 ---
 
 # Quality
@@ -10,9 +11,10 @@ metadata:
 Two jobs: keep the code small while you write it, and audit the result before
 `dod` records it. The first job is a habit; the second is a gate with evidence.
 
-The chain stays `backlog` → `spec` → `implement` → **quality** → `dod`. This
-skill never edits `docs/BACKLOG.md`, `docs/specs/`, `docs/decisions/` or
-`docs/verification/`; it points at those skills instead.
+The chain stays `backlog` → `spec` → `implement` → `review` → **quality** →
+`dod`. This skill never edits `docs/BACKLOG.md`, `docs/specs/`,
+`docs/decisions/`, `docs/reviews/`, or `docs/verification/`; it points at those
+skills instead.
 
 Run commands from the repository root.
 
@@ -27,7 +29,10 @@ risk that leaves.
 
 ## Scope before you write
 
-Read the task and the code it touches. List every place the change must reach:
+Read the task, the code it touches, and any `docs/reviews/` record for this
+change. An unresolved `FAIL` review finding blocks the quality pass; route it to
+`implement`/`review` instead of working around it. List every place the change
+must reach:
 
 - callers, and callers of callers you are changing the shape of
 - the suite that proves the capability, and the fixtures it reads
@@ -112,25 +117,12 @@ in review. Never edit a budget to make a diff pass.
 
 ## Tests prove capabilities
 
-A suite proves what a user or a peer process can observe. See the contract ADR.
-
-- One suite per capability, driving the real surface: start the service, call
-  the route, send the request, render the component.
-- Fixtures only at the boundary — a stub upstream, a temp workspace, a trusted
-  hook file. Reuse the repo's existing fixture; never add a second fake upstream.
-- A unit test is allowed only for pure branching logic (a parser, a hash, a
-  validator) and sits beside the suite it serves, not in a parallel test tree.
-- No per-method tests. Do not assert a private function's return value or call
-  count; assert the observable result of the request, route or screen.
-- An existing per-method test is left alone unless you are already touching that
-  file, in which case fold it into the capability suite.
-- One DoD line, one check. If a line needs two observations, split the line.
-
-| Good | Bad |
-| --- | --- |
-| Boots the real service and asserts the response | Calls a private helper and asserts what the helper returned |
-| Sends one request through the real path and reads the result | Stubs the path and asserts the stub was called |
-| Renders the component and reads the accessible text | Re-implements the component's logic in the test |
+`test` owns test shape, suite placement, fixtures, runner wiring, the red-check
+protocol, and the good/bad check table. In this quality pass, audit only whether
+the change's capability suite covers the observable behaviour and whether any
+test locks a private implementation detail; hand test-shaping fixes to `test`.
+One DoD line still maps to one check — if a line needs two observations, split
+the line through `spec`.
 
 ## The review pass
 
@@ -145,9 +137,10 @@ first finding that needs a decision from the user.
 | 4 | Exports | public only when another module uses it; types may stay exported | make it private or delete it |
 | 5 | Duplication | a second caller reuses the existing helper; a third justifies a seam | fix local copies in this pass |
 | 6 | Names | domain words, no `data`/`helper`/`manager`/`util`/`handle` | rename what you touched |
-| 7 | Tests | the capability suite covers the behaviour, no assertion locks a private function, and the handoff shows it failing before the change | fix in this pass |
+| 7 | Tests | the capability suite covers the behaviour, no assertion locks a private function, and the persisted red-evidence path under `docs/verification/red/` shows it failing before the change (or the handoff records it as regression protection) | route test-shape evidence gaps to `test`; do not rewrite tests in this pass |
 | 8 | Residue | no dead code, commented-out blocks, debug logs or debug-only flags | remove it |
 | 9 | Gate | the repo's quality gate exits 0 with no *new* hard finding | see below |
+| 10 | UI contract (when UI changed) | reviewed mockup/design-index row exists; states, accessibility annotations and motion tokens are honored; no approximation treated as parity | route mismatch to `spec`/`ui-verify`; fix missing state/annotation in this pass |
 
 The quality gate checks what text can decide: dependency direction, file size,
 dead exported values, seam fan-out, baseline freshness, duplicate blocks (warn)
@@ -163,7 +156,7 @@ gate; the `dod` skill owns the full record.
 | --- | --- |
 | Dead export, duplicate of an existing helper, one-line simplification, stray log, comment nobody needs | Fix it in this pass. |
 | Rename inside the files you already changed | Fix it in this pass. |
-| Split a module, move a seam, change a shared type, rename a public symbol, delete a suite | Do **not** fix it here. Add a `Later` / `P3` backlog row via the `backlog` skill, one line, with the area and the finding count. |
+| Split a module, move a seam, change a shared type, rename a public symbol, delete a suite | Do **not** fix it here. Hand a candidate to `tech-debt-portfolio` (or add a `Later` / `P3` backlog row via `backlog` if the user wants queue priority now), one line, with the area and finding count; do not duplicate the same item in both stores. |
 | A finding the spec already scopes | Fix it; the spec is the permission. |
 | A finding outside the spec | Backlog it. The `implement` guardrail is one concern per pass. |
 
@@ -189,12 +182,21 @@ Keep it short and evidence-shaped:
 
 ```text
 quality: <verdict: fixed / backlogged / clean>
-  fixed      <finding> — <file>
+  finding    <FAIL|warn|info> <finding> — <evidence file:line> — owner <skill> — fix <action>
   backlogged ITEM-NNN <finding>
   gate       <quality gate command> — <exit code, counts>
   tests      <suite> — <pass/fail>
+  red        <docs/verification/red/... path | not seen red>
 skipped: <what you did not check>; risk: <what that leaves>
 ```
+
+`quality` reports a verdict (`fixed` / `backlogged` / `clean`) plus one
+`finding` row per material finding using the shared fields (`gate`, evidence,
+owner/next skill, fix). Findings that block the change are `blocked`; skipped
+risk is recorded on the `skipped:` line.
+
+Validate a report with `node <skill-dir>/scripts/check_quality_report.cjs --file <report.md>`;
+see [references/report-example.md](references/report-example.md) for a filled example.
 
 ## Guardrails
 
@@ -205,5 +207,9 @@ skipped: <what you did not check>; risk: <what that leaves>
 - Do not add a dependency, formatter or linter; the `deps` skill owns that.
 - Do not refactor outside the spec, even when the code deserves it — backlog it.
 - Do not ask the user to bless a large refactor inside a small change.
+- After a core refactor, large deletion, or suspiciously easy green suite, run
+  or request the `mutation` probe; route survivor gaps to `test` and dead code
+  back to quality. Keep the quality baseline for current gate debt and route
+  longer-lived debt candidates to `tech-debt-portfolio` (not a second debt store).
 - Keep the report about the change, not about the codebase; one line of risk is
   enough.

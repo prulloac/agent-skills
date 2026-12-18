@@ -1,6 +1,6 @@
 # SemVer and Keep a Changelog quick reference
 
-The `release` skill owns version sync, approval and preflight; this reference covers classification only.
+The `release` skill owns version fields, approval and preflight readiness; external tag/publish/deploy execution is handed to `rollout` and gated by `reversibility`. This reference covers classification only.
 
 ## Semantic Versioning
 

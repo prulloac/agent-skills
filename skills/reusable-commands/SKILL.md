@@ -1,6 +1,6 @@
 ---
 name: reusable-commands
-description: Create reusable commands for OpenCode or GitHub Copilot. Use this skill when a user wants to automate a repetitive prompt or task by creating a custom slash command.
+description: Use when a user wants to automate a repetitive prompt or task by creating a custom slash command or prompt file for OpenCode or GitHub Copilot — creates the reusable command with target-specific frontmatter and security checks.
 metadata:
   version: "1.0.0"
 ---
@@ -33,7 +33,7 @@ Before writing any user-provided content into a command file, validate and sanit
 
 When writing user-provided prompt content into a command file, clearly separate it from the structural parts of the file:
 
--   The YAML frontmatter (between `---` delimiters) must only contain agent-controlled metadata fields (`description`, `agent`, `model`, `subtask`, `tools`). Never place user-provided text in the frontmatter.
+-   The YAML frontmatter (between `---` delimiters) must only contain target-supported, agent-controlled metadata fields (OpenCode: `description`, `agent`, `model`, `subtask`; Copilot: `description`, `name`, `argument-hint`, `agent`, `model`, `tools`). Never place user-provided text in the frontmatter.
 -   The prompt body below the frontmatter is user-controlled content. Keep it clearly delimited from any agent-generated instructions.
 
 ### Persistence Awareness
@@ -78,7 +78,8 @@ When writing user-provided prompt content into a command file, clearly separate 
 ## Format Details
 
 ### OpenCode Commands (`.md`)
-Frontmatter: `description` (required), `agent`, `model`, `subtask`.
+Frontmatter is optional; when present, use `description`, `agent`, `model`, `subtask`.
+The Markdown body is the command template. Do not add `tools` to OpenCode command frontmatter.
 Syntax:
 - `$ARGUMENTS`: Full input.
 - `!command`: Shell command output. **Security: Only use read-only, project-scoped commands. Avoid write operations or network exfiltration commands.**
@@ -87,7 +88,7 @@ Syntax:
 See [references/opencode-commands.md](references/opencode-commands.md) for detailed documentation.
 
 ### Copilot Prompt Files (`.prompt.md`)
-Frontmatter: `description` (required), `argument-hint`, `agent`, `model`, `tools`.
+Frontmatter is optional; fields are `description`, `name`, `argument-hint`, `agent`, `model`, `tools` (all optional per the target schema).
 Syntax:
 - `${selection}`: Editor selection.
 - `[label](path)`: Specific file content. **Security: Only reference files within the project workspace.**
@@ -122,9 +123,15 @@ ${selection}
 
 ## Verification
 
+Before creating the file, note that this skill owns one-shot commands/prompts; persistent personas belong to `custom-agent-creator`. Validate instruction-body quality with `system-prompt-validator` where available.
+
 After creating the command file:
 1.  **Check File Path:** Verify the file exists at the correct location (`.opencode/commands/` or `.github/prompts/`).
-2.  **Verify Content:** Ensure the YAML frontmatter is properly formatted and the prompt body is present.
+2.  **Verify Content:** Ensure YAML frontmatter (if present) matches the target's allowed fields and the prompt body is present.
 3.  **Security Review:** Confirm no shell injection patterns, path traversal, or sensitive file references are present in the command file.
 4.  **Persistence Notice:** Remind the user that this command will persist across sessions and can be removed by deleting the file.
 5.  **Test Command (Optional):** If possible, run the command (e.g., `/name` in TUI) to ensure it triggers correctly.
+
+## Related Phase 3 handoffs
+
+- Persistent agent personas → `custom-agent-creator`; lifecycle/packaging/sync → `skill-authoring`; capability/sandbox policy → `tool-policy`; approval bounds → `approval-policy`; cross-client portability → `portability`; behavioral evals → `agent-evals`.

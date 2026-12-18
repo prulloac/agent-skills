@@ -2,7 +2,7 @@
 description: [Brief description of what this agent does]
 name: [Agent Name]
 tools: ['fetch', 'search']  # List of available tools
-model: ['Claude Sonnet 4.5', 'GPT-5.2']  # Optional: prioritized list of models
+model: ['<supported-model-1>', '<supported-model-2>']  # Optional: prioritized list of models
 handoffs:  # Optional: workflow transitions
   - label: Next Step
     agent: next-agent

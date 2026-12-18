@@ -1,9 +1,9 @@
 ---
 name: backlog
-description: Capture, triage, prioritize, and promote work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backlog, grooming or reprioritizing the queue, starting, blocking, reviewing, or closing work, promoting an item into a docs/specs spec, or adding, assigning, or closing a milestone.
+description: Use when capturing, triaging, prioritizing, or promoting work items and tracking milestones in docs/BACKLOG.md — ideas, bugs, or chores; grooming or reprioritizing the queue; starting, blocking, reviewing, or closing work; promoting an item into a docs/specs spec; or adding, assigning, or closing a milestone.
 metadata:
   version: "1.1.0"
-  requires: "docs/BACKLOG.md"
+  requires: "AGENTS.md, docs/BACKLOG.md"
 ---
 
 # Backlog
@@ -46,8 +46,8 @@ Work sections appear in this order, each with exactly one table:
 | `Next` | same | prioritized, ready to start |
 | `Later` | same | unscheduled queue |
 | `Blocked` | ID, Item, Area, Pri, Size, Deps, Blocked by, Spec | not actionable, with the concrete blocker |
-| `In review` | ID, Item, Area, Pri, Size, Deps, Spec | implemented, DoD unverified |
-| `Done` | ID, Item, Area, Spec, Done | shipped, kept for history |
+| `In review` | ID, Item, Area, Pri, Size, Deps, Spec | implemented, DoD or review unverified |
+| `Done` | ID, Item, Area, Spec, Evidence, Release, Done | verified and accepted for release, kept for history |
 | `Dropped` | ID, Item, Reason, Dropped | intentionally abandoned |
 
 Allowed values:
@@ -59,8 +59,15 @@ Allowed values:
 - **Size** — `S` half a day or less, `M` about a day, `L` needs a spec
 - **Deps** — comma-separated `ITEM-NNN` IDs, or `—` for none
 - **Spec** — a filename inside `docs/specs/`, or `—` for none
+- **Evidence** — for `Done`, a link to `docs/verification/` evidence, a linked `docs/bugs/` report with its regression check, or `user:YYYY-MM-DD` for a small chore accepted directly by the user
+- **Release** — a release version once shipped, or `—` while unreleased; `backlog` records the version reported by `release`
 - **Milestone target** — `YYYY-MM-DD`, or `—` for unscheduled
 - **Dates** — `YYYY-MM-DD`
+
+`Done` means verified and accepted for release, not necessarily shipped. A
+`Done` row carries an `Evidence` link and `Release` marker; `release` reads
+`Done` rows whose `Release` is `—` and asks this skill to mark them after the
+release is cut.
 
 IDs are `ITEM-NNN`, permanent, never reused or renumbered. Next ID is the highest
 existing ID plus one, zero-padded to three digits.
@@ -71,7 +78,9 @@ existing ID plus one, zero-padded to three digits.
 
 1. Read the file and compute the next ID.
 2. Check for an existing row that already covers the idea. If one exists, report
-   its ID and stop; do not create a duplicate.
+   its ID and stop; do not create a duplicate. If the request is an unvalidated
+   opportunity rather than an actionable build item, suggest `product-discovery`
+   before queueing; capture the row only if the user wants it queued now.
 3. Append to `Later` with `Pri` `P3` and `Size` `M` unless the user stated
    otherwise. Keep the item imperative and one line, for example
    `Add retry with backoff to local model health checks`.
@@ -92,11 +101,15 @@ unrelated rows.
 
 Move an item to `Now` only when:
 
-- `Now` currently holds fewer than five items, and
-- every dependency is in `Done`.
+- `Now` currently holds fewer than five items,
+- every dependency is in `Done`,
+- a Size `L` item has a `Spec` link, and
+- every linked spec is `Accepted` (or already `Implemented`); a `Draft` spec
+  must be accepted through the `spec` skill first.
 
-If either fails, say which rule blocks it and offer the concrete choice (swap an
-active item, or finish the dependency first). Never silently demote another item.
+If any rule fails, say which rule blocks it and offer the concrete choice (swap
+an active item, finish the dependency first, or ask `spec` to create/accept the
+spec). Never silently demote another item.
 
 ### Block
 
@@ -107,19 +120,28 @@ lifts.
 
 ### Review
 
-Move to `In review` when implementation is complete but the spec's Definition of
-Done has not been verified. A spec link is mandatory. Report which DoD checks
-still need to run.
+Move to `In review` when implementation is complete but verification or review
+is still pending. A spec link is required when a spec exists; for a spec-less
+item, link the bug report in `Item` or leave `Spec` as `—` and name the expected
+evidence. Report which DoD or acceptance checks still need to run.
 
 ### Done
 
-Move to `Done` only after the user confirms the work is shipped. Set the spec
-link and today's date, then drop `Pri`, `Size`, and `Deps` to match the schema.
-Never delete the row. When the item has a spec, require a `docs/verification/`
-report from the `dod` skill; a failing or blocked check means the row is not
-`Done`. A verified spec moves to `Implemented` through the `spec` skill, so the
-row and the spec close together. Check the item's milestone and close it when
-its last open item is `Done`.
+Move to `Done` only after evidence exists and the user confirms the work is
+accepted for release. Set `Spec` (or `—`), `Evidence`, today's date, and keep
+`Release` as `—`; then drop `Pri`, `Size`, and `Deps` to match the schema. Never
+delete the row.
+
+- A spec-backed item requires a passing `docs/verification/` record from the
+  `dod` skill; a failing or blocked check means the row is not `Done`.
+- A bug-only or spec-less item requires a linked bug report with its regression
+  check/evidence or `user:YYYY-MM-DD` for a small chore accepted directly.
+- A verified spec moves to `Implemented` through the `spec` skill, so the row
+  and the spec close together.
+
+When `release` reports a version, set the `Release` cell on the included `Done`
+rows to that version. Check the item's milestone and close it when its last open
+item is `Done`.
 
 ### Drop
 
@@ -164,31 +186,37 @@ Read the file and validate before changing anything.
 
 ### Promote
 
-1. Find the highest `NN` in `docs/specs/NN-slug.md`; the new spec is `NN + 1`,
-   zero-padded to two digits.
-2. Build a short kebab-case slug from the item, at most five words.
-3. Create `docs/specs/NN-slug.md` from the `spec` skill's template — Status,
-   Goal, Non-goals, Contract, Design, Definition of Done, Open questions. Do not invent design decisions; leave
-   open questions for the user.
-4. Put the filename in the row's `Spec` and move the item to `Now` if it fits the
-   WIP limit and its dependencies are `Done`, otherwise `Next`.
-5. Run the backlog validator.
+`spec` owns spec files and numbering; this skill only identifies the item to
+promote and records the returned filename.
+
+1. Confirm the item is a candidate for promotion and has no existing spec. Give
+   `spec` the backlog ID, a short kebab-case slug suggestion (at most five words),
+   and any contract facts or open questions already captured in the row.
+2. Hand the promotion to the `spec` skill. `spec` creates and numbers
+   `docs/specs/NN-slug.md`, returns the filename, and reports the open questions.
+3. Put the returned filename in the row's `Spec` cell and move the item to
+   `Next`; `Start` moves it to `Now` once the spec is `Accepted`, the WIP limit
+   allows it, and its dependencies are `Done`.
+4. Run the backlog validator.
 
 ## Guardrails
 
 - Mutate the backlog only on an explicit request (capture, triage, start, block,
   review, close, drop, promote, groom-with-changes). Reading and proposing is
-  always fine. The one exception is a defect self-report from the `bug` skill:
-  append that one new `Later` / `P3` row with its report link, run
-  the backlog validator, and touch no other row.
-- Do not invent priorities, sizes, dependencies, dates, or spec links.
+  always fine. A defect self-report handed over from `bug` is an explicit
+  request for one new `Later` / `P3` row with its report link; `backlog`
+  performs the write, runs the validator, and touches no other row.
+- Do not invent priorities, sizes, dependencies, dates, spec links, evidence
+  links, or release versions.
 - Do not assert path disjointness, create worktrees, or treat Groom candidates
   as a dispatch decision; `parallel` owns dispatch planning.
 - Do not invent milestone targets or exit criteria; ask for them.
 - Do not assign an item to two milestones; surface both IDs and ask.
 - Do not mark a milestone `Done` while any listed item is not `Done`.
 - Do not merge duplicates silently; surface both IDs and ask.
-- Do not mark anything `Done` without the user's confirmation in this session.
+- Do not mark anything `Done` without evidence and the user's confirmation in
+  this session. Do not mark a row `Done` merely because code was merged.
+- Do not create or edit spec files from this skill; hand promotion to `spec`.
 - Do not reuse, renumber, or delete IDs. Do not delete `Done` or `Dropped` rows.
 - Do not put multi-line content in a table cell; promote the item to a spec.
 - After every mutation, run the backlog validator and report the result. Fix
@@ -196,13 +224,19 @@ Read the file and validate before changing anything.
 
 ## Checking
 
-The backlog validator declared in `metadata.requires` validates
-section order and columns, ID format and uniqueness, enum values, dependency
-targets and cycles, the WIP limit, Done/In review spec links, dates, and
-milestone IDs, statuses, targets, item membership, and status consistency.
+The host repository's backlog validator (documented in `AGENTS.md`; the queue
+file is declared in `metadata.requires`) validates section order and columns, ID
+format and uniqueness, enum values, dependency targets and cycles, the WIP limit,
+`In review`/`Done` links and evidence columns, dates, and milestone IDs,
+statuses, targets, item membership, and status consistency.
 
+
+## Related Phase 3 handoffs
+
+- Iteration planning record → `iteration-planning`; roadmap/prioritization views → [references/planning-views.md](references/planning-views.md); multi-stakeholder decision log → `decision-facilitation`; stakeholder status updates → `stakeholder-comms`.
 
 ## Additional references
 
 - [references/sequencing.md](references/sequencing.md) — dependency, critical-path and batch planning aid.
 - [references/sizing.md](references/sizing.md) — S/M/L task sizing guidance.
+- [references/planning-views.md](references/planning-views.md) — roadmap, prioritization and iteration views as read-only/companion artifacts (backlog stays the source of truth).

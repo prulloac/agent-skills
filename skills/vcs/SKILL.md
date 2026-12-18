@@ -1,8 +1,9 @@
 ---
 name: vcs
-description: Initialize and use git safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewriting history; use when the checkout has no git repository, before a large refactor or handoff, or when preparing a commit.
+description: Use when the checkout has no git repository, before a large refactor or handoff, or when preparing a commit — initializes and uses git safely by checking status, ignoring secrets/build output, committing in small logical units, and recovering without rewriting history.
 metadata:
   version: "1.1.0"
+  requires: "AGENTS.md"
 ---
 
 # Version control
@@ -82,7 +83,9 @@ If a remote is expected, ask for its URL before adding it. Do not push.
   verification changes still go through their owners.
 - If a commit contains a secret, say so immediately and rotate it; deleting the
   line is not enough once it is in history.
-- `release` owns version bumps and tags. This skill only records the result.
+- `release` owns version bumps; `rollout` owns external tag/publish/deploy
+  execution and withdrawal, gated by `reversibility`. This skill only records
+  local git results and never pushes without explicit approval.
 
 ## Additional references
 

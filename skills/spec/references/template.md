@@ -18,11 +18,14 @@ Draft — YYYY-MM-DD
 
 | Surface | Contract |
 | --- | --- |
-| HTTP / RPC | request, response, auth |
-| Events / stream | names and order |
+| HTTP / RPC | request, response, auth; schema path and compatibility mode if present |
+| Events / stream | names and order; event schema path and delivery guarantees if present |
 | Ports | service, bridge, dev server |
 | Paths | files and modules |
 | Types | symbols in the shared contract module |
+| Data / metrics | dataset/metric contract path, freshness/quality assertions, retention/classification if present |
+| NFRs | accessibility target, locales/fallback, performance budget ref, compatibility matrix ref, reliability/SLO ref |
+| Security / privacy | security/privacy impact, threat-model or privacy-review path, authn/authz/data-handling obligations if present |
 
 ## Ownership
 

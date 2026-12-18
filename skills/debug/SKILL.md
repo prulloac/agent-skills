@@ -1,18 +1,20 @@
 ---
 name: debug
-description: Reproduce, isolate, and fix a failure across process boundaries, then add a regression check; use when a test fails, a bug is reported, a suite is flaky, or behavior contradicts a spec.
+description: Use when a failure needs reproduction and isolation across process boundaries — a test fails, a bug is reported, a suite is flaky, or behavior contradicts a spec. Diagnoses the smallest cause and hands a red regression-check request and fix brief to test and implement; does not edit application source.
 metadata:
   version: "1.0.0"
 ---
 
 # Debug
 
-A fix without a reproducible symptom is a guess. This skill finds the smallest
-cause that explains every symptom, fixes it at the right layer, and leaves a
-regression check behind.
+A fix without a reproducible symptom is a guess. This skill reproduces the
+smallest cause that explains every symptom and hands a precise fix brief to
+`implement`; it does not edit application source. `test` owns the regression
+check, `implement` owns the fix, `dod` verifies, and `bug` owns the report
+status.
 
-Run commands from the repository root. Do not edit specs or the backlog to make
-a failure disappear.
+Run commands from the repository root. Do not edit application source, specs,
+the backlog, or bug reports to make a failure disappear.
 
 ## Workflow
 
@@ -23,15 +25,23 @@ a failure disappear.
    is flaky, run it several times and report the failure rate; do not call it
    fixed after one green run.
 3. **Localize by surface.** Use the table below. Read the logs and the relevant
-   source before changing anything.
+   source before proposing a change.
 4. **State one hypothesis.** Write down the observation that would falsify it,
-   then make that observation. Do not change code while guessing.
-5. **Fix at the lowest layer that explains all symptoms.** Prefer a missing
-   guard or a wrong mapping over a caller-side workaround.
-6. **Add a regression check** with the `test` skill: one deterministic check in
-   the owning suite, wired into the repository's verification runner.
-7. **Re-run** the failing check and the nearest suite. Report root cause, the
-   fix, evidence, and any residual risk. Hand the result to `implement`/`dod`.
+   then make that observation. Do not propose a fix while guessing.
+5. **Name the lowest-layer fix.** Prefer a missing guard or a wrong mapping over
+   a caller-side workaround, but do not apply it. State the file, symbol, and
+   change `implement` should make.
+6. **Request the red regression check from `test`.** Hand `test` the symptom,
+   reproduction command, owning suite, and expected failing assertion. Keep the
+   command, first failing line, and `docs/verification/red/` path that `test`
+   returns.
+7. **Hand off to `implement`.** Provide root cause, reproduction evidence, the
+   red-check command and first failure, the suggested lowest-layer fix, and
+   residual risk. After `implement` fixes, `test` reruns green, and `review`
+   checks non-trivial changes, `implement` notifies `bug` (`Fix in review`) and
+   `dod` records verification evidence; `debug` does not edit source or status
+   artifacts. If the failure is an active production outage, hand command to
+   `incident` instead of continuing a local-only diagnosis.
 
 ## Triage table
 
@@ -61,6 +71,8 @@ a failure disappear.
 
 ## Guardrails
 
+- Do not edit application source, tests, specs, backlog rows, or bug reports;
+  hand the fix brief to `implement` and the red-check request to `test`.
 - Do not add retries, sleeps, or `try/catch` swallows to mask a failure.
 - Do not disable a check, lower a timeout, or mark a suite `manual` to close a
   bug.
@@ -68,3 +80,7 @@ a failure disappear.
   shortcut; that is a contract change and needs an ADR.
 - Do not edit earlier verification records. Add a new run.
 - Never paste `.env` values or tokens into a report.
+
+## Related Phase 3 handoffs
+
+- Failed agent-run reconstruction/redacted traces → `agent-observability`; active production incident → `incident`; agent evals for reproducible failing tasks → `agent-evals`.

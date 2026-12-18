@@ -1,6 +1,6 @@
 ---
 name: custom-agent-creator
-description: Skill to create custom agents for VS Code Copilot or OpenCode, helping users configure and generate agent files with proper formatting and configurations. Use when users want to create specialized AI assistants for VS Code Copilot (.agent.md files) or OpenCode (JSON/markdown agent configs) with specific tools, prompts, models, and behaviors. If the user is not specific about the target platform, ask them to specify Copilot or OpenCode.
+description: Use when creating a custom agent for VS Code Copilot or OpenCode — configures agent files with target-specific formatting, tools, prompts, models, and behaviors. If the user is not specific about the target platform, ask them to specify Copilot or OpenCode before generating files.
 metadata:
   version: "1.0.0"
 ---
@@ -30,7 +30,7 @@ Collect detailed information about the agent:
 ### Step 3: Validate Requirements
 Ensure all required fields are provided:
 - Copilot: name, description, tools list
-- OpenCode: description, mode (primary/subagent), tool permissions
+- OpenCode: description, mode (`primary`, `subagent`, or `all`; default `all`), tool permissions (`tools` for boolean capability flags and `permission` for granular `allow`/`ask`/`deny` rules — do not mix them)
 
 ### Step 4: Generate Configuration File
 Create the appropriate file based on platform:
@@ -71,10 +71,10 @@ Agents for OpenCode can be defined in JSON config or Markdown files.
 
 **Configuration Options**:
 - `description`: Required description
-- `mode`: "primary" or "subagent"
+- `mode`: `primary`, `subagent`, or `all` (default `all`)
 - `model`: Model identifier
-- `tools`: Tool permissions (true/false)
-- `permissions`: Granular control over actions
+- `tools`: Boolean capability switches (`true`/`false`) for simple enable/disable
+- `permission`: Granular `allow`/`ask`/`deny` rules (including per-command patterns)
 - `temperature`: Response creativity (0.0-1.0)
 
 See [references/opencode-agents.md](references/opencode-agents.md) for complete documentation.
@@ -107,8 +107,8 @@ After generating the agent configuration, verify the following:
 - ✅ File can be loaded in VS Code without errors
 
 **For OpenCode agents:**
-- ✅ Mode is either "primary" or "subagent"
-- ✅ Tool permissions are boolean or "ask"/"allow"/"deny" (for permissions)
+- ✅ Mode is `primary`, `subagent`, or `all` (or omitted to use the `all` default)
+- ✅ Boolean capability flags use `tools`; granular `allow`/`ask`/`deny` rules use `permission` (do not mix the two shapes in one key)
 - ✅ Temperature value is between 0.0 and 1.0
 - ✅ File can be loaded by OpenCode config parser
 
@@ -117,6 +117,8 @@ After generating the agent configuration, verify the following:
 - ✅ Tools specified are actually available and functional
 - ✅ Instructions are followed when the agent is used
 - ✅ No errors in agent logs when activated
+
+Before finalizing, validate the instruction body with `system-prompt-validator` and review permissions with `security`; keep platform-specific paths/model names in references rather than portable guidance. `reusable-commands` owns one-shot prompt/command files, while this skill owns persistent agent definitions.
 
 ## Concrete Examples
 
@@ -129,7 +131,7 @@ After generating the agent configuration, verify the following:
 description: Reviews code for security vulnerabilities and best practices
 name: Security Reviewer
 tools: ['fetch', 'search', 'usages']
-model: ['Claude Opus 4.5', 'GPT-5.2']
+model: ['<supported-model-1>', '<supported-model-2>']
 handoffs:
   - label: Fix Issues
     agent: agent
@@ -174,7 +176,7 @@ Use #tool:fetch to examine relevant files and #tool:search to find similar patte
 ---
 description: Reviews code for quality, best practices, and potential issues
 mode: subagent
-model: anthropic/claude-sonnet-4-20250514
+model: <provider>/<model>
 temperature: 0.1
 permission:
   edit: deny
@@ -259,7 +261,7 @@ You are a technical documentation writer specializing in clear, comprehensive do
 description: Generates detailed implementation plans for new features or refactoring
 name: Planner
 tools: ['fetch', 'search', 'githubRepo']
-model: 'Claude Opus 4.5'
+model: '<supported-model>'
 handoffs:
   - label: Implement Plan
     agent: agent
@@ -303,3 +305,7 @@ You are an expert at creating comprehensive implementation plans.
 ### assets/
 - `copilot-template.agent.md`: Template for Copilot agent files
 - `opencode-template.md`: Template for OpenCode agent files
+
+## Related Phase 3 handoffs
+
+- One-shot commands/prompts → `reusable-commands`; skill/package lifecycle → `skill-authoring`; capability/sandbox policy → `tool-policy`; approval bounds → `approval-policy`; cross-client behavior/smoke → `portability`; behavioral evals → `agent-evals`.

@@ -60,7 +60,7 @@ Example: generate a React form component
 ```
 ---
 agent: 'agent'
-model: GPT-4o
+model: <model-name>
 tools: ['githubRepo', 'search/codebase']
 description: 'Generate a new React form component'
 ---
@@ -84,7 +84,7 @@ Example: perform a security review of a REST API
 ```
 ---
 agent: 'ask'
-model: Claude Sonnet 4
+model: <model-name>
 description: 'Perform a REST API security review'
 ---
 Perform a REST API security review and provide a TODO list of security issues to address.

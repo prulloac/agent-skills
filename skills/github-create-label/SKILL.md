@@ -1,6 +1,6 @@
 ---
 name: github-create-label
-description: Create GitHub issue labels using intelligent tool selection. Automatically leverages tools in order of precedence (GitHub MCP Server → GitHub CLI → REST API). Use when you need to create new labels in a repository with optional customization (name, description, color). Includes support for detecting available authentication methods and graceful fallback between tools.
+description: Use when creating GitHub issue labels in a repository (name, description, color) — uses GitHub MCP Server → GitHub CLI → REST API in precedence order, detects available auth, confirms before the external write, and hands off label setup to issue creation/forms.
 metadata:
   version: "1.0.0"
 ---
@@ -8,6 +8,19 @@ metadata:
 # GitHub Create Label Skill
 
 Create GitHub issue labels using the best available tool with automatic tool selection.
+
+## Related skills
+
+- Shared transport/auth/approval/untrusted-input rules: [shared-access.md](../github-pull-request/references/shared-access.md).
+- `github-create-issue` and `github-issue-form-templates` consume these labels;
+  hand label-setup gaps back to this skill instead of creating labels ad hoc.
+- This skill creates labels only; it does not update or delete existing labels
+  without an explicit request and a separate review.
+
+Before creating labels, show the target repository and each label's name,
+description, and color, then ask for explicit confirmation. If a label already
+exists, report it and stop unless the user asks for a separate rename or update
+workflow this skill does not own.
 
 ## When to Use This Skill
 
@@ -200,7 +213,7 @@ The skill handles these common errors gracefully:
 | "Not authenticated" | Run `gh auth login` to authenticate |
 | "GITHUB_TOKEN not set" | Set GITHUB_TOKEN environment variable |
 | "Repository not found" | Verify git remote is configured correctly |
-| "Label already exists" | Use different name or update existing label |
+| "Label already exists" | Report the existing label and ask before changing its name/color |
 | "Invalid color format" | Use 6-character hex code (e.g., d73a4a) |
 | "Name too long" | Keep label name under 50 characters |
 

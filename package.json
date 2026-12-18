@@ -9,14 +9,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "validate": "node scripts/validate-plugin.mjs && node scripts/validate-skills.mjs",
+    "validate": "node scripts/validate-plugin.mjs && node scripts/validate-skills.mjs && node scripts/lint-skill-triggers.mjs",
     "validate:plugin": "node scripts/validate-plugin.mjs",
     "validate:skills": "node scripts/validate-skills.mjs",
     "readme:render": "node scripts/render-skills-table.mjs",
     "readme:check": "node scripts/render-skills-table.mjs --check",
     "sync": "node scripts/sync-skills.mjs",
     "validation:audit": "node validation/audit-skills.mjs --strict",
+    "validation:tools": "node validation/check-skill-tools.mjs",
     "validation:scenarios": "node validation/run-scenario.mjs --all",
-    "check": "npm run validate && npm run readme:check"
+    "check": "npm run validate && npm run readme:check && npm run validation:tools"
   }
 }

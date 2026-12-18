@@ -1,6 +1,6 @@
 ---
 name: mcp-builder
-description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
+description: Use when building an MCP (Model Context Protocol) server that lets LLMs interact with external APIs or services through well-designed tools — guides server design and implementation in Python (FastMCP) or Node/TypeScript (MCP SDK).
 license: Complete terms in LICENSE.txt
 metadata:
   version: "1.0.0"
@@ -236,3 +236,7 @@ Load these resources as needed during development:
   - XML format specifications
   - Example questions and answers
   - Running an evaluation with the provided scripts
+
+## Related Phase 3 handoffs
+
+- Before enabling or upgrading a server or changing scopes, run `mcp-trust-review`; capability/sandbox rules → `tool-policy`; approval bounds → `approval-policy`; client packaging/sync → `portability`; behavioral tool-use evals → `agent-evals`.

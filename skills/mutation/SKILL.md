@@ -1,8 +1,9 @@
 ---
 name: mutation
-description: Measure whether the suites would notice a wrong implementation by mutating a module and re-running the suite that should catch it, on demand rather than in the lifecycle; use when the user asks how good the tests are, after a refactor of a core module, before trusting a green suite, or when a DoD passes but the behaviour still feels unproven.
+description: Use when the user asks how good the tests are, after refactoring a core module, before trusting a green suite, or when a DoD passes but the behaviour still feels unproven — measures whether suites would notice a wrong implementation by mutating a module and rerunning the suite that should catch it, on demand rather than in the lifecycle.
 metadata:
   version: "1.0.0"
+  requires: "AGENTS.md"
 ---
 
 # Mutation

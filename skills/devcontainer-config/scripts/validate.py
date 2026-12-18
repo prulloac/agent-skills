@@ -29,6 +29,7 @@ class DevContainerValidator:
         self._check_lifecycle_scripts()
         self._check_port_configuration()
         self._check_variable_usage()
+        self._check_security_hygiene()
         
         return len(self.errors) == 0
     
@@ -161,6 +162,50 @@ class DevContainerValidator:
         
         walk_config(self.config)
     
+    def _check_security_hygiene(self):
+        """Warn on risky defaults and secret-bearing patterns."""
+        import re
+        if self.config.get('privileged') is True:
+            self.warnings.append(
+                "'privileged: true' is high risk; prefer least privilege and require security approval"
+            )
+        cap_add = self.config.get('capAdd')
+        if isinstance(cap_add, list) and cap_add:
+            self.warnings.append(
+                f"Added capabilities {cap_add!r} need a documented reason and security review"
+            )
+        run_args = self.config.get('runArgs')
+        if isinstance(run_args, list):
+            joined = ' '.join(str(v) for v in run_args)
+            if '--privileged' in joined:
+                self.warnings.append("'--privileged' in runArgs is high risk; require security approval")
+            if 'seccomp=unconfined' in joined or '--cap-add' in joined:
+                self.warnings.append("unconfined/capability runArgs need a documented reason and security review")
+        security_opt = self.config.get('securityOpt')
+        if isinstance(security_opt, list) and any('unconfined' in str(v) for v in security_opt):
+            self.warnings.append("'securityOpt' contains unconfined; require a documented reason and security review")
+        mounts = self.config.get('mounts')
+        if isinstance(mounts, list):
+            for mount in mounts:
+                text = str(mount)
+                if '.ssh' in text or 'HOME' in text and 'bind' in text:
+                    self.warnings.append(
+                        "Host home/SSH bind mount detected; avoid broad host mounts or require security approval"
+                    )
+                    break
+        secret_key = re.compile(r'(?i)(token|secret|password|api[_-]?key|credential)')
+        def walk(obj, path=""):
+            if isinstance(obj, dict):
+                for key, value in obj.items():
+                    new_path = f"{path}.{key}" if path else str(key)
+                    if secret_key.search(str(key)) and isinstance(value, str) and value and not value.startswith('${'):
+                        self.warnings.append(f"Possible literal secret at '{new_path}'; use a secret reference instead")
+                    walk(value, new_path)
+            elif isinstance(obj, list):
+                for i, item in enumerate(obj):
+                    walk(item, f"{path}[{i}]")
+        walk(self.config)
+
     def print_results(self):
         """Print validation results."""
         print(f"\n{'='*60}")

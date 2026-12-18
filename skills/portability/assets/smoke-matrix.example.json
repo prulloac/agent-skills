@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "matrix": "greeting-helper agent package",
+  "clients": [
+    {
+      "id": "client-a",
+      "version": "1.4",
+      "support": "full",
+      "owner": "package-maintainers",
+      "lastTested": "2026-12-18",
+      "capabilities": {
+        "questionTool": true,
+        "worktrees": true,
+        "mcp": true,
+        "slashCommands": true
+      },
+      "permissionPreservation": {
+        "ask": "ask",
+        "deny": "deny"
+      },
+      "smoke": {
+        "skillLoad": "pass",
+        "triggerInvocation": "pass",
+        "toolPermission": "pass",
+        "approvalPrompt": "pass",
+        "deniedWrite": "pass"
+      },
+      "evidence": "docs/portability/README.md"
+    },
+    {
+      "id": "client-b",
+      "version": "2.1",
+      "support": "degraded",
+      "owner": "package-maintainers",
+      "lastTested": "2026-12-18",
+      "capabilities": {
+        "questionTool": false,
+        "worktrees": false,
+        "mcp": true,
+        "slashCommands": false
+      },
+      "permissionPreservation": {
+        "ask": "ask",
+        "deny": "deny"
+      },
+      "degradedNotes": [
+        "question tool unavailable: stop and report blocked instead of guessing an approval",
+        "worktrees unavailable: sequential isolated workspace only",
+        "slash commands unavailable: reference prompt files as plain text"
+      ],
+      "smoke": {
+        "skillLoad": "pass",
+        "triggerInvocation": "pass",
+        "toolPermission": "pass",
+        "approvalPrompt": "pass",
+        "deniedWrite": "pass"
+      },
+      "evidence": "docs/portability/README.md"
+    }
+  ]
+}

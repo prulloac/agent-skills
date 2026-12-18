@@ -1,6 +1,6 @@
 ---
 name: readme-updater
-description: Use this skill when you need to keep a repository's README.md file updated with project metadata, installation instructions, usage examples, and more. It automates synchronization by analyzing codebase patterns and dependencies. It is complementary to a repository docs audit: after editing, run the host repo's docs audit/lint and preserve required or generated sections (for example, a generated README skill table).
+description: Use when a repository's README.md needs updating with project metadata, installation instructions, usage examples, or generated sections — updates README content, preserves generated blocks by running their generator, and runs docs-audit after editing.
 metadata:
   version: "1.0.0"
 ---
@@ -9,7 +9,7 @@ metadata:
 
 This skill helps maintain a consistent and up-to-date `README.md` file for your repository. It automates the process of extracting information from the project's codebase to ensure documentation is always in sync with implementation.
 
-> **Boundary:** this skill rewrites user-facing documentation. Repository docs consistency and required sections are owned by the repo's docs audit (for example a `docs-audit` skill). After editing, run that audit/lint and preserve generated or required sections such as a README skill table.
+> **Boundary:** this skill rewrites user-facing documentation. Repository docs consistency and required sections are owned by the repo's docs audit (for example a `docs-audit` skill). Preserve generated blocks by running their declared generator; do not hand-edit generated content such as a README skill table. After editing, run `docs-audit`/lint.
 
 ## Features
 
@@ -56,6 +56,11 @@ Build a profile of the project:
 
 ### Step 4: Update README Content
 
+1. Preserve generated blocks (for example the README skill table): run their
+   declared generator instead of hand-editing the generated lines. If no
+   generator is declared, ask before changing the block.
+2. Then update user-facing sections:
+
 For each section that needs updating:
 
 1. **Project Overview** (Top section):
@@ -90,7 +95,8 @@ For each section that needs updating:
 
 ### Step 5: Validation & Verification
 
-Always verify the README's correctness after an update:
+Run the repository's `docs-audit`/lint gate after editing (if one is declared;
+otherwise report that it was not run), and verify the README's correctness:
 
 - ✅ All links are valid and pointing to correct files
 - ✅ All commands are correct, tested, and up-to-date
@@ -143,3 +149,7 @@ When the skill completes an update, it should provide a summary of changes:
 
 - [README Template](references/readme_template.md) - Standard layout for project documentation.
 - [Project Discovery Patterns](references/discovery_patterns.md) - How to find project info across different languages.
+
+## Related Phase 3 handoffs
+
+- Contributor onboarding tour/clean-clone verification → `contributor-onboarding`; task guides/help → `user-docs`; cross-client setup claims → `portability`.

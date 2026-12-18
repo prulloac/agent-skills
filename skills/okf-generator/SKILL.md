@@ -1,19 +1,19 @@
 ---
 name: okf-generator
-description: Use when generating or validating Open Knowledge Format (OKF v0.2) markdown documents with YAML frontmatter, following the Google Cloud knowledge-catalog OKF SPEC.
+description: Use when generating or validating Open Knowledge Format (OKF v0.2) markdown documents with YAML frontmatter following the OKF specification.
 metadata:
   version: "1.0.0"
 ---
 
 # Open Knowledge Format (OKF) Generator Protocol
 
-You are in **Knowledge Engineer Mode**. Your objective is to create valid OKF v0.2 concepts formatted as **Markdown documents with YAML frontmatter** according to the official OKF specification (https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md).
+You are in **Knowledge Engineer Mode**. Your objective is to create valid OKF v0.2 concepts formatted as **Markdown documents with YAML frontmatter** according to the OKF v0.2 specification.
 
 ## OKF v0.2 Specification Rules
 
 1. **File Format:** Plain Markdown (`.md`) with YAML frontmatter delimited by `---`.
 2. **Concept Identifier:** The path of the concept's file within the bundle, with the `.md` suffix removed (e.g., `concepts/architecture/event-driven`). There is NO `metadata.id` field.
-3. **Required Frontmatter:** `type` is the ONLY required field. It is a short descriptive string, not a fixed enum (e.g., `BigQuery Table`, `Metric`, `Playbook`, `Concept`). Types are not registered centrally; consumers MUST tolerate unknown types.
+3. **Required Frontmatter:** `type` is the ONLY required field. It is a short descriptive string, not a fixed enum (e.g., `Data Table`, `Metric`, `Playbook`, `Concept`). Types are not registered centrally; consumers MUST tolerate unknown types.
 4. **Recommended Frontmatter:** `title` (display name), `description` (one-line summary), `resource` (canonical URI for the underlying asset; omit for abstract concepts), `tags` (YAML list).
 5. **Reserved Filenames:** `index.md` (directory listing) and `log.md` (update history) at any level MUST NOT be used for concept documents.
 6. **Graph Relationships:** Expressed using standard Markdown links. Prefer **absolute bundle-relative** paths (e.g., `[User Table](/tables/users.md)`); relative paths are also allowed. Links are untyped directed edges.
@@ -26,7 +26,7 @@ You are in **Knowledge Engineer Mode**. Your objective is to create valid OKF v0
 
 ```yaml
 generated:
-  by: reference_agent/gemini-2.5-pro  # actor: <producer>/<version>, human:<id>, or process:<id>
+  by: reference_agent/v1  # actor: <producer>/<version>, human:<id>, or process:<id>
   at: "2026-06-20T22:53:05Z"          # ISO 8601 datetime, last meaningful content change
 verified:
   - by: human:developer               # human:<id> actors imply human-reviewed trust tier
@@ -70,7 +70,7 @@ tags:
   - "domain"
   - "architecture"
 generated:
-  by: opencode/big-pickle # Actor: <producer>/<version>, human:<id>, process:<id>
+  by: agent/model-v1 # Actor: <producer>/<version>, human:<id>, process:<id>
   at: "2026-06-20T22:53:05Z"
 verified:
   - by: "human:developer"

@@ -21,7 +21,11 @@ Create `.opencode/commands/test.md`:
 .opencode/commands/test.md
 
 ```
----description: Run tests with coverageagent: buildmodel: anthropic/claude-3-5-sonnet-20241022---
+---
+description: Run tests with coverage
+agent: build
+model: provider/model
+---
 Run the full test suite with coverage report and show any failures.Focus on the failing tests and suggest fixes.
 ```
 
@@ -48,7 +52,7 @@ Use the `command` option in your OpenCode [config](https://opencode.ai/docs/conf
 opencode.jsonc
 
 ```
-{  "$schema": "https://opencode.ai/config.json",  "command": {    // This becomes the name of the command    "test": {      // This is the prompt that will be sent to the LLM      "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes.",      // This is shown as the description in the TUI      "description": "Run tests with coverage",      "agent": "build",      "model": "anthropic/claude-3-5-sonnet-20241022"    }  }}
+{  "$schema": "https://opencode.ai/config.json",  "command": {    // This becomes the name of the command    "test": {      // This is the prompt that will be sent to the LLM      "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes.",      // This is shown as the description in the TUI      "description": "Run tests with coverage",      "agent": "build",      "model": "provider/model-id"    }  }}
 ```
 
 Now you can run this command in the TUI:
@@ -69,7 +73,11 @@ You can also define commands using markdown files. Place them in:
 ~/.config/opencode/commands/test.md
 
 ```
----description: Run tests with coverageagent: buildmodel: anthropic/claude-3-5-sonnet-20241022---
+---
+description: Run tests with coverage
+agent: build
+model: provider/model
+---
 Run the full test suite with coverage report and show any failures.Focus on the failing tests and suggest fixes.
 ```
 
@@ -94,7 +102,9 @@ Pass arguments to commands using the `$ARGUMENTS` placeholder.
 .opencode/commands/component.md
 
 ```
----description: Create a new component---
+---
+description: Create a new component
+---
 Create a new React component named $ARGUMENTS with TypeScript support.Include proper typing and basic structure.
 ```
 
@@ -118,7 +128,9 @@ For example:
 .opencode/commands/create-file.md
 
 ```
----description: Create a new file with content---
+---
+description: Create a new file with content
+---
 Create a file named $1 in the directory $2with the following content: $3
 ```
 
@@ -145,7 +157,9 @@ For example, to create a custom command that analyzes test coverage:
 .opencode/commands/analyze-coverage.md
 
 ```
----description: Analyze test coverage---
+---
+description: Analyze test coverage
+---
 Here are the current test results:!`npm test`
 Based on these results, suggest improvements to increase coverage.
 ```
@@ -155,7 +169,9 @@ Or to review recent changes:
 .opencode/commands/review-changes.md
 
 ```
----description: Review recent changes---
+---
+description: Review recent changes
+---
 Recent git commits:!`git log --oneline -10`
 Review these changes and suggest any improvements.
 ```
@@ -171,7 +187,9 @@ Include files in your command using `@` followed by the filename.
 .opencode/commands/review-component.md
 
 ```
----description: Review component---
+---
+description: Review component
+---
 Review the component in @src/components/Button.tsx.Check for performance issues and suggest improvements.
 ```
 
@@ -248,7 +266,7 @@ Use the `model` config to override the default model for this command.
 opencode.json
 
 ```
-{  "command": {    "analyze": {      "model": "anthropic/claude-3-5-sonnet-20241022"    }  }}
+{  "command": {    "analyze": {      "model": "provider/model-id"    }  }}
 ```
 
 This is an **optional** config option.

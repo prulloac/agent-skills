@@ -46,6 +46,12 @@ Agent Skills requires `metadata` to be a flat string-to-string map. Do not use
 nested objects or YAML lists inside `metadata`; encode lists as comma-separated
 strings.
 
+`metadata.requires` in `SKILL.md` is the authoritative declaration of host-repo
+files, directories, or commands the skill needs; it is not a list of skill IDs.
+Cross-skill handoffs are named explicitly in the skill body.
+`skills-manifest.json` mirrors the same `requires` array for provenance and
+validation, and `scripts/validate-skills.mjs` fails when the two disagree.
+
 Rules enforced by `node scripts/validate-plugin.mjs`:
 
 - Agent Plugins 1.0.0 manifest and `mcp.json` shape; do not add custom top-level
@@ -57,10 +63,35 @@ Rules enforced by `node scripts/validate-plugin.mjs`:
 - Local links to `references/`, `assets/`, `scripts/`, `templates/` and `examples/`
   resolve.
 - No package path escapes the plugin root.
-- No secrets or credentials in skills, examples, MCP headers or env values.
 
-Use `node scripts/validate-plugin.mjs` and `node scripts/validate-skills.mjs` before
-opening a PR. `npm run readme:render` regenerates the README skills table.
+Rules enforced by `node scripts/validate-skills.mjs`:
+
+- `skills-manifest.json` mirrors `metadata.requires`; the validator fails on
+  drift between frontmatter and manifest.
+- Every active skill has a manifest entry and the generated README table matches
+  the current skills.
+- Skill descriptions stay under 500 characters and their README summary rows use
+  only the trigger-first clause before the em dash (`node scripts/lint-skill-triggers.mjs`).
+
+Rules enforced by `node scripts/lint-skill-triggers.mjs`:
+
+- Descriptions start with a `Use when` trigger.
+- Descriptions do not exceed 500 characters.
+- Trigger summaries stay below 0.40 token overlap; higher overlap needs an explicit
+  boundary clause or ownership decision.
+
+Review and tooling expectations that are not fully automated: skills, examples,
+MCP headers, and env values must not contain secrets (the plugin validator only
+warns on credential-like MCP header values); cross-skill handoffs must name the
+owner skill; and skills must remain portable without product-specific assumptions.
+
+Use `node scripts/validate-plugin.mjs`, `node scripts/validate-skills.mjs` and
+`node scripts/lint-skill-triggers.mjs` before opening a PR. `npm run check` runs
+all three plus the README table check and `npm run validation:tools` (the
+deterministic self-tests for skill-local fixtures/checkers such as the eval task
+runner, trust/permission fixtures, portability matrix, lifecycle record, report
+shapes, reliability record, and feature-flag cleanup). `npm run readme:render`
+regenerates the README skills table.
 
 ## Retiring a skill
 

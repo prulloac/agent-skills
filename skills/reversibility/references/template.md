@@ -1,8 +1,10 @@
 # NNN: <Action>
 
-- **Status:** `reversible` | `checkpointed` | `rehearsed` | `no-return`
+- **Gate status:** `open` | `blocked` | `approved`
+- **Verdict:** `pending` | `reversible` | `checkpointed` | `rehearsed` | `no-return`
 - **Date:** YYYY-MM-DD
 - **Class:** `file` | `history` | `state` | `access` | `external`
+- **Approver:** <named approver for `external`, otherwise —>
 - **Related:** <spec, ADR, backlog ID>
 
 ## Action
@@ -29,4 +31,5 @@ when it expires or is deleted.>
 
 ## Sign-off
 
-<The user's explicit acceptance for `no-return`; otherwise `—`.>
+<The user's explicit acceptance for `no-return`; otherwise `—`. For `external`,
+name the approver and approval date here as well as in the header.>

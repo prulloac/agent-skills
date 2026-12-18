@@ -17,17 +17,293 @@
     }
   },
   "skills": {
+    "accessibility-audit": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "adr": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "docs/decisions/README.md"
+      ]
+    },
+    "agent-evals": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "agent-observability": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "ai-safety": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "api-contract": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "api-lifecycle": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "approval-policy": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "architecture": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/architecture"
+      ]
+    },
+    "backlog": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.1.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/BACKLOG.md"
+      ]
+    },
+    "bug": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "docs/bugs"
+      ]
+    },
+    "ci-cd-pipeline": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "compatibility": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "container-workload": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "context-memory": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "contract-test": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "contributor-onboarding": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "cost-limits": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "cost-review": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
     "custom-agent-creator": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
     },
+    "data-contract": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "data-operations": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "dataset-governance": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "debug": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "supersedes": [
+        "systematic-debugging"
+      ]
+    },
+    "decision-facilitation": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "deps": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
     "devcontainer-config": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
+    },
+    "docs-audit": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "README.md",
+        "CHANGELOG.md"
+      ]
+    },
+    "dod": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/verification"
+      ]
+    },
+    "env-audit": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        ".env.example",
+        ".gitignore"
+      ]
+    },
+    "event-contract": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "experiment-eval": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
     },
     "feature-summary": {
       "status": "active",
@@ -65,6 +341,71 @@
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
     },
+    "hygiene": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "i18n": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "iac-change": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "implement": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ],
+      "supersedes": [
+        "tdd-coder"
+      ]
+    },
+    "incident": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/incidents",
+        "docs/runbooks"
+      ]
+    },
+    "interview": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0"
+    },
+    "iteration-planning": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
     "markdown-crossref-validator": {
       "status": "active",
       "source": "agent-skills",
@@ -77,25 +418,174 @@
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
     },
+    "mcp-trust-review": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "metrics-experiments": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "migration": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/migrations",
+        "docs/specs"
+      ]
+    },
+    "model-ops": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "mutation": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "observability": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/observability"
+      ]
+    },
+    "okf-generator": {
+      "status": "active",
+      "source": "knowledge",
+      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
+      "version": "1.0.0"
+    },
+    "parallel": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.1.0",
+      "supersedes": [
+        "git-worktrees-usage",
+        "git-stack-reviewer"
+      ],
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "performance": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "portability": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "privacy": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "product-discovery": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/BACKLOG.md",
+        "docs/discovery"
+      ]
+    },
+    "project-bootstrap": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0"
+    },
+    "public-sdk": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "quality": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
     "readme-updater": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
       "version": "1.0.0"
     },
+    "release": {
+      "status": "active",
+      "source": "delivery",
+      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "docs/BACKLOG.md"
+      ],
+      "supersedes": [
+        "semver-changelog"
+      ]
+    },
+    "reliability": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
     "reusable-commands": {
-      "status": "active",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "version": "1.0.0"
-    },
-    "skill-validator": {
-      "status": "active",
-      "source": "agent-skills",
-      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "version": "1.0.0"
-    },
-    "system-prompt-validator": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
@@ -110,156 +600,36 @@
         "docs/rollbacks"
       ]
     },
-    "adr": {
+    "review": {
       "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
       "version": "1.0.0",
       "requires": [
-        "docs/decisions/README.md",
-        "scripts/audit-docs.mjs"
+        "AGENTS.md",
+        "docs/specs",
+        "docs/reviews"
       ]
     },
-    "backlog": {
+    "rfc": {
       "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.1.0",
-      "requires": [
-        "docs/BACKLOG.md",
-        "scripts/verify-backlog.mjs"
-      ]
-    },
-    "bug": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
       "version": "1.0.0",
       "requires": [
-        "docs/bugs",
-        "scripts/bug-diagnostics.mjs",
-        "scripts/verify-bug-report.mjs"
+        "AGENTS.md"
       ]
     },
-    "debug": {
+    "rollout": {
       "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
       "version": "1.0.0",
       "requires": [
-        "package.json"
-      ],
-      "supersedes": [
-        "systematic-debugging"
-      ]
-    },
-    "deps": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "scripts/audit-deps.mjs"
-      ]
-    },
-    "docs-audit": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "README.md",
-        "scripts/audit-docs.mjs"
-      ]
-    },
-    "dod": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "docs/verification",
-        "scripts/run-dod.mjs"
-      ]
-    },
-    "env-audit": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        ".env.example",
-        "scripts/audit-env.mjs"
-      ]
-    },
-    "hygiene": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "scripts/audit-hygiene.mjs"
-      ]
-    },
-    "implement": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "package.json",
-        "scripts/run-dod.mjs"
-      ],
-      "supersedes": [
-        "tdd-coder"
-      ]
-    },
-    "interview": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0"
-    },
-    "mutation": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "scripts/mutate-check.mjs"
-      ]
-    },
-    "parallel": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.1.0",
-      "supersedes": [
-        "git-worktrees-usage",
-        "git-stack-reviewer"
-      ]
-    },
-    "quality": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
-        "scripts/audit-quality.mjs",
-        "scripts/quality-baseline.json"
-      ]
-    },
-    "release": {
-      "status": "active",
-      "source": "delivery",
-      "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
-      "requires": [
+        "AGENTS.md",
         "CHANGELOG.md",
-        "scripts/verify-release.mjs"
-      ],
-      "supersedes": [
-        "semver-changelog"
+        "docs/verification",
+        "docs/rollouts"
       ]
     },
     "security": {
@@ -268,8 +638,23 @@
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
       "version": "1.0.0",
       "requires": [
-        "scripts/audit-security.mjs"
+        "AGENTS.md"
       ]
+    },
+    "skill-authoring": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "skill-validator": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "version": "1.0.0"
     },
     "spec": {
       "status": "active",
@@ -277,13 +662,48 @@
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
       "version": "1.1.0",
       "requires": [
+        "AGENTS.md",
         "docs/specs",
-        "scripts/audit-docs.mjs"
+        "docs/decisions/README.md",
+        "docs/BACKLOG.md"
       ],
       "supersedes": [
         "feature-breakdown",
         "feature-planning",
         "spec-writer"
+      ]
+    },
+    "stakeholder-comms": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "supply-chain": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "system-prompt-validator": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
+      "version": "1.0.0"
+    },
+    "tech-debt-portfolio": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
       ]
     },
     "test": {
@@ -292,29 +712,78 @@
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
       "version": "1.0.0",
       "requires": [
-        "scripts/run-dod.mjs"
+        "docs/verification"
       ],
       "supersedes": [
         "bdd-tester"
+      ]
+    },
+    "threat-model": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "tool-policy": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
       ]
     },
     "ui-mockup": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/design"
+      ]
     },
     "ui-reverse-mockup": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "8aa29d219e001a5926738e0b3a845990fd2ef4bf",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/design"
+      ]
     },
     "ui-verify": {
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "user-docs": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md"
+      ]
+    },
+    "user-research": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/BACKLOG.md",
+        "docs/research"
+      ]
     },
     "vcs": {
       "status": "active",
@@ -324,13 +793,10 @@
       "supersedes": [
         "git-commit-workflow",
         "git-stack-reviewer"
+      ],
+      "requires": [
+        "AGENTS.md"
       ]
-    },
-    "okf-generator": {
-      "status": "active",
-      "source": "knowledge",
-      "sourceCommit": "2a95ea991c778b96e1208f0b0f5173e811041af7",
-      "version": "1.0.0"
     }
   }
 }

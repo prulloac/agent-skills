@@ -29,8 +29,8 @@ cd skills/skill-validator/scripts
 # Basic validation (structure + security)
 python validator.py /path/to/skill
 
-# Include eval testing (requires evals/evals.json)
-python validator.py /path/to/skill --no-skip-evals
+# Skip eval testing for a strictly read-only structure/security pass
+python validator.py /path/to/skill --skip-evals
 
 # Verbose output with detailed results
 python validator.py /path/to/skill --verbose
@@ -64,8 +64,8 @@ python run_skill_evals.py /path/to/skill --output eval_results.json --trigger-th
 - YAML frontmatter is valid with required fields:
   - `name`: Short identifier (alphanumeric-dash)
   - `description`: Clear usage guidance
-- Required directories exist
-- No circular references between skills
+- Frontmatter fields and name/description rules are present
+- The skill is self-contained; cross-skill handoffs are checked by the manual review checklist
 
 **Example Output**:
 

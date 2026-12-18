@@ -1,11 +1,19 @@
 ---
 name: github-issue-form-templates
-description: Create and manage GitHub issue form templates using YAML syntax. Use when you need to design custom issue forms for GitHub repositories with specific field types, validations, default labels, and assignees. Helps with creating bug reports, feature requests, documentation issues, and custom workflows. Includes YAML syntax guidance, field type reference, validation patterns, best practices, and ready-to-use templates.
+description: Use when creating or managing GitHub issue form templates in YAML under .github/ISSUE_TEMPLATE — designs fields, validations, default labels, and assignees; owns the issue-form schema and links to label setup and issue creation.
 metadata:
   version: "1.0.0"
 ---
 
 # GitHub Issue Form Templates
+
+## Related skills
+
+- Shared transport/auth/approval/untrusted-input rules: [shared-access.md](../github-pull-request/references/shared-access.md).
+- Label setup: hand missing/default labels to `github-create-label`.
+- Issue creation: `github-create-issue` matches form metadata but cannot render a
+  YAML form body through the API/CLI.
+- File changes: hand commits/pushes to `vcs` with explicit approval.
 
 ## Overview
 
@@ -185,7 +193,7 @@ After creating your issue form template, verify it functions correctly in GitHub
 
 ### Steps to Test
 
-1. **Commit and push** your `.yml` file to `.github/ISSUE_TEMPLATE/` in your repository
+1. **Commit and push** through the `vcs` skill (with explicit approval) so your `.yml` file lands in `.github/ISSUE_TEMPLATE/`; do not push directly from this skill
 2. **Navigate to Issues** tab in your GitHub repository
 3. **Click "New Issue"** button
 4. **Verify template appears** in the template chooser menu

@@ -3,6 +3,7 @@ name: hygiene
 description: Use when auditing the working tree for stray files, backups, logs, session exports, large artifacts and ignored build output; run before a handoff or release, or when the repo feels cluttered.
 metadata:
   version: "1.0.0"
+  requires: "AGENTS.md"
 ---
 
 # Hygiene
@@ -28,26 +29,45 @@ repository root.
 - `.gitignore` coverage for local env files, dependency directories, build
   output, and logs
 - Stray directories: `tmp/`, `out/`, `coverage/`, `.cache/`, `logs/`
+- Notebooks: committed cell outputs, secrets/PII in outputs, non-reproducible
+  execution order/unpinned kernels, and durable logic left only in a notebook
+  instead of a tested module (route code promotion to `implement`/`test`)
 - Whether the checkout is a git repository at all
 
 The root allowlist is the set of tracked root files the repo already declares
 (manifest and lockfile, configuration, docs, `AGENTS.md`), plus hidden
 directories.
 
+## Report and gate
+
+Report one row per finding: **path, finding, gate (`FAIL`/`warn`/`info`),
+evidence (path/size or `file:line`), owner/next skill, proposed action, skipped
+risk**. Gate meanings use the shared audit vocabulary:
+
+- **FAIL** — a stray secret-bearing/local file (including `.env` tracked or not
+  ignored), unexpected executable or temporary artifact, `.gitignore` gap for
+  env/dependency/build/log output, or an unclassified file that may be lost.
+  Fix or confirm before handoff or release.
+- **warn** — recoverable clutter: build output present but ignored, unexpected
+  root file, large non-source file, or duplicate JSON key needing a decision.
+- **info** — cosmetic or already-ignored residue with no action.
+
 ## Workflow
 
-1. Run the audit and group findings by severity.
+1. Run the audit and group findings by the gate above.
 2. For every `FAIL`, list the exact path and size, then ask before deleting.
    Move evidence worth keeping to a temp directory outside the tree instead of
-   leaving it in the repository.
+   leaving it in the repository. If the path is not recoverable from git or a
+   named copy, classify the delete with `reversibility` before acting.
 3. For `warn` findings, decide with the user:
    - build output present but ignored is normal; leave it
    - unexpected root files are either promoted into `docs/` or removed
    - large files move out of the repo
-4. Hand dependency depth to the `deps` skill; this audit only flags tree
-   artifacts.
+4. Hand dependency depth to the `deps` skill, env/secret exposure findings to
+   `env-audit`/`security`, and docs/README residue to `docs-audit`/`readme-updater`;
+   this audit only flags tree artifacts.
 5. Check duplicate keys in JSON configs, which most parsers hide. A duplicate
-   `"script"` key is a real defect.
+   `"script"` key is a real defect; route the fix to the config owner.
 6. Re-run the audit after cleanup and report what changed.
 
 ## Guardrails

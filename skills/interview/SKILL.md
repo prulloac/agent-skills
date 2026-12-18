@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Ask the user for decisions and missing facts as a structured interview instead of guessing; use whenever a task is blocked on a preference, scope call, approval, or value only the user can supply, or when a backlog, spec, ADR, design or implementation choice has more than one defensible answer.
+description: Use whenever a task is blocked on a preference, scope call, approval, or value only the user can supply, or when a backlog, spec, ADR, design, or implementation choice has more than one defensible answer — asks for decisions and missing facts as a structured interview instead of guessing.
 metadata:
   version: "1.0.0"
 ---
@@ -106,10 +106,16 @@ options:  "Both backends pass test:tools (Recommended)" — mirrors MS-008
 
 ## Where decisions land
 
+- Problem validation, target user, success/kill criteria → `product-discovery`;
+  user evidence plan/limits → `user-research`.
 - Scope, priority, size, dependency, milestone, status → `backlog` skill.
+- System boundary/topology or current-state facts → `architecture`; durable
+  choice → `adr` skill; phased state/system change → `migration`.
 - Contract, ports, env vars, acceptance criteria → `spec` skill.
-- Durable architecture or technology choice → `adr` skill.
 - A defect's expected behaviour → `bug` skill.
+- Runtime health/SLO or alert policy → `observability`; incident severity,
+  mitigation, comms or postmortem → `incident`; deployment/withdrawal approval →
+  `rollout`; review verdict/waiver → `review`.
 - A command, default or value the user alone can supply → the change itself,
   with the assumption named in the response or commit message.
 
@@ -139,3 +145,7 @@ Task: capture a new backlog item for a sandboxed browser tool.
 3. Free text — "What is the one-line exit criterion?"
 
 Three questions, each changing the next action, each with a recommendation.
+
+## Related Phase 3 handoffs
+
+- Multi-stakeholder facilitation/decision log → `decision-facilitation`; approval matrix/expiry/separation of duties → `approval-policy`; roadmapping/iteration views → `backlog`/`iteration-planning`.

@@ -7,4 +7,4 @@ reverse or constrains another surface.
 | --- | --- | --- |
 | [0001](0001-greeting-contract.md) | Resolve the greeting prefix at call time | Accepted |
 
-Status values: `Proposed`, `Accepted`, `Superseded by ADR NNNN`.
+Status values: `Proposed`, `Accepted`, `Superseded by ADR NNNN`, `Deprecated`.

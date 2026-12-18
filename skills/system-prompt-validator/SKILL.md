@@ -1,6 +1,6 @@
 ---
 name: system-prompt-validator
-description: Validate agent system prompts (such as agents.md) for being objective-driven, clear, readable, free of duplicated intentions, without missing or broken links, and ensuring required sections like general agentic guidelines, code review, and code generation are present. Use when validating or reviewing agent prompt files.
+description: Use when validating or reviewing agent system prompt files such as AGENTS.md — checks objective-driven, clear, readable instructions without duplicated intentions or broken links, and checks the expected sections (general agentic guidelines, code review, code generation) against the selected host profile.
 metadata:
   version: "1.0.0"
 ---
@@ -8,6 +8,8 @@ metadata:
 # System Prompt Validator
 
 ## Overview
+
+Shared review dimensions for skills and prompts live in [shared-review-rubric.md](../skill-validator/references/shared-review-rubric.md); artifact-specific checks remain below.
 
 This skill provides guidelines and checklists for manually validating agent system prompts to ensure they meet quality standards for clarity, completeness, and correctness.
 
@@ -19,7 +21,7 @@ Agent prompts must be:
 - **Clear and Readable**: Use straightforward language and proper structure
 - **No Duplicated Intentions**: Avoid redundant statements of the same requirements
 - **Valid Links**: All referenced files exist and links are not broken
-- **Required Sections**: Must include content covering general agentic guidelines, code review, and code generation (sections may be named or integrated differently)
+- **Required Sections**: Check against the host prompt profile; the default profile expects content covering general agentic guidelines, code review, and code generation (sections may be named or integrated differently). Confirm the profile with the repository's `AGENTS.md` or prompt-ownership docs before failing a prompt for a missing section.
 - **General Agentic Guidelines**: Must at least cover handling uncertainty, avoiding training biases by prioritizing skills/tools over improvisation, using in-memory todo lists for tasks requiring more than 2 steps, and respecting agent-to-human output formats when present and explicit (ensuring they are not omitted by agents or subagents)
 
 ## Usage
@@ -46,5 +48,5 @@ To validate an agent prompt file:
 ### references/
 - `validation_guide.md`: Detailed guide on validation criteria and examples - see [validation_guide.md](references/validation_guide.md)
 - `examples/good_prompt.md`: Example of a well-structured agent prompt - see [good_prompt.md](examples/good_prompt.md)
-- `examples/good_prompt2.md`: Additional example from Andrej Karpathy's CLAUDE.md - see [good_prompt2.md](examples/good_prompt2.md)
+- `examples/good_prompt2.md`: Additional agent prompt example - see [good_prompt2.md](examples/good_prompt2.md)
 - `examples/bad_prompt.md`: Example of a prompt with issues - see [bad_prompt.md](examples/bad_prompt.md)

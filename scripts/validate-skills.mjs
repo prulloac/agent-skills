@@ -32,6 +32,16 @@ for (const id of ids) {
       fail("skills/" + id + ": manifest " + key + " (" + entry[key] + ") differs from frontmatter (" + meta[key] + ")");
     }
   }
+  const frontmatterRequires = String(meta.requires || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const manifestRequires = Array.isArray(entry.requires) ? entry.requires.map((value) => String(value).trim()).filter(Boolean) : [];
+  if (entry.requires !== undefined && !Array.isArray(entry.requires)) {
+    fail("skills/" + id + ": manifest requires must be an array");
+  } else if (JSON.stringify(frontmatterRequires) !== JSON.stringify(manifestRequires)) {
+    fail("skills/" + id + ": manifest requires (" + manifestRequires.join(", ") + ") differs from frontmatter metadata.requires (" + frontmatterRequires.join(", ") + ")");
+  }
 }
 for (const [id, entry] of activeEntries) {
   if (!fs.existsSync(path.join(root, "skills", id, "SKILL.md"))) fail("manifest active entry has no skill directory: " + id);

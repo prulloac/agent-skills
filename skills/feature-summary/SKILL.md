@@ -1,6 +1,6 @@
 ---
 name: feature-summary
-description: Create comprehensive user-facing feature documentation that describes current and future capabilities, business value, technical implementation and roadmap. Use when preparing feature summaries or a feature catalogue; it complements the `spec` (plan of record) and `dod` (verification evidence) skills and does not replace the contract. Writes `docs/features/<feature-name>/summary.md`.
+description: Use when preparing a user-facing summary or catalogue for a completed feature — writes docs/features/<feature-name>/summary.md describing capabilities, value, implementation, limitations and non-commitment future proposals; consumes spec, dod and backlog and does not replace the contract.
 metadata:
   version: "1.0.0"
 ---
@@ -9,17 +9,16 @@ metadata:
 
 **Answers the question: How do we DOCUMENT and COMMUNICATE a feature to stakeholders, users, and developers?**
 
-This skill focuses on **feature documentation and communication**, transforming detailed breakdowns into accessible, comprehensive summaries that serve multiple audiences.
+This skill focuses on **feature documentation and communication**, turning completed contracts and verification evidence into accessible summaries for multiple audiences.
 
 ## When to Use
 
-Use this skill when you have a **completed feature** (or a detailed feature breakdown) and need to:
+Use this skill when you have a **completed feature** and need to:
 - Create comprehensive user-facing documentation
 - Build a feature catalog or knowledge base
 - Document business features for stakeholder communication
 - Explain technical implementation to developers
-- Create feature roadmaps and status tracking
-- Document current and future capabilities
+- Document current capabilities, limitations and non-commitment future proposals
 - Classify features by type (core, customization, performance, accessibility, UX)
 
 **Key indicator**: You're asking "How do we document and communicate this feature?" or "What should users know about this capability?"
@@ -36,24 +35,18 @@ Use this skill when you have a **completed feature** (or a detailed feature brea
 
 Recommended (but not strictly required):
 
-1. **Feature breakdown** (`docs/features/[feature-name]/breakdown.md`)
-   - Provides detailed task list and component architecture
-   - Helps identify all feature aspects to document
-   
-2. **Feature implementation** (completed or well-understood)
-   - Access to working code or specifications
-   - Understanding of current status
-
-3. **Audience understanding**
-   - Who will read this documentation?
-   - What do they need to know?
+1. **Verified feature** — the accepted `spec`, `dod` evidence and completed implementation.
+2. **Queue status** — the `backlog` row/status and `release` version when the feature shipped.
+3. **Audience understanding** — who will read this documentation and what they need.
 
 ## Inputs
 
-- **Feature specification or implemented feature** (required)
-- **Feature breakdown document** (recommended): `docs/features/[feature-name]/breakdown.md`
-- **Source code access** (optional but helpful): For accurate implementation details
-- **Usage examples** (optional): For user documentation
+- **Feature spec and verification evidence** (required for a completed feature)
+- **Backlog/release status** (when cited): the backlog owns status; `release` owns version/changelog
+- **Reviewed design index/mockup** (for UI capabilities, when present)
+- **Source code access** (optional but helpful): for accurate implementation details
+- **Usage examples** (optional): for user documentation
+- **Future proposals** (optional): label as non-commitments and route them to `backlog`; do not invent roadmap dates
 
 ## Directory Structure
 
@@ -66,7 +59,7 @@ docs/features/[feature-name]/
 └── reference.md              (optional — created by this skill)
 
 Spec-driven repos keep the contract in `docs/specs/NN-*.md` and evidence in
-`docs/verification/NN-*.md`; do not duplicate those artifacts here.
+`docs/verification/` records; do not duplicate those artifacts here.
 ```
 
 ## Outputs
@@ -92,7 +85,7 @@ When this skill completes, it creates:
    
 4. **Supporting Structure**:
    - the host repo's plan of record (`docs/specs/NN-*.md` in spec-driven repos) — owned by `spec`
-   - `docs/verification/NN-*.md` in spec-driven repos — DoD evidence owned by `dod`
+   - the `docs/verification/` record for the feature — `dod` evidence
 
 ## Workflow Overview
 
@@ -126,7 +119,7 @@ Comprehensive Feature Documentation
 
 ### Phase 1: Analyze Feature Scope
 
-**Input**: Feature specification, breakdown, or implementation
+**Input**: Accepted spec, `dod` verification evidence, completed implementation, and reviewed design-index row for UI capabilities
 
 1. **Identify feature aspects**:
    - What does it do? (Core functionality)
@@ -141,11 +134,11 @@ Comprehensive Feature Documentation
    - Where is the code located? (Source file references)
    - What patterns or technologies are used?
 
-3. **Understand current state**:
-   - Version number and release status
-   - When was it introduced?
-   - What improvements or fixes have been made?
-   - Is it production-ready?
+3. **Understand current state from owners**:
+   - Version/release status from `release`/`backlog` when cited (do not invent dates or versions)
+   - When it was introduced (from changelog/backlog when available)
+   - What improvements or fixes are recorded in verification/release history
+   - Whether the verification evidence supports a production-ready claim
 
 ### Phase 2: Classify Feature Type
 
@@ -172,7 +165,7 @@ Feature summaries include these key sections (in order):
 5. **Configuration** (if applicable) - Options and examples
 6. **Technical Implementation** - Code references and architecture
 7. **User Interactions** - Workflows and commands
-8. **Status and Roadmap** - Current status, limitations, future enhancements
+8. **Status and Future Proposals** - Status sourced from owners, known limitations, and future enhancements labeled as non-commitment proposals routed to `backlog` (no invented roadmap dates)
 9. **Related Features** - Cross-references to related features
 
 **For the complete template and detailed guidelines**, see
@@ -219,8 +212,8 @@ Every feature should be classified with a primary type and optional secondary ty
 **For Stakeholders**:
 - Lead with business value
 - Emphasize impact and ROI
-- Focus on status and roadmap
-- Quantify benefits where possible
+- Focus on verified status, limitations and next steps linked to `backlog`
+- Quantify benefits where evidence supports it; do not invent roadmap commitments
 
 ### Feature Classification
 
@@ -240,10 +233,10 @@ When assigning feature types:
 
 ### Keeping Documentation Current
 
-- Update status section when feature versions change
+- Source status/version from `backlog`/`release` when they change; do not maintain a second status ledger
 - Add to limitations if new constraints are discovered
-- Move items from "Future Enhancements" when implemented
-- Update configuration examples if options change
+- Route new future-enhancement ideas to `backlog` through its Capture flow; label existing ideas as non-commitments
+- Update configuration examples if options change; hand README changes to `readme-updater`
 
 ## Common Pitfalls to Avoid
 
@@ -267,9 +260,11 @@ The feature-summary skill works as part of a larger feature documentation ecosys
 ### Recommended Skill Sequence
 
 1. **spec** — agree the contract and Definition of Done
-2. **feature-summary** — document the capability for users and stakeholders
-3. **implement** — build against the spec with a red check first
+2. **implement** / **test** — build against the spec with a red check first
+3. **review** / **quality** — correctness/contract and minimality gates
 4. **dod** — turn the green run into a verification record
+5. **feature-summary** — document the completed capability for users and stakeholders
+6. **readme-updater** → **docs-audit** — sync user-facing README and audit docs drift
 
 ### Key Concepts
 
@@ -293,9 +288,9 @@ Before finalizing feature documentation:
 - [ ] Examples show real-world usage
 - [ ] Technical details are accurate with code references
 - [ ] Configuration options are clearly documented
-- [ ] Status and version info are current
+- [ ] Status/version claims match `backlog`/`release` or cite the owner when absent
 - [ ] Known limitations are honestly documented
-- [ ] Future enhancements are realistic and categorized
+- [ ] Future enhancements are labeled non-commitment proposals and routed to `backlog`
 - [ ] Cross-references to related features are accurate
 - [ ] Documentation is accessible to intended audiences
 - [ ] Language is clear and concise
@@ -313,3 +308,7 @@ not from a different product's summary.
 - `dod` - Verification evidence
 - `backlog` - Queue, priorities and status
 - `readme-updater` - Keep project README in sync with features
+
+## Related Phase 3 handoffs
+
+- Task-oriented user guides/help/FAQ/migration notes → `user-docs`; stakeholder updates/launch notes → `stakeholder-comms` (this skill owns feature summary).

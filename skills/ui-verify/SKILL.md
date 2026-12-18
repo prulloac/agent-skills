@@ -1,8 +1,9 @@
 ---
 name: ui-verify
-description: Derive and run UI verification for a mockup or implemented screen — states, breakpoints, accessibility, motion and visual regressions — across web, iOS, Android and Windows, extending the repository's verification harness; use when a UI change needs evidence, a visual or accessibility check fails, or a Definition of Done line names a screen.
+description: Use when a UI change needs evidence, a visual or accessibility check fails, or a Definition of Done line names a screen — derives and runs the UI check matrix for an implemented screen against its reviewed mockup and DoD across web, iOS, Android and Windows, through test's harness.
 metadata:
   version: "1.0.0"
+  requires: "AGENTS.md"
 ---
 
 # UI verification
@@ -12,7 +13,10 @@ check matrix** and the platform checks that feed it. It does not create a second
 runner and it does not write verification records — it hands evidence to `dod`.
 
 Run commands from the repository root. Read `AGENTS.md` for the UI gate, the
-supported devices and any existing visual or accessibility tooling.
+supported devices and any existing visual or accessibility tooling. Target
+locales/RTL, assistive-tech/conformance targets, and supported browser/OS/device
+rows come from `i18n`, `accessibility-audit`, and `compatibility`; this skill
+does not define a competing matrix.
 
 ## From screens to checks
 
@@ -48,7 +52,10 @@ Rules:
    [references/android.md](references/android.md),
    [references/windows.md](references/windows.md).
 3. Build the check matrix — screen × state × check kind — using
-   [references/check-matrix.md](references/check-matrix.md).
+   [references/check-matrix.md](references/check-matrix.md). Record the mockup
+   path, status/reviewer and design-index revision in the matrix header; if no
+   reviewed mockup exists, record the as-is baseline/code reference and mark the
+   gap for `review`/`spec`.
 4. Add missing checks to the repository's harness following `test`: same suite
    registry, same helpers, gated flags for device, visual and interaction work.
 5. Run the new checks on the unmodified tree first, then after the change.
@@ -65,6 +72,15 @@ Run the cross-platform checklist in
 [references/accessibility.md](references/accessibility.md) for every screen.
 Automate what can be asserted from the tree; leave the real screen-reader pass,
 contrast on real displays and motion feel as manual observations.
+
+## Usability / UAT handoff
+
+Technical screen/state/accessibility checks are this skill's scope. Task-based
+usability/UAT sessions (task success, time/error/help-seeking, assistive-tech
+user testing) are planned and synthesized by `user-research`; record manual UAT
+observations in the `dod` verification record and route task defects to
+`bug`/`backlog`, spec mismatches to `spec`, and design questions to
+`ui-mockup`/`ui-verify`.
 
 ## Manual observations
 
@@ -97,6 +113,7 @@ Never record a manual check as `pass` when nobody ran it. Use `blocked` or
 ## Additional references
 
 - [references/check-matrix.md](references/check-matrix.md) — matrix, coverage rules and report shape.
+- [references/example.md](references/example.md) — filled matrix, manual observation and report example; validate with `node <skill-dir>/scripts/check_ui_matrix.cjs --file <matrix.md>`.
 - [references/accessibility.md](references/accessibility.md) — cross-platform accessibility checklist.
 - [references/web.md](references/web.md) — browser checks, breakpoints and reduced motion.
 - [references/ios.md](references/ios.md) — XCTest, snapshots, Dynamic Type and VoiceOver.

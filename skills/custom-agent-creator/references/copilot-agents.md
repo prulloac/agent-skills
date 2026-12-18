@@ -51,7 +51,7 @@ handoffs:
     agent: implementation
     prompt: Now implement the plan outlined above.
     send: false
-    model: GPT-5.2 (copilot)
+    model: <model-name> (copilot)
 ---
 ```
 
@@ -87,7 +87,7 @@ The header is formatted as YAML frontmatter with the following fields:
 | `handoffs.agent` | The target agent identifier to switch to. |
 | `handoffs.prompt` | The prompt text to send to the target agent. |
 | `handoffs.send` | Optional boolean flag to auto-submit the prompt (default is `false`) |
-| `handoffs.model` | Optional language model to use when the handoff executes. Use the qualified model name in the format `Model Name (vendor)`, for example `GPT-5 (copilot)` or `Claude Sonnet 4.5 (copilot)`. |
+| `handoffs.model` | Optional language model to use when the handoff executes. Use the qualified model name in the format `Model Name (vendor)`, for example `<model-name> (<vendor>)`. |
 
 Note
 
@@ -114,7 +114,7 @@ The following code snippet shows an example of a "Plan" custom agent file that g
 description: Generate an implementation plan for new features or refactoring existing code.
 name: Planner
 tools: ['fetch', 'githubRepo', 'search', 'usages']
-model: ['Claude Opus 4.5', 'GPT-5.2']  # Tries models in order
+model: ['<model-a>', '<model-b>']  # Tries models in order
 handoffs:
   - label: Implement Plan
     agent: agent

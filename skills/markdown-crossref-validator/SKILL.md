@@ -1,6 +1,6 @@
 ---
 name: markdown-crossref-validator
-description: Use this skill when validating markdown links, anchors and file references so they point to existing sections, headings or files. It is a link checker, not a repository docs-consistency owner; run the host repo's docs audit for that.
+description: Use when validating markdown links, anchors, and file references so they point to existing sections, headings, or files. It is a link checker, not a repository docs-consistency owner; run the host repo's docs audit for that.
 metadata:
   version: "1.0.0"
 ---
@@ -10,7 +10,7 @@ metadata:
 ## When to use this skill
 Use this skill when the user asks to validate or check cross-references in markdown files. This includes verifying that internal links (e.g., `[text](#heading)`) point to existing headings, and that file references (e.g., `[text](file.md)`) point to existing files.
 
-> **Boundary:** repository-wide docs consistency and skill/README tables are owned by the host repo's docs audit (for example, a `docs-audit` skill). This skill validates links and anchors only.
+> **Boundary:** repository-wide docs consistency and skill/README tables are owned by the host repo's docs audit (for example, a `docs-audit` skill). This skill validates links and anchors only. For OKF bundles, resolve bundle-root absolute links (leading `/`) against the bundle root and treat an explicitly listed forward reference as acknowledged; link schema/authority remains `okf-generator`.
 
 ## Algorithm & Workflow
 
@@ -392,6 +392,7 @@ VALIDATION RESULTS
 - Use file reading tools to access markdown files.
 - Use grep or parsing to extract links and headings.
 - For file existence, use directory listing tools.
+- For scripted checks: `scripts/check_links.py <file-or-dir>... [--bundle-root DIR] [--allow-forward]` checks local files/anchors and resolves OKF leading-`/` bundle-root links; `--allow-forward` downgrades missing targets to warnings.
 
 ## Quick Reference: Link Patterns
 

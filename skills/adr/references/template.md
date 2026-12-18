@@ -1,7 +1,9 @@
 # NNNN: <Decision title>
 
-- **Status:** Proposed
-- **Date:** YYYY-MM-DD
+## Status
+
+Proposed — YYYY-MM-DD
+
 - **Deciders:** <names or roles>
 - **Related:** <spec, backlog ID, ADR>
 

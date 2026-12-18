@@ -1,6 +1,6 @@
 ---
 name: devcontainer-config
-description: Comprehensive guide for creating, editing, and validating devcontainer.json configuration files. Use when working with Development Container configurations for any scenario including creating new devcontainer.json files, modifying existing configurations, troubleshooting dev container issues, adding features or lifecycle scripts, configuring ports and environment variables, setting up multi-container environments with Docker Compose, or understanding devcontainer properties and their usage.
+description: Use when creating, editing, troubleshooting, or validating a devcontainer.json configuration — features, lifecycle scripts, ports, environment variables, multi-container Docker Compose setups, or dev container properties and their usage.
 metadata:
   version: "1.0.0"
 ---
@@ -10,6 +10,25 @@ metadata:
 ## Overview
 
 This skill provides comprehensive guidance for working with `devcontainer.json` files - the configuration files that define Development Containers. It covers all configuration scenarios (image-based, Dockerfile-based, and Docker Compose), property usage, common patterns, and validation.
+
+## Lifecycle routing and safety
+
+A devcontainer is also an environment/dependency/security surface. Before
+finishing, route the relevant change through the owning skill:
+
+- `env-audit` — `containerEnv`, `remoteEnv`, forwarded ports, or `.env` example
+  changes;
+- `deps` — image/feature versions, toolchain versions, and lifecycle installs
+  (prefer lockfile-respecting installs such as `npm ci` / `pip install --require-hashes`);
+- `security` — `privileged`, `capAdd`, `securityOpt`, `runArgs`, Docker socket,
+  host-home binds/mounts, or secret-bearing configuration;
+- `adr` / `release` — a port or runtime/toolchain change that alters a contract.
+- `container-workload` — production container/orchestrator workload manifests;
+  devcontainer settings are local development only and never production hardening.
+
+Defaults are least privilege: no `privileged`, no added capabilities, no
+unconfined security options, no host home/SSH mounts, and no literal secrets.
+Any risky option must be an explicit, reviewed opt-in with a documented reason.
 
 ## Quick Start
 
@@ -36,9 +55,9 @@ Choose the appropriate base configuration:
 
 1. **Start with template**: Copy the appropriate template from `assets/`
 2. **Configure basics**: Set `name`, add `features`, configure `customizations`
-3. **Add lifecycle scripts**: Set `postCreateCommand`, `postStartCommand`, etc.
+3. **Add lifecycle scripts**: Set `postCreateCommand`, `postStartCommand`, etc. Prefer lockfile-respecting installs.
 4. **Configure ports**: Add `forwardPorts` and `portsAttributes` as needed
-5. **Validate**: Run `scripts/validate.py` to check for issues
+5. **Validate and route**: Run `scripts/validate.py` to check for issues, then route env/deps/security/contract changes to their owners above (warn on `privileged`, `capAdd`, `securityOpt`, host-home mounts, and literal secrets if the script doesn't catch them).
 
 ## Common Configuration Tasks
 
@@ -90,7 +109,7 @@ Configure commands that run at different stages:
 ```json
 {
   "onCreateCommand": "npm ci",
-  "updateContentCommand": "npm install",
+  "updateContentCommand": "npm ci",
   "postCreateCommand": "npm run build",
   "postStartCommand": "npm run dev"
 }
@@ -142,38 +161,24 @@ Add extensions via customizations:
 
 ### Security and Debugging
 
-For debugging languages like C++, Go, Rust:
+Least-privilege default: add no capabilities and no security overrides. Native
+debugging that genuinely requires `SYS_PTRACE` or `seccomp=unconfined` is an
+explicit-risk opt-in: document why, narrow it to a dedicated debug configuration,
+and get `security` approval before use.
 
-```json
-{
-  "capAdd": ["SYS_PTRACE"],
-  "securityOpt": ["seccomp=unconfined"]
-}
-```
-
-For Docker-in-Docker:
-
-```json
-{
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
-  "privileged": true
-}
-```
+For Docker-in-Docker, prefer a rootless/feature configuration without
+`privileged`; only add `"privileged": true` when the feature truly requires it,
+with a documented reason and `security` approval.
 
 ### Custom Mounts
 
-Mount additional directories or volumes:
+Mount a named project cache volume rather than host home/SSH directories. Never
+bind `${localEnv:HOME}/.ssh` or a broad host path into a devcontainer by
+default; use agent forwarding or an approved, narrowly scoped secret mount.
 
 ```json
 {
   "mounts": [
-    {
-      "source": "${localEnv:HOME}/.ssh",
-      "target": "/home/vscode/.ssh",
-      "type": "bind"
-    },
     {
       "source": "project-cache",
       "target": "/workspace/.cache",
@@ -280,3 +285,7 @@ Default values: `${localEnv:VAR:default_value}`
 - Review script output in dev container log
 - Ensure required tools are available in container
 - Remember: If a script fails, subsequent scripts won't run
+
+## Related Phase 3 handoffs
+
+- Contributor onboarding clean-clone setup guidance → `contributor-onboarding`; production workload manifests → `container-workload`; execution approval/policy → `approval-policy`.

@@ -1,8 +1,9 @@
 ---
 name: ui-mockup
-description: Turn a spec, backlog item or UI request into a reviewable mockup at the cheapest useful fidelity — flow, screen or motion — using the repository's own medium (web HTML, iOS SwiftUI preview, Android Compose preview, Windows XAML) and write it under the repo's design directory; use when a screen, navigation flow, state set, transition or interaction needs a decision before implementation.
+description: Use when a screen, navigation flow, state set, transition or interaction needs a decision before implementation — turns a spec, backlog item or UI request into a reviewable to-be mockup at the cheapest useful fidelity (flow, screen or motion) in the repository's own medium, under the design directory.
 metadata:
   version: "1.0.0"
+  requires: "AGENTS.md, docs/design"
 ---
 
 # UI mockup
@@ -13,10 +14,19 @@ Pick the cheapest fidelity that answers the open question, render it in the
 repository's own medium, and stop.
 
 This skill owns the design directory (for example `docs/design/`) and its
-index. It never edits `docs/BACKLOG.md`, `docs/specs/`, `docs/decisions/` or
-`docs/verification/`; link the mockup from the spec's Design section instead.
+index `docs/design/index.md`. It never edits `docs/BACKLOG.md`, `docs/specs/`,
+`docs/decisions/` or `docs/verification/`; hand the mockup path to the `spec`
+skill so `spec` can link it from Design.
 
-Run commands from the repository root.
+The shared design index has one row per artifact:
+
+| Artifact | Kind | Level | Platform | Spec/item | Status | Reviewer |
+| --- | --- | --- | --- | --- | --- | --- |
+| `<file>` | `as-is` / `to-be` | flow/screen/motion | web/iOS/Android/Windows | `<spec or ITEM-NNN>` | draft/reviewed/superseded | `<name or —>` |
+
+Use `draft` until reviewed; mark an accepted to-be artifact `reviewed` and point
+any replaced as-is/to-be artifact at its successor in the same row or a linked
+row (`superseded by <artifact>`). Run commands from the repository root.
 
 ## Choose the fidelity
 
@@ -59,15 +69,17 @@ and label the artifact an approximation (see "Honesty rules").
 4. Cover every applicable state, not only the happy path: default, empty,
    loading, error, disabled, plus the states the request names. A screen with
    one state is a sketch, not a mockup.
-5. Annotate accessibility decisions where they belong: label, role, focus
-   order, hit target, contrast and text scaling. Do not leave them to
-   implementation.
+5. Annotate accessibility decisions where they belong: WCAG 2.2 AA target,
+   label, role, focus order and focus return, hit target, contrast, text
+   scaling, live-region/announcement behaviour, error association and reduced
+   motion. Do not leave them to implementation.
 6. If motion is in scope, write the motion contract before styling it:
    trigger, property, duration, easing and reduced-motion behaviour. Use tokens,
    not magic numbers. See [references/motion.md](references/motion.md).
 7. Write the artifact under the design directory using the naming that
-   directory already uses, add a row to its index, and link it from the spec's
-   Design section.
+   directory already uses, add a row to `docs/design/index.md` using the shared
+   schema, and hand the artifact path to the `spec` skill so `spec` can link it
+   from Design. Do not edit specs.
 8. Present the questions the mockup resolves and any it leaves open. Do not
    implement the UI.
 
@@ -97,6 +109,11 @@ and label the artifact an approximation (see "Honesty rules").
   states and annotations need, and stay close to its size. A mockup does not
   validate input, compute counters or simulate backend rules.
 - Mark the artifact's status (draft, reviewed, superseded) and who reviewed it.
+
+## Related skills
+
+- `ui-reverse-mockup` reconstructs the as-is artifact from a built UI and logs discrepancies; this skill owns to-be mockups and the shared design index.
+- `ui-verify` checks implemented screens against the mockup; `spec` links the design artifact; `implement` builds from it.
 
 ## Additional references
 

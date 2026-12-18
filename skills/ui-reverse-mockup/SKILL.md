@@ -1,8 +1,9 @@
 ---
 name: ui-reverse-mockup
-description: Reconstruct a reviewable as-is mockup from an already built UI so a screen, flow or state set can be analyzed and changes considered before implementation; use when the app exists but no design artifact does, or when an update needs a baseline review of the current interface.
+description: Use when an existing app has no design artifact or an update needs a baseline review — reconstructs a reviewable as-is mockup of the current screen, flow or state set so changes can be decided before implementation.
 metadata:
   version: "1.0.0"
+  requires: "AGENTS.md, docs/design"
 ---
 
 # UI reverse mockup
@@ -63,10 +64,13 @@ built, or a to-be proposal from a spec, use `ui-mockup` instead.
    artifact still leaves. If changes are in scope, write candidate changes using
    [references/analysis.md](references/analysis.md) — problem, options, impact,
    and the decision needed — without implementing or silently choosing one.
-8. **Hand off.** Link the artifact from the design index and, if one exists, the
-   spec's Design section. Present what was observed, what was inferred, the
-   candidate changes and the open questions. Stop there; do not implement the
-   UI.
+8. **Hand off.** Add a row to `docs/design/index.md` using the shared schema
+   owned by `ui-mockup` (`Kind: as-is`, level/platform/spec-item/status/reviewer),
+   and if a spec exists hand the artifact path to the `spec` skill so `spec`
+   links it from Design; do not edit specs. When a reviewed to-be artifact
+   replaces this baseline, mark the as-is row `superseded by <artifact>`. Present
+   what was observed, what was inferred, the candidate changes and the open
+   questions. Stop there; do not implement the UI.
 
 ## Artifact requirements
 

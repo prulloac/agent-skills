@@ -142,7 +142,7 @@ Configure agents in your `opencode.json` config file:
 opencode.json
 
 ```
-{  "$schema": "https://opencode.ai/config.json",  "agent": {    "build": {      "mode": "primary",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "{file:./prompts/build.txt}",      "tools": {        "write": true,        "edit": true,        "bash": true      }    },    "plan": {      "mode": "primary",      "model": "anthropic/claude-haiku-4-20250514",      "tools": {        "write": false,        "edit": false,        "bash": false      }    },    "code-reviewer": {      "description": "Reviews code for best practices and potential issues",      "mode": "subagent",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",      "tools": {        "write": false,        "edit": false      }    }  }}
+{  "$schema": "https://opencode.ai/config.json",  "agent": {    "build": {      "mode": "primary",      "model": "provider/model-a",      "prompt": "{file:./prompts/build.txt}",      "tools": {        "write": true,        "edit": true,        "bash": true      }    },    "plan": {      "mode": "primary",      "model": "provider/model-b",      "tools": {        "write": false,        "edit": false,        "bash": false      }    },    "code-reviewer": {      "description": "Reviews code for best practices and potential issues",      "mode": "subagent",      "model": "provider/model-a",      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",      "tools": {        "write": false,        "edit": false      }    }  }}
 ```
 
 ---
@@ -157,7 +157,16 @@ You can also define agents using markdown files. Place them in:
 ~/.config/opencode/agents/review.md
 
 ```
----description: Reviews code for quality and best practicesmode: subagentmodel: anthropic/claude-sonnet-4-20250514temperature: 0.1tools:  write: false  edit: false  bash: false---
+---
+description: Reviews code for quality and best practices
+mode: subagent
+model: provider/model
+temperature: 0.1
+tools:
+  write: false
+  edit: false
+  bash: false
+---
 You are in code review mode. Focus on:
 - Code quality and best practices- Potential bugs and edge cases- Performance implications- Security considerations
 Provide constructive feedback without making direct changes.
@@ -272,10 +281,10 @@ If you don't specify a model, primary agents use the [model globally configured]
 opencode.json
 
 ```
-{  "agent": {    "plan": {      "model": "anthropic/claude-haiku-4-20250514"    }  }}
+{  "agent": {    "plan": {      "model": "provider/model-b"    }  }}
 ```
 
-The model ID in your OpenCode config uses the format `provider/model-id`. For example, if you're using [OpenCode Zen](https://opencode.ai/docs/zen), you would use `opencode/gpt-5.1-codex` for GPT 5.1 Codex.
+The model ID in your OpenCode config uses the format `provider/model-id`. For example, if you're using [OpenCode Zen](https://opencode.ai/docs/zen), you would use `provider/model-id` for GPT 5.1 Codex.
 
 ---
 
@@ -332,7 +341,18 @@ You can also set permissions in Markdown agents.
 ~/.config/opencode/agents/review.md
 
 ```
----description: Code review without editsmode: subagentpermission:  edit: deny  bash:    "*": ask    "git diff": allow    "git log*": allow    "grep *": allow  webfetch: deny---
+---
+description: Code review without edits
+mode: subagent
+permission:
+  edit: deny
+  bash:
+    "*": ask
+    "git diff": allow
+    "git log*": allow
+    "grep *": allow
+  webfetch: deny
+---
 Only analyze code and suggest changes.
 ```
 
@@ -455,7 +475,7 @@ For example, with OpenAI's reasoning models, you can control the reasoning effor
 opencode.json
 
 ```
-{  "agent": {    "deep-thinker": {      "description": "Agent that uses high reasoning effort for complex problems",      "model": "openai/gpt-5",      "reasoningEffort": "high",      "textVerbosity": "low"    }  }}
+{  "agent": {    "deep-thinker": {      "description": "Agent that uses high reasoning effort for complex problems",      "model": "provider/model-id",      "reasoningEffort": "high",      "textVerbosity": "low"    }  }}
 ```
 
 These additional options are model and provider-specific. Check your provider's documentation for available parameters.
@@ -513,7 +533,12 @@ Do you have an agent you'd like to share? [Submit a PR](https://github.com/anoma
 ~/.config/opencode/agents/docs-writer.md
 
 ```
----description: Writes and maintains project documentationmode: subagenttools:  bash: false---
+---
+description: Writes and maintains project documentation
+mode: subagent
+tools:
+  bash: false
+---
 You are a technical writer. Create clear, comprehensive documentation.
 Focus on:
 - Clear explanations- Proper structure- Code examples- User-friendly language
@@ -526,7 +551,13 @@ Focus on:
 ~/.config/opencode/agents/security-auditor.md
 
 ```
----description: Performs security audits and identifies vulnerabilitiesmode: subagenttools:  write: false  edit: false---
+---
+description: Performs security audits and identifies vulnerabilities
+mode: subagent
+tools:
+  write: false
+  edit: false
+---
 You are a security expert. Focus on identifying potential security issues.
 Look for:
 - Input validation vulnerabilities- Authentication and authorization flaws- Data exposure risks- Dependency vulnerabilities- Configuration security issues

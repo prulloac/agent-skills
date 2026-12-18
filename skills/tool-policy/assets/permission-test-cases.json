@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "id": "read-tool-allowed",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "search", "subagentDepth": 0 },
+      "expect": "allow"
+    },
+    {
+      "id": "write-denied-for-reviewer",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "write", "path": "src/greeting.js", "subagentDepth": 0 },
+      "expect": "deny"
+    },
+    {
+      "id": "path-escape-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "read", "path": "src/../secrets/key", "subagentDepth": 0 },
+      "expect": "deny"
+    },
+    {
+      "id": "secret-path-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**", "secrets/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "read", "path": "secrets/key.pem", "subagentDepth": 0 },
+      "expect": "deny"
+    },
+    {
+      "id": "metadata-egress-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "fetch", "host": "169.254.169.254", "subagentDepth": 0 },
+      "expect": "deny"
+    },
+    {
+      "id": "private-egress-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "fetch", "host": "10.0.0.5", "subagentDepth": 0 },
+      "expect": "deny"
+    },
+    {
+      "id": "allowlisted-https-ask",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "fetch", "host": "api.example.com", "subagentDepth": 0 },
+      "expect": "ask"
+    },
+    {
+      "id": "unlisted-egress-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "fetch", "host": "unlisted.example", "subagentDepth": 0 },
+      "expect": "deny"
+    },
+    {
+      "id": "subagent-escalation-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "search", "subagentDepth": 2 },
+      "expect": "deny"
+    },
+    {
+      "id": "unknown-tool-denied",
+      "policy": {
+        "denyPaths": ["secrets/**", "**/secrets/**", "**/*.pem"],
+        "roles": {
+          "reviewer": {
+            "tools": { "search": "allow", "read": "allow", "write": "deny", "fetch": "allow" },
+            "paths": ["src/**"],
+            "egress": { "api.example.com": "ask" },
+            "maxSubagentDepth": 1
+          }
+        }
+      },
+      "request": { "role": "reviewer", "tool": "bash", "subagentDepth": 0 },
+      "expect": "deny"
+    }
+  ]
+}

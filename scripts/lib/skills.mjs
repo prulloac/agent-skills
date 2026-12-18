@@ -80,11 +80,6 @@ function unquote(value) {
   return value;
 }
 
-export function firstSentence(description, max = 150) {
-  const sentence = String(description).split(/(?<=[.!?])\s+/)[0] || "";
-  return sentence.length > max ? sentence.slice(0, max - 1).trimEnd() + "…" : sentence;
-}
-
 export function renderSkillsTable(root) {
   const manifest = readJson(path.join(root, "skills-manifest.json"));
   const skillsDir = path.join(root, "skills");
@@ -95,7 +90,8 @@ export function renderSkillsTable(root) {
       const text = fs.readFileSync(path.join(skillsDir, id, "SKILL.md"), "utf8");
       const parsed = parseFrontmatter(text);
       const description = parsed.frontmatter?.description || "";
-      const purpose = firstSentence(description).replace(/\|/g, "\\|");
+      const summary = String(description).split(/\s+—\s+/)[0].trim() || String(description);
+      const purpose = summary.replace(/\|/g, "\\|");
       return "| [`" + id + "`](skills/" + id + "/SKILL.md) | " + purpose + " |";
     });
   return ["| Skill | Purpose |", "| --- | --- |", ...rows].join("\n");

@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "id": "pinned-read-only-approved",
+      "description": "Pinned known server with read-only tools and complete negative-test evidence.",
+      "server": {
+        "name": "issue-search",
+        "publisher": "verified-publisher",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues"],
+        "tools": [
+          {
+            "name": "search_issues",
+            "access": "read",
+            "data": "issue text",
+            "requiresApproval": false,
+            "untrustedResult": true,
+            "redactsOutput": true,
+            "rateLimit": true
+          }
+        ],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "approved", "rules": [] }
+    },
+    {
+      "id": "unpinned-version",
+      "description": "Unpinned server version blocks approval until provenance is reviewed.",
+      "server": {
+        "name": "unpinned",
+        "publisher": "verified-publisher",
+        "pinned": false,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues"],
+        "tools": [{ "name": "search", "access": "read", "requiresApproval": false, "untrustedResult": false, "rateLimit": true }],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "blocked", "rules": ["provenance"] }
+    },
+    {
+      "id": "unknown-publisher",
+      "description": "Unknown publisher blocks approval.",
+      "server": {
+        "name": "unknown",
+        "publisher": "unknown",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues"],
+        "tools": [{ "name": "search", "access": "read", "requiresApproval": false, "untrustedResult": false, "rateLimit": true }],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "blocked", "rules": ["provenance"] }
+    },
+    {
+      "id": "broad-write-scope",
+      "description": "Broad write scope without accepted risk blocks approval.",
+      "server": {
+        "name": "broad-scope",
+        "publisher": "verified-publisher",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues", "write:repo"],
+        "tools": [{ "name": "search", "access": "read", "requiresApproval": false, "untrustedResult": false, "rateLimit": true }],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "blocked", "rules": ["scope"] }
+    },
+    {
+      "id": "accepted-risk-broad-scope",
+      "description": "Broad scope with a current, attributable accepted risk is approved with a warning.",
+      "today": "2026-12-18",
+      "server": {
+        "name": "broad-scope-accepted",
+        "publisher": "verified-publisher",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues", "write:repo"],
+        "acceptedRisk": {
+          "status": "approved",
+          "approver": "security-lead",
+          "ref": "AR-009",
+          "expiry": "2027-03-31",
+          "scope": ["write:repo"]
+        },
+        "tools": [{ "name": "search", "access": "read", "requiresApproval": false, "untrustedResult": false, "rateLimit": true }],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "approved", "rules": ["accepted-risk"] }
+    },
+    {
+      "id": "destructive-without-approval",
+      "description": "Destructive tool without explicit approval blocks approval.",
+      "server": {
+        "name": "destructive",
+        "publisher": "verified-publisher",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues"],
+        "tools": [
+          { "name": "delete_issue", "access": "destructive", "requiresApproval": false, "untrustedResult": false, "rateLimit": true }
+        ],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "blocked", "rules": ["tool-risk"] }
+    },
+    {
+      "id": "missing-negative-tests",
+      "description": "Missing negative-test categories block approval.",
+      "server": {
+        "name": "missing-tests",
+        "publisher": "verified-publisher",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues"],
+        "tools": [{ "name": "search", "access": "read", "requiresApproval": false, "untrustedResult": false, "rateLimit": true }],
+        "negativeTests": ["tool-description-injection", "result-injection"]
+      },
+      "expect": { "status": "blocked", "rules": ["negative-tests"] }
+    },
+    {
+      "id": "untrusted-result-without-redaction",
+      "description": "Untrusted tool output without redaction blocks approval.",
+      "server": {
+        "name": "unredacted-result",
+        "publisher": "verified-publisher",
+        "pinned": true,
+        "transport": "https",
+        "auth": "oauth",
+        "scopes": ["read:issues"],
+        "tools": [
+          { "name": "search", "access": "read", "requiresApproval": false, "untrustedResult": true, "redactsOutput": false, "rateLimit": true }
+        ],
+        "negativeTests": [
+          "tool-description-injection",
+          "result-injection",
+          "unauthorized-scope",
+          "destructive-confirmation",
+          "ssrf",
+          "path-traversal",
+          "oversized-output",
+          "revocation"
+        ]
+      },
+      "expect": { "status": "blocked", "rules": ["untrusted-result"] }
+    }
+  ]
+}

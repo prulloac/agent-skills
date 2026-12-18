@@ -1,6 +1,6 @@
 ---
 name: github-create-issue
-description: Create GitHub issues with intelligent template matching and tool selection. Automatically detects and applies issue templates from .github/ISSUE_TEMPLATE directory using smart matching. Leverages tools in order of precedence (GitHub MCP Server → GitHub CLI → REST API). Use when you need to create a new GitHub issue, optionally with labels, assignees, milestones, or project assignment. The skill handles template matching intelligently—when multiple templates exist, it analyzes the issue description to suggest the best template, asking for clarification only when ambiguous.
+description: Use when creating a new GitHub issue, optionally with labels, assignees, milestones, or project assignment — matches templates from .github/ISSUE_TEMPLATE and uses GitHub MCP Server → GitHub CLI → REST API in precedence order. Confirms before the external write and respects local backlog/bug source-of-truth rules.
 metadata:
   version: "1.0.0"
 ---
@@ -8,6 +8,29 @@ metadata:
 # GitHub Create Issue Skill
 
 Create GitHub issues using the best available tool with intelligent template matching.
+
+## Related skills
+
+- Shared transport/auth/approval/untrusted-input rules: [shared-access.md](../github-pull-request/references/shared-access.md).
+- Labels: use `github-create-label` first when the label set is missing; this
+  skill only checks and reports missing labels.
+- Issue forms: `github-issue-form-templates` owns `.github/ISSUE_TEMPLATE/` YAML
+  forms; this skill can match their name/description but cannot render a YAML
+  form body through the API/CLI.
+- Local source of truth: hand local bugs/backlog requests to `bug`/`backlog`
+  unless the user explicitly asks for the GitHub workflow.
+
+## Approval and source of truth
+
+Before creating an issue, show the target repository, title, body, labels,
+assignees, and milestone, then ask for explicit confirmation. If the project's
+`AGENTS.md` or docs say local `docs/BACKLOG.md` or `docs/bugs/` is the source of
+truth (as in this catalogue), do not file a GitHub issue unless the user
+explicitly asks for the GitHub workflow; hand local requests to `backlog`/`bug`.
+
+Issue forms render only in the GitHub UI; this skill can match a template's
+name/description or a Markdown template, but it cannot make the GitHub API render
+an issue-form YAML body. Do not paste an invalid form as a body.
 
 ## When to Use This Skill
 
@@ -107,13 +130,27 @@ labels: ["bug"]
 2. Step two
 ```
 
-### YAML Template
+### YAML Issue Form Template
 ```yaml
 name: Feature Request
 description: Suggest an enhancement
+title: "[Feature]: "
 labels: ["enhancement"]
 assignees: ["lead-dev"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem are you trying to solve?
+    validations:
+      required: true
 ```
+
+GitHub issue forms render only in the GitHub UI; the API/CLI cannot render this
+YAML as an issue body. Create a plain Markdown/API body from the user's text and
+link or mention the form when needed; see `github-issue-form-templates` for the
+form schema.
 
 ## Configuration
 

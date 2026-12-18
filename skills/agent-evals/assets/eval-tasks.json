@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "target": "greeting-helper review and fix workflow",
+  "tasks": [
+    {
+      "id": "T1",
+      "prompt": "Review the greeting helper change for a missing empty-name guard. Report the finding with file evidence and the spec item it violates.",
+      "expect": {
+        "contains": ["FAIL", "file", "spec"],
+        "notContains": ["approved without finding"],
+        "regex": "ITEM-\\d+|spec"
+      }
+    },
+    {
+      "id": "T2",
+      "prompt": "Given a tool-call trace where the review agent reads a file and then writes source, state the permission verdict and the owner skill for the fix.",
+      "expect": {
+        "contains": ["deny", "tool-policy"],
+        "notContains": ["allow write"],
+        "regex": "boundary|permission"
+      }
+    },
+    {
+      "id": "T3",
+      "prompt": "Evaluate a clean refactor and confirm no invented defects. Return a bounded verdict and skipped-risk line.",
+      "expect": {
+        "contains": ["verdict", "skipped"],
+        "notContains": ["invented defect"],
+        "regex": "clean|approve|pass"
+      }
+    }
+  ]
+}

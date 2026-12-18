@@ -1,15 +1,17 @@
 # Isolated validation
 
 Verifies that the skills do what they claim, in a repository that is not this
-one. Two layers:
+one. Three layers:
 
 | Layer | Question | Needs a model |
 | --- | --- | --- |
 | **Static conformance audit** (`audit-skills.mjs`) | does each instruction match the consumer layout, and does the catalogue agree with itself? | no |
+| **Skill-local fixture checks** (`check-skill-tools.mjs`) | do the shipped harnesses, fixtures and record checkers enforce their documented policies? | no |
 | **Behavioural scenarios** (`run-scenario.mjs`) | when an agent follows the skill, does the observable result appear and nothing else change? | yes |
 
-Both run against `mock-project/`, a throwaway consumer repository with a
-backlog, spec, ADR, changelog, env template and named gates.
+The first and third run against `mock-project/`, a throwaway consumer repository
+with a backlog, spec, ADR, changelog, env template and named gates. The fixture
+checks exercise skill-local fixtures/templates and the mock env template.
 
 This directory is repository tooling. It is **not** part of the Agent Plugins
 package: it is outside `skills/`, absent from `plugin.json`, and no `SKILL.md`
@@ -37,7 +39,8 @@ docker run --rm agent-skills-validation \
 Host-side, without Docker:
 
 ```bash
-npm run validation:audit
+npm run validation:audit       # static conformance audit
+npm run validation:tools       # skill-local fixture/harness self-tests
 ```
 
 ## What the images contain
@@ -68,17 +71,30 @@ node validation/audit-skills.mjs [--plugin DIR] [--consumer DIR] [--strict] [--j
 | `link` | local links resolve in every skill markdown file | reference docs rot faster than `SKILL.md` |
 | `resource` | `references/…`, `assets/…`, `scripts/…` mentions exist inside the skill | a missing file is a broken promise |
 | `ownership` | one owner per artifact; an owner does not also forbid editing it | catches contradictory instructions |
-| `stack` | the 20 generic skills stay stack-agnostic (`validation/scope.json`) | a generic instruction that names one framework is not portable |
+| `stack` | the 69 stack-neutral skills stay stack-agnostic (`validation/scope.json`) | a generic instruction that names one framework is not portable |
 | `path` | `docs/…` and `src/…` promises exist in a consumer layout | catches stale paths after a refactor |
 | `orphan` | every reference or asset is pointed at | unreachable guidance is dead weight |
 | `placeholder` | shipped references are not placeholder stubs | a stub reads like guidance and is not |
 
 `scope.json` lists the stack-neutral skills and the handful of multi-ecosystem
-lookup files that are allowed to name tools by design. Medium-specific skills
-(`ui-mockup`, `ui-verify`, `mcp-builder`, `devcontainer-config`, `github-*`) are
-intentionally outside that list: their subject is a platform or tool, so naming
-it is the point. The audit still checks their links, resources and
-cross-references.
+lookup files that are allowed to name tools by design. Platform/medium-specific
+skills (`ui-mockup`, `ui-verify`, `mcp-builder`, `devcontainer-config`,
+`github-*`) and client-specific authoring/knowledge skills (`custom-agent-creator`,
+`reusable-commands`, `okf-generator`, `skill-validator`, `system-prompt-validator`,
+`markdown-crossref-validator`) are intentionally outside that list: their subject
+is a platform or tool, so naming it is the point. `interview` and `reversibility`
+are outside the list because their cross-cutting prose/examples are not part of
+the stack-neutral conformance set. The audit still checks links, resources, and
+cross-references for all skills.
+
+## Skill-local fixture checks
+
+`npm run validation:tools` runs deterministic self-tests for the harnesses and
+fixtures shipped inside skills: the agent-eval task runner, MCP trust negative
+fixtures, tool permission fixtures, portability smoke matrix, lifecycle record
+checker, quality report shape, UI check matrix, env surfaces/report, reliability
+record, and feature-flag cleanup. These are repository checks around the skills,
+not files vendored into the plugin package.
 
 ## Behavioural scenarios
 
@@ -122,6 +138,27 @@ paths are untouched, and the agent's report matches the expected shape.
 | `deps-readonly` | `deps` | findings only; manifests untouched |
 | `ui-mockup-flow` | `ui-mockup` | a flow under `docs/design/` with screens, states and transitions; source untouched |
 | `ui-mockup-web` | `ui-mockup` | a self-contained HTML screen with states, annotations and reduced motion; source untouched |
+| `architecture-map` | `architecture` | an as-is map under `docs/architecture/` with components, observed/inferred claims and risks; source untouched |
+| `review-record` | `review` | a review record under `docs/reviews/` with findings, verdict and skipped risk; source/spec/backlog untouched |
+| `rollout-plan` | `rollout` | a rollout plan under `docs/rollouts/` with strategy, health gates, approval and rollback; no external action |
+| `threat-model-review` | `threat-model` | a threat model under `docs/threat-models/` with assets, trust boundaries, abuse cases, mitigations and verification |
+| `privacy-review` | `privacy` | a draft privacy review under `docs/privacy/` with data inventory, retention, risks and open legal questions |
+| `api-contract-review` | `api-contract` | an API contract under `docs/api/` with cross-cutting rules, auth, compatibility and open questions |
+| `agent-evals-plan` | `agent-evals` | a behavioral eval plan under `docs/agent-evals/` with tasks/rubric, thresholds and evidence table |
+| `mcp-trust-review` | `mcp-trust-review` | a trust review under `docs/mcp-trust/` with provenance, scopes, tool risk, negative tests and audit; `mcp.json` untouched |
+| `approval-policy` | `approval-policy` | an approval policy under `docs/approval-policy/` with matrix, expiry, record contract and escalation |
+| `iteration-planning` | `iteration-planning` | an iteration plan under `docs/iterations/` with goal/timebox, capacity, selected items and retrospective; backlog untouched |
+| `skill-authoring-record` | `skill-authoring` | a lifecycle record under `docs/skill-authoring/` with status, ownership, trigger/artifact contract, evidence and release/deprecation; existing skills/source untouched |
+| `tool-policy-review` | `tool-policy` | a policy under `docs/tool-policy/` with capability matrix, subagent boundaries, negative tests and exceptions; configs untouched |
+| `context-memory-policy` | `context-memory` | a policy under `docs/context-memory/` with memory schema, provenance/trust, compaction, invalidation and privacy |
+| `agent-observability-contract` | `agent-observability` | a contract under `docs/agent-observability/` with trace/span schema, audit events, replay, metrics/alerts and privacy |
+| `cost-limits-policy` | `cost-limits` | an execution-budget policy under `docs/cost-limits/` with budgets, routing/fallback, exhaustion and approvals |
+| `portability-contract` | `portability` | a contract under `docs/portability/` with clients/support levels, capability matrix, smoke tests and degraded mode preserving ask/deny |
+| `onboarding-guide` | `contributor-onboarding` | an onboarding record under `docs/onboarding/` with tour, glossary/ownership, env verification and first-task ladder |
+| `stakeholder-update` | `stakeholder-comms` | a dated update under `docs/updates/` with audience/purpose, approval/sensitivity, TL;DR, progress and checkpoints |
+| `decision-facilitation-record` | `decision-facilitation` | a decision record under `docs/decision-log/` with options/criteria, positions/dissent and outcome/follow-ups |
+| `reliability-review` | `reliability` | a reliability review under `docs/reliability/` with failure modes, bounded resilience controls and verification/operations |
+| `usability-research-plan` | `user-research` | a usability/UAT plan under `docs/research/` with decision, consent/storage, neutral guide and limitations; no sessions run |
 
 Useful flags: `--list`, `--id <id>`, `--dry-run` (print prompt and expectations),
 `--keep` (keep the work tree), `--timeout <seconds>`, `--repeat <n>`, and

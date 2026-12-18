@@ -1,13 +1,22 @@
 ---
 name: github-pull-request
-description: Create pull requests on GitHub using GitHub MCP, GitHub CLI (gh), or the GitHub REST API. Use this skill when the user wants to submit changes as a pull request, following repository standards and templates.
+description: Use when the user wants to submit changes as a GitHub pull request — follows repository standards and templates, uses GitHub MCP, GitHub CLI (gh), or the GitHub REST API, confirms before the external write, and hands branch push/PR creation cleanly from vcs.
 metadata:
   version: "1.0.0"
 ---
 
 # GitHub Pull Request Skill
 
-> **Getting started?** See `README.md` for navigation and quick start guides.
+> **Reference index:** see `references/README.md` for the security-remediation references bundled with this skill.
+
+## Related skills
+
+- Shared transport/auth/approval/untrusted-input rules: [shared-access.md](references/shared-access.md).
+- `vcs` owns local branches and commits; ask the user before pushing the branch,
+  then hand the committed branch here for PR creation.
+- `github-pr-comments` handles review follow-up after the PR exists.
+- External write approval: show the PR title, body, base/head, and repository,
+  then ask for explicit confirmation before creating the PR.
 
 ## When to use this skill
 Use this skill when you need to create a pull request for current changes in a repository. It provides a structured workflow for gathering PR details, filling templates, and executing the creation via available tools.

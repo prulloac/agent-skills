@@ -1,6 +1,6 @@
 ---
 name: skill-validator
-description: Use this skill when validating an agent skill for correctness, readability, workflow clarity, security and declared dependencies, and when checking that it loads independently without undeclared cross-skill assumptions.
+description: Use when validating an agent skill for correctness, readability, workflow clarity, security and declared dependencies, or when checking that it loads independently without undeclared cross-skill assumptions.
 metadata:
   version: "1.0.0"
 ---
@@ -10,6 +10,20 @@ metadata:
 ## When to use this skill
 
 Use this skill when you need to validate an agent skill folder, checking its structure, content, and adherence to best practices. This includes verifying frontmatter, readability, workflow definitions, validation steps, cross-references, and isolation from other skills.
+
+## Automated checks vs manual review
+
+The bundled scripts are the automated gate: `validator.py <skill-dir>` runs
+structure, security, and eval checks; `quick_validate.py <skill-dir>` checks
+structure; `run_security_checks.py <skill-dir>` scans a skill directory;
+`security_audit.py <SKILL.md>` scans one SKILL.md file. The remaining steps in
+this checklist are **manual editorial review** unless a script reports on them.
+
+If the host repository has its own validator or validator command (for example
+`npm run validate`), run that first as the canonical repository-conformance
+gate; this skill's scripts do not replace it. `metadata.requires` is a
+host-repo artifact/command declaration, not a list of skill IDs; cross-skill
+dependencies are declared by naming the skill explicitly in the body.
 
 ## Validation steps
 
@@ -48,8 +62,9 @@ Use this skill when you need to validate an agent skill folder, checking its str
 8. **Confirm isolation and declared dependencies**:
 
    - The skill must load on its own and bundle its own assets, scripts and references.
-   - A skill may reference or depend on another skill only when the dependency is declared in `metadata.requires` (or named explicitly in its body) and the referenced skill exists in the catalogue or target workspace.
-   - Undeclared cross-skill assumptions are failures; declared dependencies are part of the catalogue contract and are validated, not banned.
+   - `metadata.requires` declares **host-repo files or commands** the skill needs (for example `docs/BACKLOG.md` or `AGENTS.md`), not skill IDs. Confirm each declared entry is a real host artifact or command.
+   - Cross-skill handoffs are named explicitly in the skill body (for example “hand the fix to `implement`”) and the referenced skill exists in the catalogue or target workspace. Undeclared cross-skill assumptions are failures; a skill must not silently depend on another skill's artifact format or owner.
+   - Cross-skill dependencies are part of the catalogue contract and are validated, not banned.
 
 9. **Detect duplicate content**:
 
@@ -82,12 +97,12 @@ Use this skill when you need to validate an agent skill folder, checking its str
    - Verify error handling is comprehensive and doesn't leak sensitive data
    - Confirm secrets/credentials are not hardcoded and .env is documented
    - The security module will flag potential issues for remediation
-   - **Tools**: Use `scripts/security_audit.py` to automatically scan the skill. Execute it with the path to the skill directory, and it will generate a detailed report of any security findings, categorized by severity (Critical 🚨, Warning ⚠️, Info ℹ️).
+   - **Tools**: Run `validator.py <skill-dir>` for the unified structure/security/evals check, or `run_security_checks.py <skill-dir>` for a directory-level security scan. Use `security_audit.py <SKILL.md>` only when you want to scan one SKILL.md file. Reports categorize findings by severity (Critical 🚨, Warning ⚠️, Info ℹ️; security output may label High/Medium priority); map Critical/High to `FAIL`, Medium/Warning to `warn`, and Info to `info` in the shared audit report vocabulary.
    - **Details**: See `references/SECURITY_AUDIT_GUIDE.md` for security check patterns
 
 12. **Summarize and validate execution**:
 
-   - After completing all checks, provide a concise summary of the validation results, confirming the skill's status (valid or invalid), listing any issues, and suggesting fixes.
+   - After completing all checks, provide a concise summary of the validation results, confirming the skill's status (valid or invalid), listing any issues, and suggesting fixes. Where an issue is a finding, include the shared fields: finding, gate (`FAIL`/`warn`/`info`), evidence (`file:line`), owner/next skill, proposed fix, skipped risk.
    - Categorize issues by severity (Critical 🚨, Warning ⚠️, Info ℹ️) and group them accordingly.
    - Include the skill's weight classification and token estimate.
    - If issues are found, include examples and suggestions for fixes. If no issues, confirm validity with a positive note.
@@ -99,7 +114,7 @@ Use this skill when you need to validate an agent skill folder, checking its str
    - Specify sample outputs, such as validation summaries with categorized issues (Critical 🚨, Warning ⚠️, Info ℹ️), checklists, or formatted messages.
    - This sets clear expectations and improves user experience by demonstrating the exact presentation style.
 
-14. **Validate security audit report** (automated via scripts/security_audit.py):
+14. **Validate security audit report** (automated; use `validator.py <skill-dir>` or `run_security_checks.py <skill-dir>` for directory-level checks, `security_audit.py <SKILL.md>` for one file):
 
    - The security audit script generates a detailed report with security findings
    - Review any flagged issues and ensure they are addressed
@@ -349,7 +364,10 @@ The skill-validator now includes a built-in security audit module (`scripts/secu
 ### Running Security Audit
 
 ```bash
-# Basic usage
+# Unified validator (preferred): skill directory
+python3 scripts/validator.py /path/to/skill-dir
+
+# Single-file security scan only
 python3 scripts/security_audit.py /path/to/SKILL.md
 
 # Example output
@@ -391,23 +409,23 @@ The security audit is automatically run as **Step 11** of the validation process
 
 ### Data Validation & Sanitization
 
-This skill validates user-provided skill directories and their YAML/markdown content. All validation is read-only:
+This skill validates user-provided skill directories and their YAML/markdown content:
 
 - Skill directory paths and file contents are validated and analyzed
-- No external input is executed or passed to command shells
-- All file paths are verified to exist before reading
+- File paths are checked before reading
 - YAML parsing errors are caught and reported as validation failures
-- Malformed content is reported without processing or modification
+- Malformed content is reported without modifying the validated skill
 
-### Safe Operations Only
+### Side effects of validation
 
-This skill **performs read-only validation only**:
-
-- Does not create, write, or alter any files from validated skills
-- Does not execute version control commands (clone, push, pull, merges)
-- Does not modify remote repositories or version control systems
-- All operations are isolated to reading and analyzing skill content
-- Results are provided through validation reports only
+Structure and security checks are read-only with respect to the validated skill.
+The unified `validator.py` may run eval checks and write temporary result files
+under `/tmp`; `run_skill_evals.py` creates a temporary `.agents/skills/<temp>/`
+entry in the project root and runs the configured client subprocess to test
+triggering, then removes the temporary entry. Run evals only when that side
+effect is acceptable, or pass `--skip-evals` for a strictly read-only
+structure/security pass. No script pushes, clones, or modifies remote
+repositories.
 
 ### Comprehensive Error Handling
 
@@ -470,8 +488,13 @@ If no `expected` field is provided, the eval only checks trigger detection.
 
 - `VALIDATOR.md` - Complete guide to the validator system with examples
 - `SECURITY_AUDIT_GUIDE.md` - Detailed security check patterns and remediation
+- `shared-review-rubric.md` - Shared review dimensions used by `skill-validator` and `system-prompt-validator`
 
 **Test data** (in `tests/`):
 
 - `security_test_cases.json` - 11 security test scenarios for validator validation
 - **Security audit**: `scripts/security_audit.py` for automated vulnerability scanning (NEW)
+
+## Related Phase 3 handoffs
+
+- Authoring lifecycle/create/split/version/publish/retire → `skill-authoring`; behavioral eval/regression snapshots → `agent-evals`; cross-client packaging/smoke tests → `portability`; capability/sandbox policy → `tool-policy`.

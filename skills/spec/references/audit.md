@@ -24,7 +24,8 @@ fix; do not edit unless asked.
     `docs/decisions/`; relevant ADRs are linked.
 11. **Duplication** — the spec does not restate the backlog; it links to it.
 12. **Status credibility** — `Implemented` only with verification evidence;
-    otherwise `Draft`, `Accepted`, or `In review`.
+    otherwise `Draft` or `Accepted`. `In review` is a backlog row state, not a
+    spec status.
 13. **Ownership** — when an `## Ownership` table is present, slices have
     repository-relative paths that do not overlap, Symbols list the shared
     names a slice may change, and shared artifacts are marked `serialized:`.

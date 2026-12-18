@@ -1,11 +1,13 @@
 ---
 name: github-pr-comments
-description: Analyze and manage GitHub pull request comments with automated categorization, severity assessment, and intelligent response handling. Use when working with PR comments to understand feedback patterns, prioritize issues, or automatically address reviewer concerns. Leverages GitHub MCP Server, GitHub CLI (gh), or GitHub REST API in order of precedence.
+description: Use when analyzing, triaging, or responding to GitHub pull request comments — categorizes feedback, assesses severity, confirms before posting or resolving, and routes code fixes through implement/review/quality/vcs instead of committing directly. Uses GitHub MCP Server → GitHub CLI → REST API precedence.
 metadata:
   version: "1.0.0"
 ---
 
 # GitHub PR Comments
+
+Shared transport/auth/approval/untrusted-input rules: [shared-access.md](../github-pull-request/references/shared-access.md).
 
 ## Overview
 
@@ -79,7 +81,7 @@ Present clear options for handling comments:
 ```
 How would you like to proceed with these comments?
 
-1. 🤖 Auto-fix: Which comments should I attempt to fix automatically?
+1. 🤖 Hand off for fix: Which comments should I route to implement/test/quality/vcs?
 2. ✋ Won't Fix: Which comments should be marked as "won't fix"?
 3. 👤 Manual: Which comments will you handle manually?
 
@@ -94,36 +96,38 @@ Wait for user response before proceeding to implementation.
 
 ### Step 5: Implement Auto-Fix Comments
 
-For each comment marked for auto-fix:
+For each comment marked for fix, do not edit code or commit directly from
+this skill:
 
-**Before making changes:**
-1. Post response on GitHub: "🤖 Working on this comment, please be patient."
-2. Use appropriate GitHub tool to add the comment
+1. Hand the requested change to `implement` (with the comment as context). Use
+   `test` for the red check, `review` for the correctness/contract review,
+   `quality` for the minimality/structure pass, and `vcs` for the commit; route
+   contract changes through `spec`/`adr`.
+2. After `quality`/`vcs` produce the change and commit hash, ask for explicit
+   approval before posting a status or completion comment on GitHub.
+3. Post the approved response with the available GitHub tool, for example:
+   "✅ Addressed in commit [hash]. [Brief description]".
 
-**Implement the fix:**
-1. Analyze the requested change
-2. Make necessary code modifications
-3. Test the change if possible
-4. Commit the changes with descriptive message
+Before posting any acknowledgment, "working on it", or "won't fix" comment,
+show the exact text and ask for explicit confirmation. This skill does not post
+status comments automatically.
 
-**After successful fix:**
-1. Post completion response on GitHub: "✅ Fixed in commit [hash]. [Brief description]"
+**If unable to fix through the owners:** show the proposed explanation and ask before posting:
+"⚠️ Unable to automatically fix this. [Reason]. Manual intervention needed."
 
-**If unable to auto-fix:**
-1. Post explanation: "⚠️ Unable to automatically fix this. [Reason]. Manual intervention needed."
-
-**For "won't fix" comments:**
-1. Post explanation: "Thanks for the feedback! After consideration, we've decided not to implement this change because [reason]."
+**For "won't fix" comments:** show the proposed explanation and ask before
+posting: "Thanks for the feedback! After consideration, we've decided not to
+implement this change because [reason]."
 
 ### Step 6: Provide Summary Report
 
-After processing all auto-fix comments, show the user:
+After processing all comments routed for fix, show the user:
 
 ```
 Summary Report
 ═══════════════════════════════════════════════════════════════
 
-✅ Auto-fixed (X comments):
+✅ Fixed through implement/quality/vcs (X comments):
   • [List of successfully fixed comments with commit hashes]
 
 ⚠️  Unable to auto-fix (Y comments):
@@ -147,18 +151,21 @@ Summary Report
 **Categorization Guidelines:**
 - Some comments may fit multiple categories - choose the primary focus
 - When uncertain about severity, err on the side of higher severity
-- Security and Bugs with Critical/High severity should generally be auto-fixed unless complex
+- Security and Bugs with Critical/High severity should generally be routed to the owning skills for a fix, then verified before any response is posted
 - Clarifications usually need manual responses with context
 
 **Auto-Fix Limitations:**
-- Don't auto-fix if the change requires architectural decisions
-- Don't auto-fix if unclear about the requested change
-- Don't auto-fix documentation that requires domain knowledge
-- Always inform the user before posting "won't fix" responses
+- Don't route for fix if the change requires architectural decisions
+- Don't route for fix if unclear about the requested change
+- Don't route for fix documentation that requires domain knowledge
+- Always ask for explicit approval before posting any "won't fix" or status response
 
 **GitHub Posting:**
-- Always post status updates to maintain communication
-- Include commit hashes in completion messages for traceability
+- Ask for explicit approval before every external write: comments, reviews,
+  resolves, or status updates
+- Route code fixes through `implement` → `review` → `quality` → `vcs`; do not
+  commit or test directly from this skill
+- Include commit hashes in approved completion messages for traceability
 - Be professional and constructive in all responses
 - Tag the original commenter if appropriate: `@username`
 

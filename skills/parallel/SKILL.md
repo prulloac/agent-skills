@@ -1,8 +1,9 @@
 ---
 name: parallel
-description: Run independent file-changing tasks in parallel by giving each subagent its own git worktree and branch, with a controller that owns plans, questions to the user, rebasing onto main and conflict resolution; use when two or more tasks edit separate areas at once, when work spans independent specs or backlog items, or when integrating finished subagent branches.
+description: Use when two or more tasks edit separate areas at once, when work spans independent specs or backlog items, or when integrating finished subagent branches — runs independent file-changing tasks in parallel with one git worktree and branch per subagent and a controller that owns plans, questions, rebasing, and conflict resolution.
 metadata:
   version: "1.1.0"
+  requires: "AGENTS.md"
 ---
 
 # Parallel work
@@ -222,6 +223,10 @@ out. Core rules:
   exception when it reaches a remote.
 - Do not weaken checks to land a merge. If it cannot pass, leave the branch
   unmerged and report `blocked` with the failing evidence.
+
+## Related Phase 3 handoffs
+
+- Worker resume/memory schema → `context-memory`; per-wave/subagent budgets → `cost-limits`; tool/sandbox capability bounds → `tool-policy`; run trace/ledger correlation → `agent-observability`; iteration planning stays with `iteration-planning` and `backlog`.
 
 ## Additional references
 
