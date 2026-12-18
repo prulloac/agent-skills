@@ -2,7 +2,7 @@
 name: vcs
 description: Initialize and use git safely by checking status, ignoring secrets and build output, committing in small logical units, and recovering without rewriting history; use when the checkout has no git repository, before a large refactor or handoff, or when preparing a commit.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Version control
@@ -60,7 +60,11 @@ If a remote is expected, ask for its URL before adding it. Do not push.
 - Discard a file's local edit: `git restore <path>`.
 - Unstage without losing changes: `git restore --staged <path>`.
 - Shelve work: `git stash push -m "<reason>"`.
-- Undo a published commit: `git revert <sha>`.
+- Undo a published or landed commit: `git revert <sha>`. After integration do
+  not rewrite the shared branch to remove a change; `parallel` records the
+  revert in its ledger.
+- Rebasing an unpushed task branch is normal; `parallel` owns that branch
+  workflow, its landing checks and the worktree topology.
 - Do not use `git reset --hard`, `git clean -fd`, or force-push without an
   explicit confirmation naming the affected paths or branch. Classify the
   action with the `reversibility` skill first.

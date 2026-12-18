@@ -2,7 +2,7 @@
 name: spec
 description: Author and audit specs in docs/specs; use when drafting a new spec, promoting a backlog item, checking a spec against runtime code and contracts, or updating a spec's status.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   requires: "docs/specs"
 ---
 
@@ -65,15 +65,23 @@ result. The `backlog` row moves to `Done` only after the report exists, so
    non-goals invites scope creep.
 4. Fill the contract table with only cross-process facts: paths, ports, env
    vars, request/response shapes, event names, shared types.
-5. Make every DoD line a command or an observable result. "Works correctly" is
+5. When two or more slices may run in parallel, add the optional `## Ownership`
+   table from the template: repository-relative `Paths` per slice, exported
+   `Symbols` a slice may change, and `serialized:` in Notes for a slice that
+   needs a shared artifact. Derive it from the Contract and Design, not from
+   implementation guesses. Omit it for single-writer specs.
+6. Make every DoD line a command or an observable result. "Works correctly" is
    not a check.
-6. List open questions instead of guessing. Do not invent design decisions.
-7. Update the backlog row's `Spec` cell only through the `backlog` skill; never
+7. List open questions instead of guessing. Do not invent design decisions.
+8. Update the backlog row's `Spec` cell only through the `backlog` skill; never
    renumber an existing spec.
 
 ## Auditing
 
-Read `references/audit.md` and run the checklist. Report findings in a table:
+Read `references/audit.md` and run the checklist. Flag an `## Ownership` table
+with unsafe paths, empty Paths, overlapping slices, or a shared artifact not
+marked `serialized:`; the `parallel` checker validates the same table before
+dispatch. Report findings in a table:
 
 | Severity | Finding | Evidence | Fix |
 | --- | --- | --- | --- |
@@ -93,6 +101,8 @@ the patch first.
 - Do not change ports, env names, or event names to match a spec; the code is
   the source of truth until an accepted decision changes it.
 - If code and spec disagree, report the drift and ask which one is correct.
+- Ownership paths describe physical scope, not dependencies; dependency order
+  stays in the backlog `Deps` cell.
 
 
 ## Additional references

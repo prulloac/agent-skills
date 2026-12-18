@@ -34,6 +34,15 @@ shape, an exit code or a recorded observation is.
 Every spec requirement should map to at least one task/check. A task with no
 requirement should be questioned; a requirement with no check is an open gap.
 
+## Parallel slices and ownership
+
+When a spec can be split across workers, add the optional `## Ownership` table
+shown in `template.md`. Paths are repository-relative and non-overlapping across
+slices; Symbols name any shared exported contract a slice may change. A slice
+that needs a shared artifact marks `serialized:` in Notes and is dispatched alone
+or last by the controller. Dependencies stay in the backlog `Deps` cell; physical
+overlap only serialises dispatch order.
+
 ## Sizing and sequencing
 
 - **Small** — half a day or less, one concern, one owner.

@@ -2,7 +2,7 @@
 name: parallel
 description: Run independent file-changing tasks in parallel by giving each subagent its own git worktree and branch, with a controller that owns plans, questions to the user, rebasing onto main and conflict resolution; use when two or more tasks edit separate areas at once, when work spans independent specs or backlog items, or when integrating finished subagent branches.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Parallel work
@@ -16,41 +16,83 @@ hears, and documented, agreed behaviour decides every merge conflict.
 
 Parallelise when:
 
-- the tasks touch disjoint files or areas;
+- the tasks touch disjoint files, symbols and interfaces;
 - each task can be verified on its own;
 - the controller can name the spec, backlog row, and ADRs that define "done".
 
 Do not parallelise when:
 
-- two tasks edit the same file, the shared contract, a task manifest, a
-  lockfile, or a generated artifact;
+- two tasks edit the same file, symbol, signature, shared contract, a task
+  manifest, a lockfile, or a generated artifact;
 - a task depends on another task's unmerged output;
 - the work is too small to repay a worktree and a merge.
 
-Shared artifacts are serialised through the controller and their owning skills
-(`backlog`, `spec`, `adr`, `release`), never edited by two workers.
+Logical dependency comes from the backlog `Deps` cell; physical overlap is a
+different fact and serialises work without changing `Deps`. Shared artifacts
+are serialised through the controller and their owning skills (`backlog`,
+`spec`, `adr`, `release`), never edited by two workers.
+
+## Prepare the plan
+
+The controller computes a read-only dispatch plan from the backlog and specs
+before creating worktrees. It is never a new backlog, persisted schedule or
+second dependency source. Full model, conflict matrix and CLI details are in
+[references/dispatch-plan.md](references/dispatch-plan.md).
+
+1. Run the bundled planner from the repository root:
+
+   ```text
+   node <skill-dir>/scripts/plan-workers.cjs --backlog docs/BACKLOG.md --workers 2
+   ```
+
+   It builds waves from `Deps`, detects path and symbol conflicts, balances
+   slices across workers, reports excluded or blocked rows, and recommends
+   `serial` when no safe overlap exists. Exit `1` is fatal input; `--strict`
+   makes warnings exit `2`. Rerun it after every landing.
+2. Establish ownership. `spec` owns the optional `## Ownership` table; the
+   controller validates it and the branch diff:
+
+   ```text
+   node <skill-dir>/scripts/check-ownership.cjs --spec docs/specs/NN-slug.md --expect 2
+   node <skill-dir>/scripts/check-ownership.cjs --spec docs/specs/NN-slug.md --slice api --git main..HEAD
+   ```
+
+   Use Ownership paths first, then the Contract `Paths` row or an optional path
+   map as labelled inference. Area alone is not a path boundary.
+3. Confirm the slice is parallel-ready: dependencies Done or scheduled earlier,
+   explicit non-overlapping paths, clear owned symbols, narrow independent
+   checks, spec/ADR citations, not Blocked/In review/Size L, and no shared
+   artifact. If the planner recommends serial, run it serially; do not fan out.
+4. Separate dispatch order from landing order. Shared-contract, interface,
+   dependency or tooling changes land first as their own serialized batch;
+   isolated low-risk slices land first otherwise.
 
 ## Roles
 
 **Controller** owns the plan, the worktrees, dispatch, the user conversation,
-integration order, verification, commits on `main`, and cleanup. It never hands
-the user a worker session.
+integration order, verification, commits on `main`, the ledger, and cleanup. It
+never hands the user a worker session.
 
 **Worker** owns its worktree and branch only: edits, focused checks, the report,
 and escalations. It must not touch another worktree, switch the branch of the
-main checkout, edit `docs/BACKLOG.md` or specs and ADRs directly, push, or ask
+main checkout, edit shared artifacts or specs and ADRs directly, push, or ask
 the user anything.
 
 ## Before dispatching
 
 1. Read the relevant backlog row, spec, linked ADRs, and `AGENTS.md` invariants.
    Write down the acceptance criteria you will merge against.
-2. Record the base commit: `git rev-parse main` and `git status --short`. The
+2. Complete the plan and ownership checks above. Resolve each conflict by
+   splitting the slice, narrowing patterns, moving shared edits to the
+   controller, or accepting the serial order noted in the plan.
+3. Record the base commit: `git rev-parse main` and `git status --short`. The
    main checkout must not contain half-finished work that would leak into the
    branches; if it does, ask the user before going further.
-3. Put the tasks in an explicit order. Isolated, low-risk slices land first;
-   anything that changes shared contracts, dependencies, or tooling lands last.
-4. Create one worktree per task, preferring the harness worktree tool (for
+4. Put the tasks in explicit dispatch and integration order. Land any shared
+   contract or interface change before consumers branch or finish; isolated,
+   low-risk slices land first; anything that changes shared contracts,
+   dependencies, or tooling lands last when it cannot lead.
+5. Create one worktree per task, preferring the harness worktree tool (for
    example `worktree_create`). Fallback:
 
    ```text
@@ -60,6 +102,9 @@ the user anything.
 
    Keep worktrees outside the repository root. One branch, one writer, one
    concern. Never reuse a worktree for a second task.
+6. Start the controller ledger (task, landing order, base SHA, status, overlaps,
+   checks, last rebase SHA) and keep it current. Run the pre-dispatch checks in
+   [references/pre-dispatch.md](references/pre-dispatch.md).
 
 ## Dispatch brief
 
@@ -70,12 +115,14 @@ Branch:      task/<slug> (base <sha> of main)
 Worktree:    <absolute-path>
 Goal:        one imperative sentence
 Read first:  <spec>, <ADR>, <backlog row> and the files it must not change
-Allowed:     <paths it may edit>
-Forbidden:   docs/BACKLOG.md, docs/specs/**, docs/decisions/**, main checkout,
-             pushing, force operations, running the desktop UI unless approved
+Allowed:     <paths it may edit, copied from Ownership or the dispatch plan>
+Touches (shared): <shared artifacts or interfaces, or none>
+Forbidden:   docs/BACKLOG.md, docs/specs/**, docs/decisions/**, docs/verification/**,
+             other shared artifacts, main checkout, pushing, force operations,
+             running UI/build/release checks unless approved
 Checks:      the narrowest DoD suites or targeted commands for this slice
 Report:      branch and commits, files changed, checks with results, open
-             questions, risks to integration
+             questions, overlap findings, risks to integration
 Resume:      what a successor needs to continue without re-discovery —
              decisions and why, dead ends, commands that worked, next action
 Ask first:   anything the documents do not settle — stop and raise it, do not
@@ -97,13 +144,16 @@ implied by silence:
 
 - **Progress** — one line when the slice compiles and its narrow checks pass.
 - **Question** — the blocking fact, the options, and the recommendation.
+- **Overlap** — a file, symbol or shared artifact outside `Allowed` or owned by
+  another slice; stop before editing and name the path, the owner and the need.
 - **Done** — the report in the brief, plus `git -C <path> status --short`
   showing a clean tree.
 - **Abort** — the reason, the commits left behind, and what the controller must
   untangle.
 
-The controller acknowledges each report, keeps a short ledger of
-branch → status → checks, and re-reads a worker's diff before accepting it.
+The controller acknowledges each report, keeps the ledger of
+branch → status → checks → overlaps, and re-reads a worker's diff before
+accepting it.
 
 ## Questions
 
@@ -118,66 +168,53 @@ decision.
 
 ## Integrating finished branches
 
-Rebase each finished branch onto the current `main`, then fast-forward `main`.
-Repeat per branch, because each merge moves the base:
+Follow [references/landing.md](references/landing.md) for the full protocol:
+dispatch versus landing order, the contract-first batch, early rebase
+checkpoints, per-branch landing, wave landing, the ledger, rollback and close
+out. Core rules:
 
-```text
-git -C <worktree> status --short          # must be clean; commit in the worktree
-git -C <worktree> fetch . main            # or fetch the remote only when approved
-git -C <worktree> rebase main
-git switch main
-git merge --ff-only task/<slug>
-git worktree remove <worktree>
-git branch -d task/<slug>
-```
-
-When the rebase conflicts, the documented and agreed behaviour is the rule:
-resolve the file so the result matches the spec, ADR, `AGENTS.md` invariant, and
-the acceptance criteria already agreed with the user — not "ours" or "theirs"
-wholesale, and not whichever branch is newer.
-
-Resolution order of authority:
-
-1. an ADR that settled the contract;
-2. the accepted spec's behaviour and Definition of Done;
-3. an `AGENTS.md` invariant (contract shapes, auth, event order, secret handling);
-4. the backlog item's acceptance line and the user's recorded answers;
-5. existing tests that encode that behaviour.
-
-If the sources disagree, or none of them covers the conflict, stop the rebase
-(`git rebase --abort`), report the exact conflicting hunks and both behaviours,
-and ask the user. Do not invent a behaviour to make the conflict disappear.
-
-After each conflict resolution:
-
-1. Re-read the merged hunk against the cited document; keep both sides' intent
-   where they do not contradict it.
-2. Re-run the union of both branches' narrow checks, then the repo's
-   typecheck gate.
-3. Land the branch only when those pass. Record a resolution that clarifies
-   behaviour in the commit message and, when it changes documented behaviour,
-   update the spec first through `spec`.
-4. If the conflict is structural (both sides rewrote the same function or
-   contract), abort, split the change, and re-dispatch rather than forcing it.
+- Workers rebase their own unpushed branch at checkpoints; the controller
+  rebases each finished branch onto current `main` immediately before landing.
+- After rebase, run the union of the branch's narrow checks and everything
+  already landed since its base, fast-forward `main`, delete the branch and
+  worktree, then run a post-merge smoke check. Do not land the next branch on a
+  red `main`.
+- Rebase conflict resolution follows documented authority: ADR that settled the
+  contract, accepted spec and Definition of Done, `AGENTS.md` invariant,
+  backlog acceptance line and user answers, then existing tests. If sources
+  disagree or none covers it, abort the rebase and ask the user.
+- If a conflict is structural (both sides rewrote the same function or
+  contract), abort, split the change and re-dispatch rather than forcing it.
+- Never rewrite landed `main`; rollback is `git revert <sha>` through `vcs`,
+  with `reversibility` when the effect is costly or stateful.
 
 ## Close out
 
 1. Run the verification suites the combined change names, then the docs audit
    and the other audits the change touches.
 2. Confirm `git status --short` is clean apart from the user's own work,
-   `git worktree list` shows only the main checkout, and every branch is merged
-   or explicitly abandoned.
+   `git worktree list` shows only the main checkout, every branch is merged or
+   explicitly abandoned, and the ledger has no active rows.
 3. Commit on `main` in logical units with the `vcs` message format.
 4. Report to the user: merged branches, conflicts and how each was resolved,
-   checks with results, anything deferred, and the worktrees that were removed.
-5. Successfully merged branches should be deleted from the remote and local worktrees. If a branch is abandoned, the controller should delete it from the remote and local worktrees, and report the reason for abandonment to the user.
+   checks with results, anything deferred, abandoned/reverted reasons, and the
+   worktrees that were removed.
+5. Successfully merged branches should be deleted from the remote and local
+   worktrees. If a branch is abandoned, the controller should delete it from the
+   remote and local worktrees, and report the reason for abandonment to the
+   user.
 
 ## Guardrails
 
-- One writer per file. Never dispatch two workers into overlapping paths.
+- One writer per file, symbol and interface. Never dispatch two workers into
+  overlapping paths or shared contracts.
 - Workers never edit the main checkout or `docs/BACKLOG.md`, `docs/specs/`,
   `docs/decisions/`, or `docs/verification/`; those changes go through the
   controller and the owning skills.
+- Never persist the computed schedule or copy dependencies into a plan file;
+  rerun the planner when the queue or base changes.
+- Never edit `Deps` to record a physical conflict; logical dependency changes go
+  through `backlog`.
 - Never force-push, `git reset --hard`, `git clean -fd`, or rewrite a branch a
   worker or the user may still hold.
 - Keep `.env` and build output out of every commit and every report.
@@ -188,4 +225,6 @@ After each conflict resolution:
 
 ## Additional references
 
-- [references/pre-dispatch.md](references/pre-dispatch.md) — gitignore verification, project setup and clean-baseline checks before dispatch.
+- [references/dispatch-plan.md](references/dispatch-plan.md) — read-only planner, ownership model, conflict matrix and parallel-ready gate.
+- [references/pre-dispatch.md](references/pre-dispatch.md) — ownership and planner checks, gitignore verification, project setup and clean-baseline checks before dispatch.
+- [references/landing.md](references/landing.md) — contract-first landing order, rebase/verification loop, ledger, rollback and close out.

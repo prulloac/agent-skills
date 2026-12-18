@@ -2,7 +2,7 @@
 name: backlog
 description: Capture, triage, prioritize, and promote work items and track milestones in docs/BACKLOG.md; use when adding ideas, bugs, or chores to the backlog, grooming or reprioritizing the queue, starting, blocking, reviewing, or closing work, promoting an item into a docs/specs spec, or adding, assigning, or closing a milestone.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   requires: "docs/BACKLOG.md"
 ---
 
@@ -132,6 +132,9 @@ Read-only unless the user asks for changes. Report:
 
 - what is in `Now`, and whether it respects the WIP limit
 - the top three `Next` items whose dependencies are satisfied
+- advisory parallel candidates: ready rows from `Now` or `Next` whose `Deps`
+  are all `Done`, grouped by `Area`; label them candidates only and hand them
+  to `parallel`, which checks paths, conflicts and dispatchability
 - every `Blocked` item together with its `Blocked by` reason, so the user can
   confirm the blocker is still real
 - probable duplicates or overlapping items, by ID
@@ -179,6 +182,8 @@ Read the file and validate before changing anything.
   append that one new `Later` / `P3` row with its report link, run
   the backlog validator, and touch no other row.
 - Do not invent priorities, sizes, dependencies, dates, or spec links.
+- Do not assert path disjointness, create worktrees, or treat Groom candidates
+  as a dispatch decision; `parallel` owns dispatch planning.
 - Do not invent milestone targets or exit criteria; ask for them.
 - Do not assign an item to two milestones; surface both IDs and ask.
 - Do not mark a milestone `Done` while any listed item is not `Done`.

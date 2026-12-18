@@ -30,6 +30,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `parallel` now prepares work with a read-only planner (dependency waves,
+  path/symbol conflict serialization, worker balance and serial refusal), a
+  conflict matrix, a parallel-ready gate and an ownership checker; landing
+  uses contract-first order, rebase/union-check/smoke loop and a controller
+  ledger with `git revert` rollback. `spec` owns an optional `## Ownership`
+  table, `backlog` Groom reports advisory candidate batches without changing
+  the backlog schema, and `vcs` documents task rebases and landed rollback.
 - Removed the historical `MIGRATION.md` record; change history lives in this
   changelog and source commits live in `skills-manifest.json`.
 - `adr` records the boring option and a kill criterion; `parallel` carries a

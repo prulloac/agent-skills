@@ -24,6 +24,16 @@ Draft — YYYY-MM-DD
 | Paths | files and modules |
 | Types | symbols in the shared contract module |
 
+## Ownership
+
+<Optional. Include when two or more slices may run in parallel; omit it for
+single-writer specs. Paths are repository-relative files, `dir/`, `dir/**`, or
+conservative globs. Mark shared artifacts `serialized:` in Notes.>
+
+| Slice | Paths | Symbols | Notes |
+| --- | --- | --- | --- |
+| <slice-id> | `path/`, `other/**` | <exported symbols or —> | <serialized: reason, or —> |
+
 ## Design
 
 <Only decisions that are not obvious. Link `docs/decisions/` records instead of

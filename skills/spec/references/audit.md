@@ -25,6 +25,9 @@ fix; do not edit unless asked.
 11. **Duplication** — the spec does not restate the backlog; it links to it.
 12. **Status credibility** — `Implemented` only with verification evidence;
     otherwise `Draft`, `Accepted`, or `In review`.
+13. **Ownership** — when an `## Ownership` table is present, slices have
+    repository-relative paths that do not overlap, Symbols list the shared
+    names a slice may change, and shared artifacts are marked `serialized:`.
 
 ## Severity
 

@@ -77,8 +77,8 @@ a non-contradicting new concern goes to `backlog`.
 | Skill | Owns | Invoked when | Cooperates with |
 | --- | --- | --- | --- |
 | `interview` | the question and the answer record | two defensible options, missing scope, approval or value | `backlog`, `spec`, `adr`, `ui-mockup`, `reversibility` |
-| `parallel` | controller plan, worktrees, merge order | two or more independent file-changing tasks | workers use `implement`, `test`, `quality`; controller serialises shared artifacts through `backlog`, `spec`, `adr`, `release` |
-| `vcs` | git state, branches, commit units | no repo, before large refactor or handoff, preparing a commit | `parallel` owns multi-worktree topology; `release` owns tags and versions; `reversibility` gates hard resets and history rewrites |
+| `parallel` | dispatch plan (waves, slices, path/symbol conflict matrix), worktrees, landing order, ledger | two or more independent file-changing tasks | `backlog` Groom reports advisory candidates and owns `Deps`; `spec` owns `## Ownership`; workers use `implement`, `test`, `quality`; controller serialises shared artifacts through `backlog`, `spec`, `adr`, `release` |
+| `vcs` | git state, branches, commit units | no repo, before large refactor or handoff, preparing a commit | `parallel` owns multi-worktree topology, task rebases and landing checks; `release` owns tags and versions; `reversibility` gates hard resets and history rewrites; landed rollback uses `git revert` |
 | `reversibility` | action class, checkpoint, rollback rehearsal | delete, overwrite, force-push, migration, credential rotation, publish | `vcs`, `hygiene`, `release` |
 | `deps` | manifests, lockfiles, dependency decisions | add, remove, upgrade or prune a package | `implement` and `quality` cannot add dependencies without it; `release` uses it preflight |
 | `security` | threat review and security surface | before release, new endpoint, permission, secret or approval bound | routes fixes to `implement`, `deps`, `env-audit`, `docs-audit` |
@@ -116,7 +116,7 @@ task matches their trigger; they do not sit on the feature chain:
 | Change an existing screen before implementing | `ui-reverse-mockup` → review candidates → `ui-mockup` for chosen option → `spec` if contract changes → `implement` → `ui-verify` → `dod` |
 | Implement an accepted item | `implement` → `test` (red first) → `quality` → `dod` → `backlog` and `spec` close |
 | Fix a reported defect | `bug` → `debug` → `test` → `implement` → `dod` → `bug` and `backlog` close |
-| Run independent items together | `parallel` controller → workers run the implement recipe per worktree → controller integrates with `vcs` and routes shared edits to the owning skills |
+| Run independent items together | `backlog` Groom candidates → `parallel` planner and ownership check (reads `spec` Ownership) → controller dispatches worktrees → workers run the implement recipe per worktree → controller lands with `vcs` and routes shared edits to the owning skills |
 | Prepare a release | `hygiene` → `security` / `env-audit` / `docs-audit` → `deps` → `release` → `reversibility` before publish or deploy |
 | Change an architecture decision | `interview` → `adr` (supersede, never erase) → `spec` links it → `implement` |
 | Audit docs that feel stale | `docs-audit` → route findings to `spec`, `adr`, `backlog`, `release`, `implement` |

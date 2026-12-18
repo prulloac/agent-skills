@@ -1,7 +1,7 @@
 {
   "version": 2,
   "plugin": "agent-skills",
-  "generated": "2026-12-15",
+  "generated": "2026-12-17",
   "sources": {
     "agent-skills": {
       "baseCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd"
@@ -124,7 +124,7 @@
       "status": "active",
       "source": "delivery",
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "requires": [
         "docs/BACKLOG.md",
         "scripts/verify-backlog.mjs"
@@ -233,7 +233,7 @@
       "status": "active",
       "source": "delivery",
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "supersedes": [
         "git-worktrees-usage",
         "git-stack-reviewer"
@@ -275,7 +275,7 @@
       "status": "active",
       "source": "delivery",
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "requires": [
         "docs/specs",
         "scripts/audit-docs.mjs"
@@ -320,7 +320,7 @@
       "status": "active",
       "source": "delivery",
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "supersedes": [
         "git-commit-workflow",
         "git-stack-reviewer"

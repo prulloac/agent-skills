@@ -1,6 +1,24 @@
 # Pre-dispatch safety checks
 
-`parallel` owns the worktree and controller protocol; these checks run before dispatch.
+`parallel` owns the worktree and controller protocol; these checks run before
+dispatch.
+
+## Dispatch plan and ownership
+
+Build the read-only dispatch plan and validate explicit ownership before
+creating a worktree; see [dispatch-plan.md](dispatch-plan.md).
+
+```text
+node <skill-dir>/scripts/plan-workers.cjs --backlog docs/BACKLOG.md --workers 2
+node <skill-dir>/scripts/check-ownership.cjs --spec docs/specs/NN-slug.md --expect 2
+```
+
+Stop on fatal input (exit `1`) or an ownership violation (exit `2`). Run with
+`--strict` when the plan must be free of warnings such as undeclared paths,
+inferred paths, shared-artifact slices or serialised conflicts. Fix the causes:
+add the spec Ownership table, split Size L work, move shared edits to the
+controller, or accept the serial order; never edit `Deps` to hide a physical
+conflict.
 
 ## Project-local worktree directory
 
@@ -29,4 +47,5 @@ baseline.
 Prefer a worktree outside the repository root, one branch and one writer per
 task, with a brief that names the base commit, allowed paths, forbidden
 artifacts, checks and report shape. The controller owns integration; workers
-never edit the main checkout or shared artifacts.
+never edit the main checkout or shared artifacts. Confirm the main checkout is
+clean and record `git rev-parse main` as the base SHA before creating branches.
