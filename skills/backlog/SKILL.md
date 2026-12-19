@@ -2,7 +2,7 @@
 name: backlog
 description: Use when capturing, triaging, prioritizing, or promoting work items and tracking milestones in docs/BACKLOG.md — ideas, bugs, or chores; grooming or reprioritizing the queue; starting, blocking, reviewing, or closing work; promoting an item into a docs/specs spec; or adding, assigning, or closing a milestone.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   requires: "AGENTS.md, docs/BACKLOG.md"
 ---
 
@@ -59,7 +59,7 @@ Allowed values:
 - **Size** — `S` half a day or less, `M` about a day, `L` needs a spec
 - **Deps** — comma-separated `ITEM-NNN` IDs, or `—` for none
 - **Spec** — a filename inside `docs/specs/`, or `—` for none
-- **Evidence** — for `Done`, a link to `docs/verification/` evidence, a linked `docs/bugs/` report with its regression check, or `user:YYYY-MM-DD` for a small chore accepted directly by the user
+- **Evidence** — for `Done`, a link to `docs/verification/` evidence, a linked `docs/bugs/` report with its regression check, `user:YYYY-MM-DD` for a small chore accepted directly by the user, or `review-closure:YYYY-MM-DD` for a review-state row closed through the `review-closure` gate
 - **Release** — a release version once shipped, or `—` while unreleased; `backlog` records the version reported by `release`
 - **Milestone target** — `YYYY-MM-DD`, or `—` for unscheduled
 - **Dates** — `YYYY-MM-DD`
@@ -123,19 +123,28 @@ lifts.
 Move to `In review` when implementation is complete but verification or review
 is still pending. A spec link is required when a spec exists; for a spec-less
 item, link the bug report in `Item` or leave `Spec` as `—` and name the expected
-evidence. Report which DoD or acceptance checks still need to run.
+evidence. Report which DoD or acceptance checks still need to run. When
+repository policy allows autonomous review closure, run the `review-closure` gate
+before moving the row to `Done`.
 
 ### Done
 
-Move to `Done` only after evidence exists and the user confirms the work is
-accepted for release. Set `Spec` (or `—`), `Evidence`, today's date, and keep
-`Release` as `—`; then drop `Pri`, `Size`, and `Deps` to match the schema. Never
-delete the row.
+Move to `Done` only after evidence exists and either the user confirms the work
+is accepted for release or repository policy authorizes closing a review-state
+row through a passing `review-closure` report. Set `Spec` (or `—`), `Evidence`,
+today's date, and keep `Release` as `—`; then drop `Pri`, `Size`, and `Deps` to
+match the schema. Never delete the row.
 
 - A spec-backed item requires a passing `docs/verification/` record from the
   `dod` skill; a failing or blocked check means the row is not `Done`.
 - A bug-only or spec-less item requires a linked bug report with its regression
   check/evidence or `user:YYYY-MM-DD` for a small chore accepted directly.
+- A review-state row may close through `review-closure` when at least five
+  distinct end-to-end cases ran against real services and connections with no
+  mocked services or connections (test data may be mocked), the cases differ and
+  try to catch bugs, no bugs were found, and the feature expectation and use case
+  are met. Record `review-closure:YYYY-MM-DD` or the repository evidence link in
+  `Evidence`; a pull request is not required.
 - A verified spec moves to `Implemented` through the `spec` skill, so the row
   and the spec close together.
 
@@ -214,8 +223,9 @@ promote and records the returned filename.
 - Do not assign an item to two milestones; surface both IDs and ask.
 - Do not mark a milestone `Done` while any listed item is not `Done`.
 - Do not merge duplicates silently; surface both IDs and ask.
-- Do not mark anything `Done` without evidence and the user's confirmation in
-  this session. Do not mark a row `Done` merely because code was merged.
+- Do not mark anything `Done` without evidence and either the user's confirmation
+  in this session or a passing `review-closure` report under repository policy.
+  Do not mark a row `Done` merely because code was merged.
 - Do not create or edit spec files from this skill; hand promotion to `spec`.
 - Do not reuse, renumber, or delete IDs. Do not delete `Done` or `Dropped` rows.
 - Do not put multi-line content in a table cell; promote the item to a spec.
@@ -229,7 +239,6 @@ file is declared in `metadata.requires`) validates section order and columns, ID
 format and uniqueness, enum values, dependency targets and cycles, the WIP limit,
 `In review`/`Done` links and evidence columns, dates, and milestone IDs,
 statuses, targets, item membership, and status consistency.
-
 
 ## Related Phase 3 handoffs
 

@@ -15,7 +15,7 @@ matches; `backlog` and `spec` are not mandatory for a one-line docs fix.
 flowchart LR
   A[Idea or defect] --> B[product-discovery / user-research / backlog / bug]
   B --> C[architecture / adr / spec / ui mockup]
-  C --> D[implement + test + review + quality]
+  C --> D[implement + test + review + quality + review-closure]
   D --> E[dod verification]
   E --> F[backlog / spec close]
   F --> G[release preflight]
@@ -48,6 +48,7 @@ hard-to-undo actions, `deps` owns dependencies, and `security`, `env-audit`,
 | Design, to-be | `ui-mockup` | spec, backlog item or design request | flow, screen or motion mockup in the design directory | `implement`; `ui-verify` for checks |
 | Build | `implement` | accepted spec, ADRs, code, tests | source change, focused results, self-review, red-check handoff | `review` for correctness/contract gate, then `quality` pass and `dod`; status edits go to `backlog` and `spec` |
 | Review | `review` | diff/PR, spec, ADRs, invariants | `docs/reviews/NNN-slug.md` findings, skipped risk, approve/request-changes/blocked verdict | `implement` for fixes; `quality`/`dod` when cleared; findings route to `security`/`test` |
+| Closure gate | `review-closure` | review-state backlog row, feature expectation, real product/service/connection inventory | verdict and case matrix (at least five distinct real-service end-to-end cases, no mocked services/connections, no bugs, expectation met) | `backlog` records the row closure; `bug`/`debug`/`test`/`implement` on failures; `dod`/`review` when persisted records are required |
 | Harness | `test` | DoD lines, runner suite registry | deterministic or gated checks wired into the runner, including red checks | `implement` fixes after red; `debug` hands regression checks here; `dod` runs them for evidence |
 | Quality gate | `quality` | finished diff, spec scope | smallest complete change, review findings, skipped-item risk | `dod`; out-of-scope findings go to `backlog` |
 | Verification | `dod` | spec DoD or non-spec target, runner reports, manual observations, persisted red evidence | `docs/verification/<target>-<timestamp>.md` with pass/fail/blocked per item | `backlog` closes to Done; `spec` flips to Implemented; `bug` moves Fixed |
@@ -57,7 +58,9 @@ hard-to-undo actions, `deps` owns dependencies, and `security`, `env-audit`,
 
 Status is owned, not copied: only `backlog` moves rows, only `spec` flips a spec,
 only `adr` flips an ADR, and only `bug` moves a report. `dod` reports eligibility;
-it never closes rows or edits specs.
+it never closes rows or edits specs. `review-closure` reports closure eligibility
+under its real-service end-to-end gate; it never closes rows or edits records.
+PRs are optional for `review` and closure.
 
 ### State machine and `Done` semantics
 
@@ -157,6 +160,7 @@ spec goes back to `spec`; a non-contradicting new concern goes to `backlog`.
 | `hygiene` | working-tree residue | before handoff or release, cluttered repo | `vcs` first if git is absent; `deps` for depth; `reversibility` before cleanup |
 | `docs-audit` | repository doc consistency (read-only gate) | before release or handoff, stale docs | routes fixes to `spec`, `adr`, `backlog`, `readme-updater`, `feature-summary`, `okf-generator`, `release`, `implement`; never patches another owner's artifact |
 | `mutation` | test-suite strength probe | on demand, after core refactor, distrust of green suite | reports gaps to `test` and dead code to `quality`; never part of `dod` |
+| `review-closure` | closure verdict and real-service case matrix (no separate artifact) | review-state item ready to close; PRs are not required | `backlog` records Done; `test` fixes harness gaps; `bug`/`debug`/`implement` handle findings; `dod`/`review` persist formal records when required |
 | `feature-summary` | `docs/features/.../summary.md` | feature catalogue or user-facing summary needed | consumes `spec`, `dod`, `backlog`; never replaces the contract |
 | `readme-updater` | user-facing README content | project metadata, install, usage need syncing | runs docs audit after editing; preserves generated sections |
 | `markdown-crossref-validator` | markdown links and anchors | validating references | a link checker only; `docs-audit` owns repository-wide consistency |
@@ -243,6 +247,7 @@ task matches their trigger; they do not sit on the feature chain:
 | Implement an accepted item | `test` (red first) → `implement` → `review` → `quality` → `dod` → `backlog` and `spec` close |
 | Fix a reported defect | `bug` → `debug` (diagnose) → `test` (red regression check) → `implement` (fix) → `review` → `quality` → `dod` → `bug` and `backlog` close |
 | Review a change before merge | `review` → route fixes to `implement`/`test`/`security`/`quality` → `dod` evidence; `github-pr-comments` feeds external PR feedback into the review loop |
+| Close a review-state item with real-service E2E evidence | `implement`/`test` → `review-closure` (at least five distinct real-service cases, no mocked services/connections, no bugs, use case met) → `backlog` moves the row to `Done`; PRs are optional |
 | Plan a migration | `architecture` (as-is/target) → `migration` → `adr`/`spec` for accepted choices → `test`/`dod` checks → `reversibility` state gate → `rollout` |
 | Run independent items together | `backlog` Groom candidates → `parallel` planner and ownership check (reads `spec` Ownership) → controller dispatches worktrees → workers run the implement recipe per worktree → controller lands with `vcs` and routes shared edits to the owning skills |
 | Prepare a release | `hygiene` → `security` / `env-audit` / `docs-audit` → `deps` → `release` preflight (aggregates evidence) → `rollout` for approval-gated tag/publish/deploy; `reversibility` gates the external action |
@@ -280,8 +285,9 @@ task matches their trigger; they do not sit on the feature chain:
 4. **Stop at the right gate.** `interview` when a choice is genuinely open;
    `review` before quality/dod on a non-trivial change; `reversibility` before
    anything costly to undo; `security` or `env-audit` when the surface changes;
-   `dod` before any Done or Implemented claim; explicit approval before
-   `rollout` external execution.
+   `dod` before any Done or Implemented claim, unless repository policy uses a
+   passing `review-closure` report for review-state closure; explicit approval
+   before `rollout` external execution.
 5. **Carry evidence forward.** Persist or link the red check from `test`,
    the verification report from `dod`, the review verdict/findings from
    `review`, the discrepancy log from `ui-reverse-mockup`, the skipped-risk line

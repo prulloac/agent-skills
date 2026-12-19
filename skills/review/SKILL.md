@@ -2,7 +2,7 @@
 name: review
 description: Use when a diff, branch, or pull request needs first-party correctness and contract review before quality or dod — compares the change with its spec, ADRs, repository invariants, and observable behaviour, records findings and a verdict under docs/reviews, and routes fixes to their owners without editing code.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   requires: "AGENTS.md, docs/specs, docs/reviews"
 ---
 
@@ -131,5 +131,7 @@ area is named and explicitly waived.>
 - `implement` authors the change and responds to findings; `test` owns red
   evidence and harness checks; `quality` reviews minimality/structure.
 - `security` handles threat review; `dod` records verification evidence.
+- `review-closure` owns the real-service end-to-end closure gate when repository
+  policy allows a review-state row to close without a pull request.
 - `github-pr-comments` triages external PR comments and hands code fixes back
   through `implement` → `quality`/`vcs`.

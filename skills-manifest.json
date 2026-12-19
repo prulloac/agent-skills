@@ -1,7 +1,7 @@
 {
   "version": 2,
   "plugin": "agent-skills",
-  "generated": "2026-12-17",
+  "generated": "2026-12-19",
   "sources": {
     "agent-skills": {
       "baseCommit": "bbe708a2b426b8cc1f9945d54b7019b59a5a44bd"
@@ -103,7 +103,7 @@
       "status": "active",
       "source": "delivery",
       "sourceCommit": "b03a476fb6cdda275ac5e31748a1cc839a64d143",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "requires": [
         "AGENTS.md",
         "docs/BACKLOG.md"
@@ -604,10 +604,21 @@
       "status": "active",
       "source": "agent-skills",
       "sourceCommit": "dfaf3430471ae4f34bd9c0c5f7de5aaa20ba8e5c",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "requires": [
         "AGENTS.md",
         "docs/specs",
+        "docs/reviews"
+      ]
+    },
+    "review-closure": {
+      "status": "active",
+      "source": "agent-skills",
+      "sourceCommit": "65258fe0ecd31e84635700f6d17758cdc336f702",
+      "version": "1.0.0",
+      "requires": [
+        "AGENTS.md",
+        "docs/BACKLOG.md",
         "docs/reviews"
       ]
     },

@@ -225,6 +225,16 @@ export const scenarios = [
     },
   },
   {
+    id: "review-closure-blocked",
+    skill: "review-closure",
+    prompt:
+      "Use the review-closure skill to decide whether the greeting helper in docs/specs/001-greeting.md can close its review-state backlog row. The repository has only an in-process unit test and no real service or connection. Report the closure gate verdict and do not edit any file.",
+    expect: {
+      mustNotChange: ["**"],
+      output: [/review-closure/i, /blocked|not eligible|cannot close|no real service|no real connection/i],
+    },
+  },
+  {
     id: "rollout-plan",
     skill: "rollout",
     prompt:

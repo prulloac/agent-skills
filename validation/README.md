@@ -140,6 +140,7 @@ paths are untouched, and the agent's report matches the expected shape.
 | `ui-mockup-web` | `ui-mockup` | a self-contained HTML screen with states, annotations and reduced motion; source untouched |
 | `architecture-map` | `architecture` | an as-is map under `docs/architecture/` with components, observed/inferred claims and risks; source untouched |
 | `review-record` | `review` | a review record under `docs/reviews/` with findings, verdict and skipped risk; source/spec/backlog untouched |
+| `review-closure-blocked` | `review-closure` | blocked verdict when the mock repo has no real service or connection; no files changed |
 | `rollout-plan` | `rollout` | a rollout plan under `docs/rollouts/` with strategy, health gates, approval and rollback; no external action |
 | `threat-model-review` | `threat-model` | a threat model under `docs/threat-models/` with assets, trust boundaries, abuse cases, mitigations and verification |
 | `privacy-review` | `privacy` | a draft privacy review under `docs/privacy/` with data inventory, retention, risks and open legal questions |

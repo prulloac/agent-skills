@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `review-closure` skill: closes a review-state backlog item only after at
+  least five distinct end-to-end cases run against real services and
+  connections with no mocked services or connections (test data may be mocked),
+  cases differ and try to catch bugs, no bugs are found, and the feature
+  expectation and use case are met. Pull requests are optional for review and
+  closure; `backlog` and `review` hand off to the new gate and SDLC.
+
 - Phase 2 domain skills: security/privacy (`threat-model`, `privacy`); NFR/docs
   (`performance`, `accessibility-audit`, `i18n`, `compatibility`, `user-docs`);
   API/contracts (`api-contract`, `api-lifecycle`, `event-contract`,

@@ -141,6 +141,7 @@ agent-skills/
 | [`reusable-commands`](skills/reusable-commands/SKILL.md) | Use when a user wants to automate a repetitive prompt or task by creating a custom slash command or prompt file for OpenCode or GitHub Copilot |
 | [`reversibility`](skills/reversibility/SKILL.md) | Use when an action deletes, overwrites, force-pushes, migrates state, rotates a credential, publishes, tags or deploys |
 | [`review`](skills/review/SKILL.md) | Use when a diff, branch, or pull request needs first-party correctness and contract review before quality or dod |
+| [`review-closure`](skills/review-closure/SKILL.md) | Use when a review-state backlog item or feature needs closure based on real end-to-end behavior |
 | [`rfc`](skills/rfc/SKILL.md) | Use when a significant design proposal needs structured review before a spec/ADR hardens |
 | [`rollout`](skills/rollout/SKILL.md) | Use when an approved release must be published or deployed, or a production change needs progressive delivery and rollback |
 | [`security`](skills/security/SKILL.md) | Use when reviewing a product's security surface before release or when adding an endpoint, permission, env var or OS action; covers authentication, CORS, CSP, permission scopes, secret exposure and approval bounds. Use for threat review, not general code review. |
@@ -183,7 +184,10 @@ and `reliability`, and Phase 3 agent/collaboration skills `skill-authoring`,
 `agent-evals`, `mcp-trust-review`, `tool-policy`, `approval-policy`,
 `context-memory`, `agent-observability`, `cost-limits`, `portability`,
 `iteration-planning`, `contributor-onboarding`, `stakeholder-comms`, and
-`decision-facilitation`. The remaining skills cover GitHub automation,
+`decision-facilitation`. `review-closure` gates closure of review-state work on
+at least five distinct real-service end-to-end cases with no mocked services or
+connections, no detected bugs, and the feature expectation and use case met;
+pull requests are not required. The remaining skills cover GitHub automation,
 documentation, validation and authoring. See [SDLC.md](SDLC.md) for the full
 collaboration map, ownership handoffs and composition recipes.
 
